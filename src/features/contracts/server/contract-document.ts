@@ -12,6 +12,7 @@ import type { SignatureField } from '@/features/signatures/lib/signature-schema'
 import { toLocale } from '@/i18n/routing';
 import en from '@/messages/en.json';
 import fr from '@/messages/fr.json';
+import { oneLineName } from '@/features/auth/lib/account-name';
 
 const MESSAGES = { fr, en } as const;
 
@@ -44,7 +45,7 @@ export function filledContract(opts: {
   const locale = toLocale(opts.locale);
   const t = createTranslator({ locale, messages: MESSAGES[locale] });
   const values = {
-    client: opts.client,
+    client: oneLineName(opts.client),
     service: opts.serviceName ?? t(`Dossiers.services.${opts.service}`),
     prix: formatMoney(opts.amount, opts.currency, locale),
     echeancier: opts.schedule,

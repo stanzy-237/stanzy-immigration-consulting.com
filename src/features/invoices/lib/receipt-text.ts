@@ -6,6 +6,7 @@ import { formatMoney, type Currency } from '@/features/invoices/lib/money';
 import { toLocale } from '@/i18n/routing';
 import en from '@/messages/en.json';
 import fr from '@/messages/fr.json';
+import { oneLineName } from '@/features/auth/lib/account-name';
 
 const MESSAGES = { fr, en } as const;
 
@@ -50,7 +51,7 @@ export function receiptText(facts: {
   return {
     title: t('title'),
     body: t('body', {
-      client: facts.client,
+      client: oneLineName(facts.client),
       amount: money(facts.amount),
       words: amountInWords(whole, locale),
       currencyWords: t(`currencyWords.${facts.currency}`),
