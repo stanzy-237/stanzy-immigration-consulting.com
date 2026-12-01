@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { MIN_PASSWORD_LENGTH } from '@/features/auth/lib/password';
 import { hasPassword, sendSetPasswordLink } from '@/features/auth/server/account-ready';
 import { createTRPCRouter, protectedProcedure } from '@/server/trpc/trpc';
+import { oneLineName } from '@/features/auth/lib/account-name';
 
 /** Errors « Mon compte » explains. */
 export const ACCOUNT_ERRORS = { passwordSet: 'PASSWORD_ALREADY_SET' } as const;
@@ -39,7 +40,7 @@ export const accountRouter = createTRPCRouter({
     };
   }),
 
-  rename: protectedProcedure.input(z.object({ name: z.string().trim().min(2).max(80) })).mutation(async ({ ctx, input }) => {
+  rename: protectedProcedure.input(z.object({ name: z.string().transform(oneLineName).pipe(z.string().min(2)) })).mutation(async ({ ctx, input }) => {
     await ctx.prisma.account.update({ where: { id: ctx.session.account.id }, data: { name: input.name } });
     return { name: input.name };
   }),

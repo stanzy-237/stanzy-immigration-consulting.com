@@ -30,7 +30,7 @@ export async function requireSession({ locale, next }: GuardOptions): Promise<Cu
  */
 export async function requireConsultant(options: GuardOptions): Promise<CurrentSession> {
   const session = await requireSession(options);
-  if (session.account.role !== 'CONSULTANT') notFound();
+  if (session.account.role !== 'CONSULTANT' || !session.account.emailVerified) notFound();
   return session;
 }
 

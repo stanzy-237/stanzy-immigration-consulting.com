@@ -1,6 +1,14 @@
+/**
+ * Text a spreadsheet would read as a formula (`=`, `+`, `-`, `@`, tab, CR at
+ * the start) gets a leading `'`, so a name like `=HYPERLINK(…)` typed by a
+ * Client stays text in the accountant's file. Numbers are left as they are.
+ */
+const neutralised = (value: string | number): string =>
+  typeof value === 'string' && /^[=+\-@\t\r]/.test(value) ? `'${value}` : String(value);
+
 /** One CSV cell: quoted when it holds the separator, a quote or a line break. */
 const cell = (value: string | number): string => {
-  const text = String(value);
+  const text = neutralised(value);
   return /[;"\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
 };
 

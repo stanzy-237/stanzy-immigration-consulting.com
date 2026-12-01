@@ -48,6 +48,8 @@ export function TRPCReactProvider({ children }: { children: React.ReactNode }) {
         httpBatchLink({
           url: `${getBaseUrl()}/api/trpc`,
           transformer: superjson,
+          // The server refuses larger batches (src/app/api/trpc/[trpc]/route.ts).
+          maxItems: 20,
         }),
       ],
     }),

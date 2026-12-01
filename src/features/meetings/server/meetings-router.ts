@@ -65,6 +65,17 @@ const shown = {
   participants: { orderBy: { createdAt: 'asc' }, select: { account: person } },
 } satisfies Prisma.MeetingSelect;
 
+/**
+ * Those invited, as someone other than the consultant sees them: names, not
+ * e-mail addresses. A Salle personnelle gathers people from unrelated Dossiers.
+ */
+function withoutEmails<T extends { participants: { account: { email: string } }[] }>(meeting: T): T {
+  return {
+    ...meeting,
+    participants: meeting.participants.map((p) => ({ ...p, account: { ...p.account, email: '' } })),
+  };
+}
+
 /** What only the consultant sees besides: the link, notes, Enregistrements and Transcriptions, the Dossier. */
 const consultantOnly = {
   inviteToken: true,
@@ -154,7 +165,7 @@ export const meetingsRouter = createTRPCRouter({
       // The Client never sees the link, notes, Enregistrements or Transcriptions.
       meetings: consultant
         ? meetings
-        : meetings.map((meeting) => ({ ...meeting, inviteToken: null, notes: null, recordings: [] })),
+        : meetings.map((meeting) => withoutEmails({ ...meeting, inviteToken: null, notes: null, recordings: [] })),
     };
   }),
 
@@ -177,7 +188,7 @@ export const meetingsRouter = createTRPCRouter({
     const now = new Date();
     const dossierOpen = !meeting.dossier || meeting.dossier.state === 'OPEN';
     return {
-      ...meeting,
+      ...(consultant ? meeting : withoutEmails(meeting)),
       dossier: undefined,
       consultant: extra,
       joinable: meeting.status === 'SCHEDULED' && dossierOpen && isJoinable(meeting, now),
@@ -520,15 +531,31 @@ export const meetingsRouter = createTRPCRouter({
     updatePersonalRoom: consultantProcedure
       .input(z.object({ subject: z.string().trim().min(2).max(120), recording: z.boolean(), newLink: z.boolean() }))
       .mutation(async ({ ctx, input }) => {
-        const { count } = await ctx.prisma.meeting.updateMany({
+        const room = await ctx.prisma.meeting.findFirst({
           where: { kind: 'PERSONAL', plannedById: ctx.session.account.id },
-          data: {
-            subject: input.subject,
-            recording: input.recording,
-            ...(input.newLink ? { inviteToken: newInviteToken() } : {}),
-          },
+          select: { id: true },
         });
-        if (count === 0) throw notFound();
+        if (!room) throw notFound();
+        await ctx.prisma.$transaction([
+          ctx.prisma.meeting.update({
+            where: { id: room.id },
+            data: {
+              subject: input.subject,
+              recording: input.recording,
+              ...(input.newLink ? { inviteToken: newInviteToken() } : {}),
+            },
+          }),
+          // A new link also shows out everyone let in with the old one: they
+          // would otherwise keep joining the room, other clients' sessions included.
+          ...(input.newLink
+            ? [
+                ctx.prisma.meetingParticipant.deleteMany({
+                  where: { meetingId: room.id, account: { role: { not: 'CONSULTANT' } } },
+                }),
+                ctx.prisma.meetingJoinRequest.deleteMany({ where: { meetingId: room.id } }),
+              ]
+            : []),
+        ]);
       }),
 
     /** Clients and partners to invite, by name or email. */

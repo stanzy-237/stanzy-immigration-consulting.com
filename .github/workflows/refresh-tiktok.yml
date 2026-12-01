@@ -16,14 +16,12 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    # The R2 keys are given to the upload step only: yt-dlp and its
+    # dependencies come unpinned from PyPI each week, and nothing they run
+    # should be able to read a key to the buckets.
     env:
       TIKTOK_CHANNEL: 'https://www.tiktok.com/@stanzycanada'
       DUMP_DIR: tmp/tiktok
-      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-      R2_PUBLIC_BUCKET: ${{ secrets.R2_PUBLIC_BUCKET }}
-      R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL }}
     steps:
       - name: Check out repo
         uses: actions/checkout@v4
@@ -71,4 +69,10 @@ jobs:
         run: ls -lh "$DUMP_DIR"
 
       - name: Upload to Cloudflare R2 + write manifest
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_PUBLIC_BUCKET: ${{ secrets.R2_PUBLIC_BUCKET }}
+          R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL }}
         run: node scripts/refresh-tiktok.mjs

@@ -132,7 +132,17 @@ const callerAs = (db: TRPCContext['prisma'], session: CurrentSession | null = nu
 
 const subscription = (device: string, endpoint = endpointOf(device)) => ({
   endpoint,
-  keys: { p256dh: `p256-${device}`, auth: `auth-${device}` },
+  // Real shapes: a 65-byte P-256 point and a 16-byte secret, base64url.
+  keys: { p256dh: `B${device.padEnd(86, 'A').slice(0, 86)}`, auth: device.padEnd(22, 'A').slice(0, 22) },
+});
+
+describe('draws.subscribe input', () => {
+  it('refuses keys that are not a real push subscription, so they never sit in the table', async () => {
+    const db = fakeDatabase();
+    await expect(
+      callerAs(db).draws.subscribe({ subscription: { endpoint: endpointOf('junk'), keys: { p256dh: 'a', auth: 'b' } }, locale: 'fr' }),
+    ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
+  });
 });
 
 describe('draws ingestion and router', () => {

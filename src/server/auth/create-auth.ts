@@ -10,6 +10,7 @@ import {
 } from '@/features/auth/lib/password';
 import { toLocale } from '@/i18n/routing';
 import type { Mailer } from '@/server/email/mailer';
+import { oneLineName } from '@/features/auth/lib/account-name';
 
 /** A Google OAuth client from Google Cloud Console. */
 export type GoogleOAuthClient = { clientId: string; clientSecret: string };
@@ -133,6 +134,12 @@ export function createAuth(deps: AuthDeps) {
             clientSecret: deps.google.clientSecret,
             // Let people with several Google accounts pick the right one.
             prompt: 'select_account',
+            // Like email sign-up: no session for an Account whose address
+            // Google does not vouch for. Without it, a Google identity with an
+            // unconfirmed email would be signed in at once on a new Account for
+            // that address (and get the consultant role on a CONSULTANT_EMAILS
+            // address no Account holds yet).
+            requireEmailVerification: true,
           },
         }
       : {},
@@ -188,6 +195,7 @@ export function createAuth(deps: AuthDeps) {
             return {
               data: {
                 ...user,
+                name: oneLineName(user.name ?? ''),
                 locale: toLocale(user.locale),
                 ...(isConsultant && { role: 'CONSULTANT' }),
               },
@@ -198,6 +206,12 @@ export function createAuth(deps: AuthDeps) {
             const method = methodOf(ctx?.path);
             const headers = ctx?.request?.headers ?? ctx?.headers;
             if (method && headers) deps.onAuthEvent?.({ name: 'auth.signed_up', method }, headers);
+          },
+        },
+        update: {
+          // Better Auth's own /update-user takes any name: kept on one line here too.
+          async before(user) {
+            return { data: typeof user.name === 'string' ? { ...user, name: oneLineName(user.name) } : user };
           },
         },
       },

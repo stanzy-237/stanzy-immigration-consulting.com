@@ -43,7 +43,7 @@ function fakeDatabase(codes: Row[] = [], payments: Row[] = []) {
   return { db: db as unknown as TRPCContext['prisma'], rows, cleared };
 }
 
-const consultant = { account: { id: 'acc_stanzy', email: 'stanzy@example.com', name: 'Stanzy', role: 'CONSULTANT' } };
+const consultant = { account: { id: 'acc_stanzy', email: 'stanzy@example.com', name: 'Stanzy', role: 'CONSULTANT', emailVerified: true } };
 const caller = (db: TRPCContext['prisma'], session: unknown = consultant) =>
   createCaller({ prisma: db, session, headers: new Headers() } as unknown as TRPCContext).promoCodes;
 

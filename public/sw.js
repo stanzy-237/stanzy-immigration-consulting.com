@@ -12,7 +12,8 @@
  * own tickets; this is the shell they cache into.
  */
 
-const CACHE_VERSION = 'v5';
+// v6: drops what v5 kept of signed-in pages and decrypted files.
+const CACHE_VERSION = 'v6';
 const SHELL_CACHE = `stanzy-shell-${CACHE_VERSION}`;
 const ASSET_CACHE = `stanzy-assets-${CACHE_VERSION}`;
 // Derniers tirages data (tRPC `draws.*` queries), so the page still shows the
@@ -95,8 +96,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for page navigations.
+  // Network-first for page navigations. A file opened from an /api/ route (a
+  // Dossier document, an invoice PDF) is a navigation too: never kept.
   if (request.mode === 'navigate') {
+    if (url.pathname.startsWith('/api/')) return;
     event.respondWith(networkFirst(request, SHELL_CACHE));
     return;
   }
@@ -123,11 +126,17 @@ async function cacheFirst(request) {
   return response;
 }
 
+// What the server marks `no-store` or `private` (a signed-in page, a decrypted
+// file) is for this response only: the Cache API would keep it past sign-out.
+function storable(response) {
+  return response.ok && !/no-store|private/i.test(response.headers.get('cache-control') || '');
+}
+
 async function networkFirst(request, cacheName) {
   const cache = await caches.open(cacheName);
   try {
     const response = await fetch(request);
-    if (response.ok) cache.put(request, response.clone());
+    if (storable(response)) cache.put(request, response.clone());
     return response;
   } catch (error) {
     const cached = await cache.match(request);

@@ -253,7 +253,7 @@
   },
   {
     "name": "Rate limit: public form writes",
-    "description": "#163. tRPC writes open to visitors (Demande d'interet, Alertes tirages, PDF tool count, Signaler, Offre order), 30/min per IP; matched inside batched paths.",
+    "description": "#163, security audit. tRPC writes open to visitors (Demande d'interet, Alertes tirages, PDF tool count, Signaler, Offre order, Consultation booking, promo code and payment), 30/min per IP; matched inside batched paths.",
     "active": true,
     "conditionGroup": [
       {
@@ -323,6 +323,48 @@
             "type": "path",
             "op": "sub",
             "value": "documentServices.orders.order"
+          }
+        ]
+      },
+      {
+        "conditions": [
+          {
+            "type": "method",
+            "op": "eq",
+            "value": "POST"
+          },
+          {
+            "type": "path",
+            "op": "sub",
+            "value": "consultation.book"
+          }
+        ]
+      },
+      {
+        "conditions": [
+          {
+            "type": "method",
+            "op": "eq",
+            "value": "POST"
+          },
+          {
+            "type": "path",
+            "op": "sub",
+            "value": "consultation.applyPromo"
+          }
+        ]
+      },
+      {
+        "conditions": [
+          {
+            "type": "method",
+            "op": "eq",
+            "value": "POST"
+          },
+          {
+            "type": "path",
+            "op": "sub",
+            "value": "consultation.pay"
           }
         ]
       }

@@ -84,4 +84,32 @@ describe('service worker', () => {
 
     expect([...worker.stores.keys()]).toEqual([]);
   });
+
+  it('never keeps a file opened from an /api/ route', async () => {
+    const worker = workerOn('https://stanzy-immigration-consulting.com');
+
+    expect(await worker.request('/api/dossiers/files/ver_1', 'navigate')).toBeNull();
+    expect(await worker.request('/api/invoices/inv_1/pdf', 'navigate')).toBeNull();
+  });
+
+  it('keeps a public page for offline use, but not a page marked private or no-store', async () => {
+    const worker = workerOn('https://stanzy-immigration-consulting.com');
+    await worker.request('/fr/outils/crs', 'navigate');
+    worker.fetch.mockResolvedValueOnce(
+      new Response('mon espace', { headers: { 'cache-control': 'private, no-cache, no-store, max-age=0, must-revalidate' } }),
+    );
+    await worker.request('/fr/mon-espace', 'navigate');
+
+    const shell = worker.stores.get('stanzy-shell-v6')!;
+    expect([...shell.keys()]).toEqual(['https://stanzy-immigration-consulting.com/fr/outils/crs']);
+  });
+
+  it('drops what the previous worker cached (signed-in pages included) when it activates', async () => {
+    const worker = workerOn('https://stanzy-immigration-consulting.com');
+    worker.stores.set('stanzy-shell-v5', new Map());
+
+    await worker.activate();
+
+    expect(worker.stores.has('stanzy-shell-v5')).toBe(false);
+  });
 });

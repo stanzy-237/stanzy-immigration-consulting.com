@@ -64,9 +64,11 @@ function objectUrl(bucket: Bucket, key: string): string {
 }
 
 /**
- * A short-lived address the browser PUTs the file to, straight to R2, with
- * exactly this `contentType`. The server picks `key`, so a browser can only
- * write where it was allowed to.
+ * A short-lived address the browser PUTs the file to, straight to R2. The
+ * server picks `key`, so a browser can only write where it was allowed to.
+ * Only the method, bucket, key and expiry are signed: R2 takes any type and
+ * size on it until it expires, so whoever records the upload checks the
+ * stored size, and readers bound what they load (`readObject`'s `maxBytes`).
  */
 export async function presignUpload(bucket: Bucket, key: string, contentType: string): Promise<string> {
   const url = new URL(objectUrl(bucket, key));
@@ -97,9 +99,21 @@ export async function objectSize(bucket: Bucket, key: string): Promise<number | 
   return Number.isFinite(size) ? size : null;
 }
 
-export async function readObject(bucket: Bucket, key: string): Promise<ArrayBuffer> {
+/**
+ * The object's bytes. With `maxBytes`, an object larger than that is refused
+ * (STORAGE_OBJECT_TOO_LARGE) before its body is read: an upload address stays
+ * usable for a while, so a file may have been replaced after its size was checked.
+ */
+export async function readObject(bucket: Bucket, key: string, maxBytes?: number): Promise<ArrayBuffer> {
   const response = await r2().client.fetch(objectUrl(bucket, key));
   if (!response.ok) throw new Error(`STORAGE_READ_FAILED ${response.status}`);
+  if (maxBytes !== undefined) {
+    const length = Number(response.headers.get('content-length'));
+    if (!Number.isFinite(length) || length > maxBytes) {
+      await response.body?.cancel();
+      throw new Error('STORAGE_OBJECT_TOO_LARGE');
+    }
+  }
   return response.arrayBuffer();
 }
 
