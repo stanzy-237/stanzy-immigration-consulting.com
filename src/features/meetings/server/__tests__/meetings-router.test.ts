@@ -124,10 +124,17 @@ function fakeDatabase() {
         participants.find(
           (p) => p.meetingId === where.meetingId_accountId.meetingId && p.accountId === where.meetingId_accountId.accountId,
         ) ?? null,
-      deleteMany: async ({ where }: { where: { meetingId: string; accountId: { notIn: string[] } } }) => {
+      deleteMany: async ({
+        where,
+      }: {
+        where: { meetingId: string; accountId?: { notIn: string[] }; account?: { role: { not: string } } };
+      }) => {
         for (let i = participants.length - 1; i >= 0; i--) {
           const p = participants[i]!;
-          if (p.meetingId === where.meetingId && !where.accountId.notIn.includes(p.accountId as string)) participants.splice(i, 1);
+          const kept =
+            (where.accountId && where.accountId.notIn.includes(p.accountId as string)) ||
+            (where.account && account(p.accountId).role === where.account.role.not);
+          if (p.meetingId === where.meetingId && !kept) participants.splice(i, 1);
         }
       },
       createMany: async ({ data }: { data: Row[] }) => {
@@ -155,6 +162,9 @@ function fakeDatabase() {
       update: async ({ where, data }: { where: { id: string }; data: Row }) => {
         Object.assign(requests.find((r) => r.id === where.id)!, data);
       },
+      deleteMany: async ({ where }: { where: { meetingId: string } }) => {
+        for (let i = requests.length - 1; i >= 0; i--) if (requests[i]!.meetingId === where.meetingId) requests.splice(i, 1);
+      },
     },
     // No Consultation here: these Réunions are a Dossier's or instant ones.
     consultation: { findFirst: async () => null },
@@ -173,7 +183,8 @@ function fakeDatabase() {
           .filter((r) => r.kind === 'TRANSCRIPTION' && String(r.text).toLowerCase().includes(where.text!.contains.toLowerCase()))
           .map((r) => ({ ...r, meeting: meetings.find((m) => m.id === r.meetingId) })),
     },
-    $transaction: async (fn: (tx: unknown) => unknown) => fn(db),
+    $transaction: async (work: ((tx: unknown) => unknown) | Promise<unknown>[]) =>
+      Array.isArray(work) ? Promise.all(work) : work(db),
   };
   return { db: db as unknown as TRPCContext['prisma'], meetings, participants, requests, consents, recordings };
 }
@@ -375,6 +386,23 @@ describe('the Salle personnelle', () => {
     expect((await caller.meetings.dashboard.personalRoom()).id).toBe(room.id);
     expect(meetings).toHaveLength(1);
     expect((await caller.meetings.room({ id: room.id })).joinable).toBe(true);
+  });
+
+  it('shows out everyone let in with the old link when it gets a new one, and hides their e-mails from each other', async () => {
+    const { db } = fakeDatabase();
+    const room = await callerFor(db, consultant).meetings.dashboard.personalRoom();
+    for (const guest of [client, stranger]) {
+      await callerFor(db, guest).meetings.invitation.request({ token: room.inviteToken! });
+      const [request] = await callerFor(db, consultant).meetings.invitation.waiting({ id: room.id });
+      await callerFor(db, consultant).meetings.invitation.decide({ id: request!.id, admit: true });
+    }
+
+    const seen = await callerFor(db, client).meetings.room({ id: room.id });
+    expect(seen.participants.map((p) => p.account.email)).toEqual(['', '']);
+
+    await callerFor(db, consultant).meetings.dashboard.updatePersonalRoom({ subject: room.subject, recording: true, newLink: true });
+    await expect(callerFor(db, client).meetings.room({ id: room.id })).rejects.toMatchObject({ code: 'NOT_FOUND' });
+    await expect(callerFor(db, stranger).meetings.join({ id: room.id, accepted: true })).rejects.toMatchObject({ code: 'NOT_FOUND' });
   });
 });
 

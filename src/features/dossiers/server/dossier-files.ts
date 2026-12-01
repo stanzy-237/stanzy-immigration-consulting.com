@@ -81,7 +81,7 @@ type StoredFile = { objectKey: string; wrappedKey: string; iv: string; fileName:
 /** Fetches an encrypted file (a Version, a Preuve de paiement) and decrypts it. */
 export async function openEncryptedFile(file: StoredFile, timing?: ServerTiming): Promise<ArrayBuffer> {
   const time = <T,>(name: string, work: () => Promise<T>) => (timing ? timing.time(name, work) : work());
-  const ciphertext = await time('r2', () => readObject('private', file.objectKey));
+  const ciphertext = await time('r2', () => readObject('private', file.objectKey, ENCRYPTED_FILE_MAX_BYTES));
   return time('decrypt', async () => decryptFile(ciphertext, await unwrapKey(file.wrappedKey, masterKey()), file.iv));
 }
 

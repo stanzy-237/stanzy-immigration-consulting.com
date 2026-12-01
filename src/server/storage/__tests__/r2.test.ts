@@ -50,3 +50,25 @@ describe('writing from the server', () => {
     vi.unstubAllEnvs();
   });
 });
+
+describe('reading a stored object', () => {
+  it('refuses an object larger than the reader allows, before loading it', async () => {
+    vi.resetModules();
+    for (const [name, value] of Object.entries({
+      R2_ACCOUNT_ID: 'acct',
+      R2_ACCESS_KEY_ID: 'key',
+      R2_SECRET_ACCESS_KEY: 'secret',
+      R2_PRIVATE_BUCKET: 'private-bucket',
+      R2_PUBLIC_BUCKET: 'public-bucket',
+    })) {
+      vi.stubEnv(name, value);
+    }
+    vi.stubGlobal('fetch', async () => new Response('x'.repeat(10), { headers: { 'content-length': '10' } }));
+    const { readObject } = await import('@/server/storage/r2');
+
+    await expect(readObject('private', 'dossiers/dos_1/a.bin', 5)).rejects.toThrow('STORAGE_OBJECT_TOO_LARGE');
+    expect((await readObject('private', 'dossiers/dos_1/a.bin', 10)).byteLength).toBe(10);
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+});

@@ -9,6 +9,10 @@ const handler = (req: NextRequest) =>
   fetchRequestHandler({
     endpoint: '/api/trpc',
     req,
+    // One request runs at most 20 calls (the client splits its batches the
+    // same way, src/trpc/client.tsx): a request that passed the bot check
+    // once cannot fan out into hundreds of Compte creations or e-mails.
+    maxBatchSize: 20,
     router: appRouter,
     createContext: () => createTRPCContext({ headers: req.headers }),
     onError: ({ path, error, ctx, type }) => {

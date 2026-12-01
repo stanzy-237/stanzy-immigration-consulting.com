@@ -45,7 +45,7 @@ function fakeDatabase() {
 }
 
 const endpoint = 'https://fcm.googleapis.com/fcm/send/phone';
-const subscription = { endpoint, keys: { p256dh: 'k', auth: 'a' } };
+const subscription = { endpoint, keys: { p256dh: 'B' + 'A'.repeat(86), auth: 'A'.repeat(22) } };
 const caller = (db: ReturnType<typeof fakeDatabase>) =>
   createCaller({ prisma: db.prisma, headers: new Headers(), session: sessionFor() });
 
