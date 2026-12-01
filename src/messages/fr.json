@@ -6040,6 +6040,7 @@
       "a1": "Sur le portail de résidence permanente, chaque document téléversé doit peser 4 Mo au maximum. Au-delà, le portail refuse le fichier : il faut le compresser ou le découper sans perdre en lisibilité.",
       "q2": "Comment passer un PDF sous 4 Mo ?",
       "a2": "Regroupez les pages d'un même document dans un seul PDF, dans l'ordre demandé, puis compressez-le jusqu'à passer sous 4 Mo. Vérifiez ensuite que le texte reste lisible : un document illisible peut retarder ou bloquer votre demande."
-    }
+    },
+    "sources": "Sources officielles :"
   }
 }

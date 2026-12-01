@@ -1,7 +1,7 @@
 'use client';
 
 import { RotateCcw } from 'lucide-react';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { useId, type ReactNode } from 'react';
 
 import { AmountInput } from '@/features/budget/components/amount-input';
@@ -12,19 +12,21 @@ import { useFormatMoney } from '@/features/budget/hooks/use-format-money';
 import { convert, type BudgetEstimate, type BudgetLine, type Rates } from '@/features/budget/lib/estimate-budget';
 import { LONG_DAY, noonUtc } from '@/features/budget/lib/day';
 
-/** « Source : IRCC · vérifié le 30 avril 2026 », the source linked when it has a page. */
+/** « Source : IRCC · vérifié le 30 avril 2026 », the source linked when it has a page (in the visitor's language). */
 export function SourceNote({ source, checkedOn, message }: { source: LineSource; checkedOn: string; message: 'source' | 'fundsSource' }): ReactNode {
   const t = useTranslations('Budget.estimator');
   const format = useFormatter();
+  const locale = useLocale();
   const date = format.dateTime(noonUtc(checkedOn), LONG_DAY);
+  const href = typeof source.url === 'object' ? source.url[locale === 'en' ? 'en' : 'fr'] : source.url;
   return (
     <p className="mt-1.5 text-caption leading-relaxed text-slate lg:mt-1">
       {t.rich(message, {
         source: source.name,
         date,
         src: (chunks) =>
-          source.url ? (
-            <a href={source.url} target="_blank" rel="noreferrer" className="font-semibold text-navy-deep underline underline-offset-2">
+          href ? (
+            <a href={href} target="_blank" rel="noreferrer" className="font-semibold text-navy-deep underline underline-offset-2">
               {chunks}
             </a>
           ) : (

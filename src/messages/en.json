@@ -6023,6 +6023,7 @@
       "a1": "On the permanent residence portal, each uploaded document must be 4 MB or less. Above that, the portal rejects the file: it has to be compressed or split without losing readability.",
       "q2": "How do you get a PDF under 4 MB?",
       "a2": "Merge the pages of one document into a single PDF, in the order requested, then compress it until it is under 4 MB. Then check the text is still readable: an unreadable document can delay or stop your application."
-    }
+    },
+    "sources": "Official sources:"
   }
 }

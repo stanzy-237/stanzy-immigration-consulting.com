@@ -34,7 +34,7 @@ export const GUIDE_FOR = {
 } as const;
 export type GuideKey = (typeof GUIDE_FOR)[keyof typeof GUIDE_FOR];
 
-const IRCC_FEES_FR = 'https://ircc.canada.ca/francais/information/frais/frais.asp';
+const IRCC_FEES_FR = 'https://ircc.canada.ca/francais/information/frais/bareme.asp';
 const IRCC_FEES_EN = 'https://ircc.canada.ca/english/information/fees/fees.asp';
 const BIOMETRICS_FR = 'https://www.canada.ca/fr/immigration-refugies-citoyennete/campagnes/biometrie.html';
 const BIOMETRICS_EN = 'https://www.canada.ca/en/immigration-refugees-citizenship/campaigns/biometrics.html';
