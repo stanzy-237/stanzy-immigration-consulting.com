@@ -1,10 +1,11 @@
 'use client';
 
-import { ChevronDown } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { useLocale, useTranslations } from 'next-intl';
 import { useState, type ReactNode } from 'react';
 
 import { JsonLd } from '@/components/json-ld';
+import { IRCC_SOURCES } from '@/features/shared/data/ircc-sources';
 
 /** The tools with an « En bref » block, keyed like `ToolAnswers.<tool>` in the messages. */
 export type ToolAnswersKey = 'crs' | 'fsw' | 'nclc' | 'draws' | 'ita' | 'budget' | 'checklist' | 'pdf';
@@ -19,10 +20,13 @@ const QUESTIONS = [
  * questions people search for, each an H2 with a 40–60-word answer that search
  * and answer engines can quote, plus the same pairs as FAQPage data. Both
  * answers are open on a computer; on a phone they fold, the first one open.
- * Folded answers stay in the HTML, so they are still read.
+ * Folded answers stay in the HTML, so they are still read. Under them, the
+ * official IRCC pages the answers rest on, in the visitor's language.
  */
 export function ToolAnswers({ tool }: { tool: ToolAnswersKey }): ReactNode {
   const t = useTranslations('ToolAnswers');
+  const lang = useLocale() === 'en' ? 'en' : 'fr';
+  const sources = IRCC_SOURCES[tool].map((source) => source[lang]);
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const titleId = `${tool}-answers-title`;
   const items = QUESTIONS.map(({ q, a }) => ({ question: t(`${tool}.${q}`), answer: t(`${tool}.${a}`) }));
@@ -73,6 +77,23 @@ export function ToolAnswers({ tool }: { tool: ToolAnswersKey }): ReactNode {
           );
         })}
       </ul>
+      {sources.length > 0 && (
+        <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-body-sm text-slate">
+          <span>{t('sources')}</span>
+          {sources.map((source) => (
+            <a
+              key={source.url}
+              href={source.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-semibold text-steel-blue underline-offset-2 hover:underline"
+            >
+              {source.title}
+              <ArrowUpRight aria-hidden={true} className="size-3.5" />
+            </a>
+          ))}
+        </p>
+      )}
     </section>
   );
 }

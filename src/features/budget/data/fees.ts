@@ -7,7 +7,8 @@ export const LANGUAGE_TESTS = ['TEF', 'TCF', 'IELTS', 'CELPIP'] as const;
 export type LineBasis = 'adult' | 'child' | 'person' | 'assessed' | 'testTaker';
 
 /** Where a price comes from; no URL when Stanzy estimated it. */
-export type LineSource = { name: string; url?: string };
+/** Where a price comes from; an official page in each site language when it has one. */
+export type LineSource = { name: string; url?: string | { fr: string; en: string } };
 
 export type FeeDefinition = {
   /** One person's price, in `currency`. */
@@ -21,7 +22,10 @@ export type FeeDefinition = {
 
 const IRCC: LineSource = {
   name: 'IRCC',
-  url: 'https://ircc.canada.ca/francais/information/frais/frais.asp',
+  url: {
+    fr: 'https://ircc.canada.ca/francais/information/frais/bareme.asp',
+    en: 'https://ircc.canada.ca/english/information/fees/fees.asp',
+  },
 };
 /** IRCC's fee list in force since 30 April 2026. */
 const IRCC_CHECKED_ON = '2026-04-30';
@@ -94,6 +98,9 @@ export const FUNDS_TABLE = [15_263, 19_001, 23_360, 28_362, 32_168, 36_280, 40_3
 export const FUNDS_PER_EXTRA_PERSON = 4_112;
 export const FUNDS_SOURCE: LineSource = {
   name: 'IRCC',
-  url: 'https://ircc.canada.ca/francais/immigrer-canada/entree-express/admissibilite/fonds.asp',
+  url: {
+    fr: 'https://www.canada.ca/fr/immigration-refugies-citoyennete/services/immigrer-canada/entree-express/documents/preuve-fonds-suffisants.html',
+    en: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/proof-funds.html',
+  },
 };
 export const FUNDS_CHECKED_ON = '2025-07-07';
