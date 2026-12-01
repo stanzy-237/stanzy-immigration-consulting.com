@@ -230,9 +230,16 @@ describe('the Client’s documents', () => {
         message: 'DOCUMENT_FILE_INVALID',
       });
     }
+    // A message file's key (or a Contrat's) is never taken as a Version.
+    for (const nested of ['dossiers/dos_1/messages/5f1c.bin', 'dossiers/dos_1/contracts/5f1c.bin']) {
+      await expect(as(asAminata).addVersion(version(id, { objectKey: nested }))).rejects.toMatchObject({
+        message: 'DOCUMENT_FILE_INVALID',
+      });
+    }
     storage.objectSize.mockResolvedValue(5000);
     await expect(as(asAminata).addVersion(version(id))).rejects.toMatchObject({ message: 'DOCUMENT_FILE_INVALID' });
-    expect(storage.deleteObjects).toHaveBeenCalledWith('private', [OBJECT]);
+    // Refused but left in place: the key may already belong to a recorded file.
+    expect(storage.deleteObjects).not.toHaveBeenCalled();
     storage.objectSize.mockResolvedValue(null);
     await expect(as(asAminata).addVersion(version(id))).rejects.toMatchObject({ message: 'DOCUMENT_FILE_INVALID' });
     expect(db.tables.documentVersion).toHaveLength(0);

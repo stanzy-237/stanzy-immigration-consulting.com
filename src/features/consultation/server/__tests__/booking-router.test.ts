@@ -17,7 +17,7 @@ type Row = Record<string, unknown> & { id: string };
  * stand-in for the Consultations, Réunions and Comptes. The slot and hold rules run for real;
  * the Compte creation (Better Auth + e-mail) is replaced and watched.
  */
-function fakeDatabase({ consultations = [] as Row[], emails = [] as string[] } = {}) {
+function fakeDatabase({ consultations = [] as Row[], emails = [] as string[], verified = false } = {}) {
   const rows: Row[] = consultations.map((c) => ({ ...c }));
   const matches = (row: Row, where: Record<string, unknown>): boolean =>
     Object.entries(where).every(([key, condition]) => {
@@ -44,7 +44,7 @@ function fakeDatabase({ consultations = [] as Row[], emails = [] as string[] } =
       findFirst: async ({ where }: { where: Record<string, unknown> }) => rows.filter((r) => matches(r, where)).at(-1) ?? null,
       findUnique: async ({ where }: { where: { id: string } }) => {
         const row = rows.find((r) => r.id === where.id);
-        return row ? { ...row, account: { name: 'Aminata Diallo', email: 'aminata@example.com' } } : null;
+        return row ? { ...row, account: { name: 'Aminata Diallo', email: 'aminata@example.com', emailVerified: verified } } : null;
       },
       create: async ({ data }: { data: Record<string, unknown> }) => {
         const row = { id: `con_${++seq}`, status: 'HELD', meetingId: null, topics: [], crsScore: null, itaReceived: null, situation: null, ...data };
@@ -221,6 +221,31 @@ describe('consultation.book, « Changer »', () => {
     const { db } = fakeDatabase();
     await callerFor(db, sessionFor()).book({ start: at('2026-11-24', '09:00'), contact, locale: 'fr' });
     await expect(callerFor(db, sessionFor()).book({ start: at('2026-11-24', '09:00'), contact, locale: 'fr' })).resolves.toMatchObject({ token: null });
+  });
+});
+
+describe('consultation hold secret, once the Compte is claimed', () => {
+  it('no longer reaches the booking after the e-mail owner confirms the Compte', async () => {
+    const fake = fakeDatabase();
+    const first = await callerFor(fake.db).book({ start: at('2026-11-24', '09:00'), contact, locale: 'fr' });
+    const claimed = fakeDatabase({ consultations: fake.rows, verified: true });
+
+    await expect(callerFor(claimed.db).booking({ id: first.id, token: first.token! })).rejects.toMatchObject({ code: 'NOT_FOUND' });
+    await expect(
+      callerFor(claimed.db).book({ start: at('2026-11-24', '11:00'), contact, locale: 'fr', previous: { id: first.id, token: first.token! } }),
+    ).rejects.toMatchObject({ code: 'NOT_FOUND' });
+  });
+
+  it('does not let a signed-out « Changer » act from a booking that is no longer held', async () => {
+    const fake = fakeDatabase();
+    const first = await callerFor(fake.db).book({ start: at('2026-11-24', '09:00'), contact, locale: 'fr' });
+    fake.rows.find((r) => r.id === first.id)!.status = 'PAID';
+
+    await expect(
+      callerFor(fake.db).book({ start: at('2026-11-24', '11:00'), contact, locale: 'fr', previous: { id: first.id, token: first.token! } }),
+    ).rejects.toMatchObject({ code: 'NOT_FOUND' });
+    // The payer still follows their own booking with the secret.
+    await expect(callerFor(fake.db).booking({ id: first.id, token: first.token! })).resolves.toBeTruthy();
   });
 });
 

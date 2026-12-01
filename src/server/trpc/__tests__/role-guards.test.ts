@@ -35,6 +35,12 @@ function signedInAs(status: AccountStatus, role: AccountRole = 'MEMBER'): Curren
 }
 
 describe('consultantProcedure', () => {
+  it('refuses a CONSULTANT-role Account whose address was never confirmed', async () => {
+    const unconfirmed = sessionFor({ role: 'CONSULTANT' });
+    unconfirmed.account.emailVerified = false;
+    await expect(callerAs(unconfirmed).consultantOnly()).rejects.toMatchObject({ code: 'FORBIDDEN' });
+  });
+
   it('rejects a signed-out call as UNAUTHORIZED', async () => {
     await expect(callerAs(null).consultantOnly()).rejects.toMatchObject({ code: 'UNAUTHORIZED' });
   });

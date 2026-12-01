@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { BLOG_IMAGE_MAX_BYTES, BLOG_IMAGE_TYPES, blogImageKey } from '@/features/blog/lib/upload-image';
 import { getCurrentSession } from '@/server/auth/session';
 import { presignUpload, publicObjectUrl } from '@/server/storage/r2';
+import { isConsultant } from '@/features/dossiers/server/dossier-access';
 
 /**
  * Where the editor sends a Blog image: a key under `blog/` in the public R2
@@ -12,7 +13,7 @@ import { presignUpload, publicObjectUrl } from '@/server/storage/r2';
  */
 export async function POST(request: Request): Promise<NextResponse> {
   const session = await getCurrentSession(request.headers);
-  if (session?.account.role !== 'CONSULTANT') return NextResponse.json({ error: 'FORBIDDEN' }, { status: 403 });
+  if (!session || !isConsultant(session)) return NextResponse.json({ error: 'FORBIDDEN' }, { status: 403 });
 
   const { fileName, contentType, size } = (await request.json()) as Record<string, unknown>;
   if (

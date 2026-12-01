@@ -151,4 +151,9 @@ describe('toCsv', () => {
       '﻿Date;Note\r\n2026-01-05;"Loyer; janvier"\r\n2026-01-06;"Dit ""oui"""\r\n',
     );
   });
+
+  it('keeps text that looks like a formula as text, and leaves numbers alone', () => {
+    expect(toCsv([['=1+1', '+33 6', '-x', '@SUM(A1)', -500]])).toBe("﻿'=1+1;'+33 6;'-x;'@SUM(A1);-500\r\n");
+    expect(toCsv([['=HYPERLINK("http://x";"y")']])).toBe('﻿"\'=HYPERLINK(""http://x"";""y"")"\r\n');
+  });
 });

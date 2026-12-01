@@ -31,16 +31,26 @@ export async function prepareEncryptedUpload(prefix: string): Promise<{ objectKe
   return { objectKey, uploadUrl: await presignUpload('private', objectKey, ENCRYPTED_CONTENT_TYPE) };
 }
 
+/** Where an upload may sit: anywhere under its folder, or (`direct`) right in it, not in a sub-folder. */
+export type UploadPlace = { direct?: boolean };
+
 /**
- * Whether the browser really stored the file it announces: under `prefix`,
- * and exactly 16 bytes (the GCM tag) larger than its plain size. A file that
- * doesn't match is removed. Throws DOCUMENT_FILE_INVALID.
+ * Whether the browser really stored the file it announces: under `prefix`
+ * (directly in it when `direct`), and exactly 16 bytes (the GCM tag) larger
+ * than its plain size. Throws DOCUMENT_FILE_INVALID. A file that doesn't match
+ * is left in place: the key may be one already recorded elsewhere (a Version,
+ * a message file), and refusing must never remove a file another row holds.
  */
-export async function checkEncryptedUpload(objectKey: string, prefix: string, plainSize: number): Promise<void> {
+export async function checkEncryptedUpload(
+  objectKey: string,
+  prefix: string,
+  plainSize: number,
+  place: UploadPlace = {},
+): Promise<void> {
   if (!isKeyUnder(objectKey, prefix)) throw new Error('DOCUMENT_FILE_INVALID');
+  if (place.direct && objectKey.slice(prefix.length).includes('/')) throw new Error('DOCUMENT_FILE_INVALID');
   const size = await objectSize('private', objectKey).catch(() => null);
   if (size === plainSize + 16 && size <= ENCRYPTED_FILE_MAX_BYTES) return;
-  if (size !== null) await deleteObjects('private', [objectKey]);
   throw new Error('DOCUMENT_FILE_INVALID');
 }
 
@@ -52,9 +62,10 @@ export async function checkEncryptedUpload(objectKey: string, prefix: string, pl
 export async function acceptEncryptedUpload(
   file: { objectKey: string; key: string; size: number },
   prefix: string,
+  place: UploadPlace = {},
 ): Promise<string> {
   try {
-    await checkEncryptedUpload(file.objectKey, prefix, file.size);
+    await checkEncryptedUpload(file.objectKey, prefix, file.size, place);
   } catch {
     throw new TRPCError({ code: 'BAD_REQUEST', message: 'DOCUMENT_FILE_INVALID' });
   }

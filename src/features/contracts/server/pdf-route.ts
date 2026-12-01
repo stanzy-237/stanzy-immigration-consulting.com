@@ -48,7 +48,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
  */
 export async function POST(request: Request): Promise<Response> {
   const session = await getCurrentSession(request.headers);
-  if (session?.account.role !== 'CONSULTANT') return new NextResponse(null, { status: 403 });
+  if (!session || !isConsultant(session)) return new NextResponse(null, { status: 403 });
   const input = previewInput.safeParse(await request.json().catch(() => null));
   if (!input.success) return NextResponse.json({ error: 'INVALID' }, { status: 400 });
   const { bytes } = await contractPdf({

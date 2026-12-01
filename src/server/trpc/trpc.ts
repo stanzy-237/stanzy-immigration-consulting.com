@@ -45,9 +45,15 @@ export const protectedProcedure = t.procedure.use(({ ctx, next }) => {
   return next({ ctx: { ...ctx, session: ctx.session } });
 });
 
-/** The consultant only. Everyone else gets `FORBIDDEN`, even Clients. */
+/**
+ * The consultant only, with a confirmed address. Everyone else gets
+ * `FORBIDDEN`, even Clients: the role comes from CONSULTANT_EMAILS when the
+ * Account is created, so only owning that mailbox makes it count.
+ */
 export const consultantProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.session.account.role !== 'CONSULTANT') throw new TRPCError({ code: 'FORBIDDEN' });
+  if (ctx.session.account.role !== 'CONSULTANT' || !ctx.session.account.emailVerified) {
+    throw new TRPCError({ code: 'FORBIDDEN' });
+  }
   return next();
 });
 

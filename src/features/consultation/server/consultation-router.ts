@@ -33,16 +33,25 @@ export type ConsultationSlots = {
   days: SlotDay[];
 };
 
-/** The booking `ref` names, if its signed-in Compte or the browser holding its secret asks; else NOT_FOUND. */
+/**
+ * The booking `ref` names, if its signed-in Compte or the browser holding its
+ * secret asks; else NOT_FOUND. The secret stands in for a session only while
+ * the Compte is unconfirmed: once its owner confirms the e-mail (or resets the
+ * password) they are signed in, and a secret kept by whoever booked with their
+ * address no longer reaches the Compte.
+ */
 async function ownedBooking(ctx: TRPCContext, ref: { id: string; token?: string }) {
   const booking = await ctx.prisma.consultation.findUnique({
     where: { id: ref.id },
-    include: { account: { select: { name: true, email: true } } },
+    include: { account: { select: { name: true, email: true, emailVerified: true } } },
   });
   const mine =
     booking &&
     ((ctx.session && booking.accountId === ctx.session.account.id) ||
-      (ref.token && booking.holdTokenHash && hashHoldToken(ref.token) === booking.holdTokenHash));
+      (ref.token &&
+        booking.holdTokenHash &&
+        !booking.account.emailVerified &&
+        hashHoldToken(ref.token) === booking.holdTokenHash));
   if (!booking || !mine) throw new TRPCError({ code: 'NOT_FOUND' });
   return booking;
 }
@@ -83,6 +92,8 @@ export const consultationRouter = createTRPCRouter({
 
       // « Changer »: the Compte that held the previous slot books again.
       const previous = input.previous ? await ownedBooking(ctx, input.previous) : null;
+      // Signed out, only a booking still held moves: a paid or cancelled one gives no say over the Compte.
+      if (previous && !ctx.session && previous.status !== 'HELD') throw new TRPCError({ code: 'NOT_FOUND' });
       let accountId = ctx.session?.account.id ?? previous?.accountId;
 
       // Checked before any Compte is created, so a taken slot creates nothing.

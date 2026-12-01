@@ -5,6 +5,7 @@ import { openSigningAsset, storeSigningAsset } from '@/features/signatures/serve
 import { uploadRefused } from '@/features/dossiers/server/upload-route';
 import { getCurrentSession } from '@/server/auth/session';
 import { prisma } from '@/server/db/client';
+import { isConsultant } from '@/features/dossiers/server/dossier-access';
 
 const isKind = (value: unknown): value is AssetKind => ASSET_KINDS.includes(value as AssetKind);
 
@@ -15,7 +16,7 @@ const isKind = (value: unknown): value is AssetKind => ASSET_KINDS.includes(valu
  */
 export async function POST(request: Request): Promise<NextResponse> {
   const session = await getCurrentSession(request.headers);
-  if (session?.account.role !== 'CONSULTANT') return NextResponse.json({ error: 'FORBIDDEN' }, { status: 403 });
+  if (!session || !isConsultant(session)) return NextResponse.json({ error: 'FORBIDDEN' }, { status: 403 });
   const form = await request.formData().catch(() => null);
   const kind = form?.get('kind');
   const file = form?.get('file');
@@ -36,7 +37,7 @@ export async function POST(request: Request): Promise<NextResponse> {
 /** The signature or the stamp, decrypted, for the consultant's preview. */
 export async function GET(request: Request, { params }: { params: Promise<{ kind: string }> }): Promise<Response> {
   const session = await getCurrentSession(request.headers);
-  if (session?.account.role !== 'CONSULTANT') return new NextResponse(null, { status: 403 });
+  if (!session || !isConsultant(session)) return new NextResponse(null, { status: 403 });
   const { kind } = await params;
   const upper = kind.toUpperCase();
   if (!isKind(upper)) return new NextResponse(null, { status: 404 });

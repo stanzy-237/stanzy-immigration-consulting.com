@@ -133,6 +133,12 @@ export function createAuth(deps: AuthDeps) {
             clientSecret: deps.google.clientSecret,
             // Let people with several Google accounts pick the right one.
             prompt: 'select_account',
+            // Like email sign-up: no session for an Account whose address
+            // Google does not vouch for. Without it, a Google identity with an
+            // unconfirmed email would be signed in at once on a new Account for
+            // that address (and get the consultant role on a CONSULTANT_EMAILS
+            // address no Account holds yet).
+            requireEmailVerification: true,
           },
         }
       : {},

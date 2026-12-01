@@ -231,7 +231,10 @@ export const documentsRouter = createTRPCRouter({
     writable(dossier);
     // Historique personnel, Renseignements sur la famille: filled in on their form, never a file.
     if (isFormKind(document.kind)) throw refuse('DOCUMENT_IS_FORM');
-    const wrappedKey = await acceptEncryptedUpload(input, dossierFilePrefix(dossier.id));
+    const wrappedKey = await acceptEncryptedUpload(input, dossierFilePrefix(dossier.id), {
+      // Right in the Dossier's folder: a message file (messages/) or a Contrat (contracts/) is never a Version.
+      direct: true,
+    });
 
     const version = await nextVersion(ctx.prisma, document.id, {
       fileName: input.fileName,

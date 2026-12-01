@@ -24,7 +24,9 @@ const dossierFields = {
 
 export type DossierRow = Prisma.DossierGetPayload<{ select: typeof dossierFields }>;
 
-export const isConsultant = (session: CurrentSession): boolean => session.account.role === 'CONSULTANT';
+/** The consultant, with a confirmed address (see consultantProcedure). */
+export const isConsultant = (session: CurrentSession): boolean =>
+  session.account.role === 'CONSULTANT' && session.account.emailVerified;
 
 /** The consultant reaches every Dossier, a Client only their own; anyone else gets NOT_FOUND, as if it didn't exist. */
 function reachable<T extends DossierRow>(session: CurrentSession, dossier: T | null): T {
