@@ -28,6 +28,10 @@ tRPC data is prefetched in the route and read with `useSuspenseQuery` under a sk
 
 Changes at a **trust boundary** are reviewed with the `security-audit` skill and hold the project's security rules. Every agent MUST read `docs/agents/security.md` before planning, specifying or changing: an id-taking procedure or API route, a permission or consultant check, sign-in or account flows, uploads and stored files, secret links or tokens, payments, webhooks or cron, text a Client types that reaches a PDF, e-mail, CSV or HTML, the service worker, a public (signed-out) mutation, or a CI workflow holding secrets.
 
+### SEO (mandatory)
+
+Public pages keep the SEO baseline: shared metadata, a share card per language, one H1, structured data, sourced facts. Every agent MUST read `docs/agents/seo.md` before adding or renaming a public page, or changing its title, description, headings, copy, images or links.
+
 ### Consultation (mandatory)
 
 The paid Consultation (booking, payment, promo codes, Mon espace, the dashboard's Consultations, Codes promo and Aperçu, its e-mails) is designed in Paper. Every agent MUST read `docs/design/consultation.md` before planning, specifying or building any part of it. Its motion (the public Consultation page included) is specified in `docs/design/consultation-motion.md`: every agent MUST read it before animating any Consultation screen, and adds a row there before building a new motion.
