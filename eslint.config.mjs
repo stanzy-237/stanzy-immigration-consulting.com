@@ -4,7 +4,8 @@ import nextTypescript from 'eslint-config-next/typescript';
 /** @type {import('eslint').Linter.Config[]} */
 const eslintConfig = [
   {
-    ignores: ['.next/**', 'node_modules/**', 'next-env.d.ts', 'coverage/**'],
+    // .agents/skills: vendored agent skills (their own helper scripts), not app code.
+    ignores: ['.next/**', 'node_modules/**', 'next-env.d.ts', 'coverage/**', '.agents/**'],
   },
   ...nextCoreWebVitals,
   ...nextTypescript,
