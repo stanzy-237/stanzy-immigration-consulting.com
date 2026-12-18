@@ -1,13 +1,13 @@
 # Stanzy Immigration Consulting
 
-The platform for Stanzy's Canadian immigration consulting practice: free Express Entry self-service tools, a blog, and paid consulting services, delivered as an installable progressive web app with a French-first audience.
+The platform for Stanzy's Canadian immigration consulting practice: free self-service tools for several Programmes (Entrée Express first, then the PPICR and the PPICF), credit-based Outils IA, Stanzy Jobs, a blog, and paid consulting services, delivered as an installable progressive web app with a French-first audience. One domain serves every Programme (ADR 0008).
 
 ## Language
 
 ### Express Entry domain
 
 **Entrée Express** (Express Entry):
-Canada's federal online system for managing skilled-worker immigration applications. The umbrella the free tools serve.
+Canada's federal online system for managing skilled-worker immigration applications. The first Programme the platform served, and still the home of the CRS, Tirage, CNP and Checklist tools.
 
 **CRS** (Comprehensive Ranking System / Système de classement global):
 The points score that ranks candidates in the Entrée Express pool. Subject of the main calculator tool.
@@ -45,6 +45,21 @@ _Avoid_: conflating with CRS.
 **NCLC / CLB** (Niveaux de compétence linguistique canadiens / Canadian Language Benchmarks):
 Canada's language levels, 1 to 12: NCLC for French, CLB for English. Each approved test's results convert to a level per skill (speaking, listening, reading, writing); a program's minimum applies to every skill, so the weakest one decides. Subject of its own calculator.
 _Avoid_: "score" for the level (the score is the test's own result, e.g. TCF 699).
+
+### Programmes
+
+**Programme**:
+A Canadian immigration pathway the platform has its own section for, under one domain: « Stanzy Entrée Express », « Stanzy PPICR », « Stanzy PPICF ». Each has a page that gathers its tools and articles.
+_Avoid_: separate sites or sub-domains per Programme (ADR 0008).
+
+**PPICR** (RCIP — Rural Community Immigration Pilot):
+IRCC's Programme pilote d'immigration dans les communautés rurales: permanent residence through a job offer from an employer designated by a participating rural community (Greater Sudbury among them), then the community's recommendation. Written « PPICR (RCIP) » at its first mention on a page.
+
+**PPICF** (FCIP — Francophone Community Immigration Pilot):
+IRCC's Programme pilote d'immigration dans les communautés francophones, built like the PPICR for French-speaking candidates and francophone communities outside Québec. Written « PPICF (FCIP) » at its first mention on a page.
+
+**Communauté désignée** (Designated community):
+A community taking part in the PPICR or PPICF, which designates its employers and recommends candidates.
 
 ### Platform concepts
 
@@ -269,3 +284,67 @@ The EDE price calculated from a Demande de devis with the consultant's private f
 **Formation TCF Canada**:
 French-exam preparation. **Not built in this project** — it lives on a separate platform and is linked out to.
 _Avoid_: treating this as an in-platform product.
+
+### Outils IA (credit-based)
+
+**Outils IA** (AI tools):
+The tools that run on an AI model and cost Crédits Stanzy: Recherche CNP IA, Lettre explicative, Lettre de référence, CV pour une offre, Lettre de motivation, and the Assistant Stanzy beyond its free questions. Open to any signed-in Account, Client or not. Every model call goes through Vercel AI Gateway (ADR 0010). What an Outil IA produces is private to its Account; there is no public gallery.
+_Avoid_: "IA" alone as a product name.
+
+**Crédits Stanzy** (Credits):
+The one balance an Account spends on every Outil IA. Bought in Paquets de crédits through SasPay, or given (2 welcome credits on sign-up). Non-refundable, never expire.
+_Avoid_: "jetons", "tokens" (tokens are what the AI model counts, never shown to a User).
+
+**Paquet de crédits** (Credit pack):
+A number of Crédits Stanzy sold at one price, set in the Tableau de bord. Its buyer pays the SasPay fees.
+
+**Coût en crédits** (Credit cost):
+The fixed number of Crédits Stanzy an Action IA costs, set per action in the Tableau de bord and shown before it runs (ADR 0009). Debited only when the action succeeds.
+
+**Registre de crédits** (Credit ledger):
+Every movement of an Account's Crédits Stanzy, one line each: purchase, gift, spend, refund. The balance is their sum.
+
+**Action IA** (AI action):
+One run of an Outil IA that costs credits: a CNP search, a letter, a CV, a set of retouches beyond the free ones.
+
+**Retouche** (Retouch):
+Asking the AI to rewrite a passage the User selected in a generated letter or CV. The first three per document are free.
+
+**Recherche CNP IA** (AI CNP search):
+The Outil IA that finds the CNP code of a job from its title, from an imported list of tasks, or from its title and employer: then it also writes personalised tasks from what it finds about the employer. It only picks codes from the official CNP 2021 list. The free keyword search of the CNP list is not an Outil IA.
+
+**Lettre explicative** (Letter of explanation):
+A letter to IRCC explaining a point of an application (origin of funds, a gap, a name mismatch…), written by the AI from what the User writes or from documents they import, in a sub-model per case. Dates and amounts come only from the documents; anything missing is left « [à compléter] » with a note at the bottom. Edited in place, exported to PDF or Word.
+
+**Lettre de référence** (Employment reference letter):
+A draft attestation de l'employeur, written by the AI for the employer to put on letterhead, sign and stamp: employer, signatory, employee, poste, CNP, dates, hours, pay, tasks. Sub-models: emploi en cours, emploi passé, prime ou revenu.
+_Avoid_: "attestation" alone (the signed letter is the employer's, not Stanzy's).
+
+**Modèle interne** (Internal template):
+A letter template the AI writes from. Kept in the Tableau de bord, never shown to Users.
+
+**Assistant Stanzy**:
+The AI assistant that answers questions on Canadian immigration procedures from cited, checked sources only (IRCC pages, the blog, this glossary), points to the right tool, and to a Consultation once a case is personal. Built with eve. Some free questions a day, then Crédits Stanzy. Reads no Dossier.
+
+### Stanzy Jobs
+
+**Stanzy Jobs**:
+The job-search part of the platform: the Offres d'emploi, the Candidatures, the CV pour une offre and its Lettre de motivation, and the Extension Stanzy Jobs.
+
+**Offre d'emploi** (Job posting):
+A job a User wants to apply to: from the Job Bank open data list, pasted, shared from a phone, or sent by the Extension. Its text is what the AI tailors a CV and a Lettre de motivation to.
+
+**Candidature** (Application):
+One Offre d'emploi a User applies to, with its CV, Lettre de motivation, prepared e-mail and status (enregistrée, envoyée, entretien, offre reçue, refusée).
+
+**CV pour une offre** (Tailored CV):
+A Canadian-format CV (no photo, age or marital status; one or two pages) written by the AI from the User's Profil professionnel and one Offre d'emploi.
+
+**Profil professionnel** (Professional profile):
+The User's experience, studies and skills, entered once by importing their current CV or through a questionnaire, which every CV pour une offre starts from.
+
+**Extension Stanzy Jobs** (Browser extension):
+The desktop Chrome extension that sends the text of a job posting, selected or copied, to Stanzy and starts its CV, Lettre de motivation and prepared e-mail in the background. Signed in with a Jeton d'extension; reads a page only when the User acts.
+
+**Jeton d'extension** (Extension token):
+The scoped, revocable credential the Extension Stanzy Jobs holds after its User signs in on the site: it can only act on Stanzy Jobs, lasts about 30 days, and is revoked from « Mon espace » (ADR 0012).
