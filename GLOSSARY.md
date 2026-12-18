@@ -329,10 +329,11 @@ The AI assistant that answers questions on Canadian immigration procedures from 
 ### Stanzy Jobs
 
 **Stanzy Jobs**:
-The job-search part of the platform: the Offres d'emploi, the Candidatures, the CV pour une offre and its Lettre de motivation, and the Extension Stanzy Jobs.
+The job-application part of the platform: the Candidatures, the CV pour une offre and its Lettre de motivation, and the Extension Stanzy Jobs. Not a job board.
+_Avoid_: "job board" (Stanzy lists no jobs).
 
 **Offre d'emploi** (Job posting):
-A job a User wants to apply to: from the Job Bank open data list, pasted, shared from a phone, or sent by the Extension. Its text is what the AI tailors a CV and a Lettre de motivation to.
+A job a User wants to apply to, whose text they bring: sent by the Extension Stanzy Jobs from any job site, pasted, or shared from a phone. Stanzy keeps no job list of its own. Its text is what the AI tailors a CV and a Lettre de motivation to.
 
 **Candidature** (Application):
 One Offre d'emploi a User applies to, with its CV, Lettre de motivation, prepared e-mail and status (enregistrée, envoyée, entretien, offre reçue, refusée).
