@@ -81,6 +81,7 @@ model Account {
   problemReports    ProblemReport[]
   consultations     Consultation[]
   promoCodes        PromoCode[]
+  creditEntries     CreditEntry[]
 
   @@map("account")
 }
@@ -1734,4 +1735,81 @@ model PromoCode {
 
   @@index([code])
   @@map("promo_code")
+}
+
+// ─── Crédits Stanzy (#195, ADR 0009) ─────────────────────────────────────────
+// Every Outil IA is paid with one balance. No price or credit cost lives in the
+// code: packs, costs and the welcome gift are set in the Tableau de bord.
+
+/// Why a line of the Registre de crédits moved the balance.
+enum CreditEntryKind {
+  /// A Paquet de crédits paid through SasPay.
+  PURCHASE
+  /// Given: the welcome credits, or a gift from the consultant.
+  GIFT
+  /// An Action IA that succeeded (negative).
+  SPEND
+  /// An Action IA that failed after its spend: the credits come back.
+  REFUND
+  /// The consultant's correction, with its note (either sign).
+  ADJUSTMENT
+}
+
+/// GLOSSARY: Registre de crédits. One movement of an Account's Crédits Stanzy;
+/// the balance is the sum of `delta`. Lines are never updated or deleted.
+model CreditEntry {
+  id        String          @id @default(cuid())
+  accountId String
+  account   Account         @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  /// Credits added (positive) or taken (negative).
+  delta     Int
+  kind      CreditEntryKind
+  /// The Action IA a SPEND or REFUND is for (`CREDIT_ACTIONS`).
+  action    String?
+  /// What the line is for, unique so a retry never counts twice:
+  /// `welcome:<accountId>`, `purchase:<id>`, `spend:<run>`, `refund:<run>`.
+  reference String          @unique
+  /// The consultant's words on a GIFT or ADJUSTMENT.
+  note      String?
+  createdAt DateTime        @default(now())
+
+  @@index([accountId, createdAt])
+  @@map("credit_entry")
+}
+
+/// GLOSSARY: Coût en crédits. What one Action IA costs, set in the Tableau de
+/// bord. An action with no row can't run yet.
+model CreditActionCost {
+  /// One of `CREDIT_ACTIONS`.
+  action    String   @id
+  credits   Int
+  updatedAt DateTime @updatedAt
+
+  @@map("credit_action_cost")
+}
+
+/// GLOSSARY: Paquet de crédits. Sold through SasPay; its buyer pays SasPay's fees.
+model CreditPack {
+  id        String   @id @default(cuid())
+  credits   Int
+  /// XAF.
+  price     Int
+  /// Off: no longer sold. Packs are never deleted, past purchases point at them.
+  active    Boolean  @default(true)
+  /// Order on the page, smallest first.
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("credit_pack")
+}
+
+/// The Outils IA's settings, one row.
+model CreditSettings {
+  id             String   @id @default("default")
+  /// Given once to each Account whose address is confirmed. 0: none.
+  welcomeCredits Int      @default(0)
+  updatedAt      DateTime @updatedAt
+
+  @@map("credit_settings")
 }

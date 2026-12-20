@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowRight, ChevronDown, Flag, FolderOpen, LayoutDashboard, LogOut, Menu, UserRound } from 'lucide-react';
+import { ArrowRight, ChevronDown, Coins, Flag, FolderOpen, LayoutDashboard, LogOut, Menu, UserRound } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import {
@@ -254,6 +254,7 @@ export function SiteNav(): ReactNode {
               dashboard={dashboardUrl ? { href: dashboardUrl, label: t('dashboard') } : null}
               mySpaceLabel={account?.isConsultant ? null : t('mySpace')}
               myAccountLabel={account?.isConsultant ? null : t('myAccount')}
+              myCreditsLabel={account?.isConsultant ? null : t('myCredits')}
               reportLabel={t('report')}
               onReport={(): void => setReporting(true)}
               signOutLabel={t('signOut')}
@@ -447,6 +448,8 @@ type AccountMenuProps = {
   mySpaceLabel: string | null;
   /** « Mon compte » (name, password, devices, notifications), for everyone but the consultant. */
   myAccountLabel: string | null;
+  /** « Mes crédits », the Outils IA's balance (#195), for everyone but the consultant. */
+  myCreditsLabel: string | null;
   /** « Signaler un problème » (#160). */
   reportLabel: string;
   onReport: () => void;
@@ -460,6 +463,7 @@ function AccountMenu({
   dashboard,
   mySpaceLabel,
   myAccountLabel,
+  myCreditsLabel,
   reportLabel,
   onReport,
   signOutLabel,
@@ -491,6 +495,12 @@ function AccountMenu({
           <DropdownMenuItem render={<Link href="/mon-espace" />}>
             <FolderOpen aria-hidden={true} />
             {mySpaceLabel}
+          </DropdownMenuItem>
+        ) : null}
+        {myCreditsLabel ? (
+          <DropdownMenuItem render={<Link href="/mon-espace/credits" />}>
+            <Coins aria-hidden={true} />
+            {myCreditsLabel}
           </DropdownMenuItem>
         ) : null}
         {myAccountLabel ? (

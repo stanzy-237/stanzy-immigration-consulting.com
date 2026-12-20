@@ -70,6 +70,7 @@
       "mySpace": "My space",
       "report": "Report a problem",
       "myAccount": "My account",
+      "myCredits": "My credits",
       "programmes": "Programs",
       "programmesAriaLabel": "Open the Programs menu",
       "allProgrammes": "All programs",
@@ -1680,7 +1681,8 @@
       "services-en-cours": "Services under way",
       "signalements": "Reports",
       "codes-promo": "Promo codes",
-      "consultations": "Consultations"
+      "consultations": "Consultations",
+      "credits": "Credits"
     },
     "viewSite": "View the site",
     "overview": {
@@ -6106,6 +6108,70 @@
       "condition4": "Have a Canadian educational credential or the foreign equivalent.",
       "condition5": "Prove you have enough money to support yourself and your family.",
       "communitiesTitle": "{count} participating communities"
+    }
+  },
+  "Credits": {
+    "actions": {
+      "CNP_TITLE": "NOC search · job title",
+      "CNP_TASKS_COMPANY": "NOC search · tasks + employer",
+      "CNP_TASKS_UPLOAD": "NOC search · imported list",
+      "LOE_TEXT": "Letter of explanation · text",
+      "LOE_DOCUMENTS": "Letter of explanation · documents",
+      "CV_FOR_OFFER": "CV for a job posting",
+      "COVER_LETTER": "Cover letter",
+      "REFERENCE_LETTER": "Reference letter",
+      "RETOUCH": "Edit",
+      "ASSISTANT_QUESTIONS": "Questions to Assistant Stanzy"
+    },
+    "kinds": {
+      "PURCHASE": "Credits bought",
+      "GIFT": "Credits given",
+      "SPEND": "Used",
+      "REFUND": "Refunded",
+      "ADJUSTMENT": "Correction"
+    },
+    "count": "{count, plural, =0 {0 credits} one {# credit} other {# credits}}",
+    "space": {
+      "metaTitle": "My credits",
+      "eyebrow": "AI tools",
+      "title": "My credits",
+      "lead": "One balance for every AI tool. Each action shows its cost before it starts, and is charged only if it succeeds.",
+      "balance": "Balance",
+      "packsTitle": "Top up",
+      "packsLead": "Pay by Mobile Money or card. SasPay fees are added to the price.",
+      "noPacks": "No packs on sale right now.",
+      "buy": "Top up",
+      "buySoon": "Coming soon",
+      "historyTitle": "History",
+      "historyEmpty": "No movements yet.",
+      "historyLabel": "Credit movements"
+    },
+    "admin": {
+      "eyebrow": "Billing",
+      "title": "Credits",
+      "lead": "What each AI tool costs, the packs on sale and the credits given at sign-up.",
+      "back": "Back",
+      "welcomeTitle": "Welcome credits",
+      "welcomeLead": "Given once to each account whose address is confirmed. 0: none.",
+      "welcomeLabel": "Credits given",
+      "save": "Save",
+      "saved": "Saved",
+      "costsTitle": "Cost per action",
+      "costsLead": "An action with no cost can't run yet.",
+      "notSet": "Not set",
+      "creditsLabel": "Credits for {action}",
+      "packsTitle": "Credit packs",
+      "packsLead": "Turning a pack off takes it off sale; past purchases keep it.",
+      "packsEmpty": "No packs.",
+      "newPack": "New pack",
+      "packCredits": "Credits",
+      "packPrice": "Price (FCFA)",
+      "packPosition": "Order",
+      "packActive": "On sale",
+      "packOff": "Off sale",
+      "add": "Add",
+      "packSaved": "Pack saved",
+      "error": "Saving failed. Try again."
     }
   }
 }

@@ -70,6 +70,7 @@
       "mySpace": "Mon espace",
       "report": "Signaler un problème",
       "myAccount": "Mon compte",
+      "myCredits": "Mes crédits",
       "programmes": "Programmes",
       "programmesAriaLabel": "Ouvrir le menu Programmes",
       "allProgrammes": "Tous les programmes",
@@ -1697,7 +1698,8 @@
       "services-en-cours": "Services en cours",
       "signalements": "Signalements",
       "codes-promo": "Codes promo",
-      "consultations": "Consultations"
+      "consultations": "Consultations",
+      "credits": "Crédits"
     },
     "viewSite": "Voir le site",
     "overview": {
@@ -6123,6 +6125,70 @@
       "condition4": "Avoir un diplôme canadien ou un diplôme étranger équivalent.",
       "condition5": "Prouver que vous avez assez d'argent pour subvenir à vos besoins et à ceux de votre famille.",
       "communitiesTitle": "{count} communautés participantes"
+    }
+  },
+  "Credits": {
+    "actions": {
+      "CNP_TITLE": "Recherche CNP · intitulé",
+      "CNP_TASKS_COMPANY": "Recherche CNP · tâches + entreprise",
+      "CNP_TASKS_UPLOAD": "Recherche CNP · liste importée",
+      "LOE_TEXT": "Lettre explicative · texte",
+      "LOE_DOCUMENTS": "Lettre explicative · documents",
+      "CV_FOR_OFFER": "CV pour une offre",
+      "COVER_LETTER": "Lettre de motivation",
+      "REFERENCE_LETTER": "Lettre de référence",
+      "RETOUCH": "Retouche",
+      "ASSISTANT_QUESTIONS": "Questions à l'Assistant Stanzy"
+    },
+    "kinds": {
+      "PURCHASE": "Achat de crédits",
+      "GIFT": "Crédits offerts",
+      "SPEND": "Utilisé",
+      "REFUND": "Remboursé",
+      "ADJUSTMENT": "Correction"
+    },
+    "count": "{count, plural, =0 {0 crédit} one {# crédit} other {# crédits}}",
+    "space": {
+      "metaTitle": "Mes crédits",
+      "eyebrow": "Outils IA",
+      "title": "Mes crédits",
+      "lead": "Un seul solde pour tous les Outils IA. Chaque action affiche son coût avant de démarrer, et n'est débitée que si elle réussit.",
+      "balance": "Solde",
+      "packsTitle": "Recharger",
+      "packsLead": "Paiement par Mobile Money ou carte. Les frais SasPay sont ajoutés au prix.",
+      "noPacks": "Aucun paquet en vente pour le moment.",
+      "buy": "Recharger",
+      "buySoon": "Bientôt disponible",
+      "historyTitle": "Historique",
+      "historyEmpty": "Aucun mouvement pour l'instant.",
+      "historyLabel": "Mouvements de crédits"
+    },
+    "admin": {
+      "eyebrow": "Facturation",
+      "title": "Crédits",
+      "lead": "Ce que coûte chaque Outil IA, les paquets en vente et les crédits offerts à l'inscription.",
+      "back": "Retour",
+      "welcomeTitle": "Crédits de bienvenue",
+      "welcomeLead": "Offerts une fois à chaque compte dont l'adresse est confirmée. 0 : aucun.",
+      "welcomeLabel": "Crédits offerts",
+      "save": "Enregistrer",
+      "saved": "Enregistré",
+      "costsTitle": "Coût par action",
+      "costsLead": "Une action sans coût ne peut pas encore être lancée.",
+      "notSet": "Non réglé",
+      "creditsLabel": "Crédits pour {action}",
+      "packsTitle": "Paquets de crédits",
+      "packsLead": "Désactiver un paquet le retire de la vente ; les achats passés le gardent.",
+      "packsEmpty": "Aucun paquet.",
+      "newPack": "Nouveau paquet",
+      "packCredits": "Crédits",
+      "packPrice": "Prix (FCFA)",
+      "packPosition": "Ordre",
+      "packActive": "En vente",
+      "packOff": "Retiré",
+      "add": "Ajouter",
+      "packSaved": "Paquet enregistré",
+      "error": "L'enregistrement a échoué. Réessayez."
     }
   }
 }

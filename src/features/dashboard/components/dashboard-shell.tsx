@@ -174,7 +174,7 @@ function SectionGroups(): ReactNode {
 }
 
 /** Sections with their own back to « Plus » already (Codes promo, in its top bar). */
-const OWN_BACK = new Set(['plus', 'codes-promo', 'notifications']);
+const OWN_BACK = new Set(['plus', 'codes-promo', 'credits', 'notifications']);
 
 /**
  * Phones: a section opened from « Plus » (no tab of its own) starts with
