@@ -10,6 +10,7 @@ export const SHARE_CARDS = [
   'accueil', 'services', 'outils', 'blog', 'consultation', 'accompagnement', 'verification', 'ede',
   'crs', '67-points', 'nclc-clb', 'cnp', 'dernier-tirage', 'compte-a-rebours-ita', 'timeline',
   'budget', 'checklist', 'coffre-fort', 'pdf', 'offre', 'reunion', 'compte',
+  'entree-express', 'programmes', 'communautes-rurales', 'communautes-francophones',
 ] as const;
 
 export type ShareCard = (typeof SHARE_CARDS)[number];

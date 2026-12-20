@@ -38,6 +38,7 @@ import { LocaleToggle } from '@/features/landing/components/locale-toggle';
 import { ContactButton } from '@/features/landing/components/contact-button';
 import { isOwnBarPath, isTaskPath, SiteTabBar } from '@/features/landing/components/site-tab-bar';
 import {
+  PROGRAMME_ENTRIES,
   SERVICE_ENTRIES,
   TOOL_ENTRIES,
   type NavMenuEntry,
@@ -45,7 +46,7 @@ import {
 // Pure host helper only: the dashboard's components stay in their feature (folder rule 3).
 import { dashboardOrigin } from '@/features/dashboard/lib/dashboard-host';
 
-type MenuKey = 'tools' | 'services';
+type MenuKey = 'programmes' | 'tools' | 'services';
 
 // Hover-intent delay from the MagicPath design (issue #12 Further Notes).
 const HOVER_CLOSE_DELAY_MS = 130;
@@ -54,6 +55,7 @@ export function SiteNav(): ReactNode {
   const t = useTranslations('Home.Nav');
   const tTools = useTranslations('Home.Nav.Tools');
   const tServices = useTranslations('Home.Nav.Services');
+  const tProgrammes = useTranslations('Home.Nav.Programmes');
 
   const [openMenu, setOpenMenu] = useState<MenuKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState<boolean>(false);
@@ -118,6 +120,7 @@ export function SiteNav(): ReactNode {
     };
   }, [clearCloseTimer]);
 
+  const programmesId: string = useId();
   const toolsId: string = useId();
   const servicesId: string = useId();
 
@@ -160,6 +163,31 @@ export function SiteNav(): ReactNode {
           <NavItem href="/" active={pathname === '/'}>
             {t('home')}
           </NavItem>
+          <HoverDropdown
+            id={programmesId}
+            label={t('programmes')}
+            ariaLabel={t('programmesAriaLabel')}
+            active={isGroupActive('/programmes') || isGroupActive('/entree-express')}
+            open={openMenu === 'programmes'}
+            onOpen={(): void => openOnHover('programmes')}
+            onClose={scheduleClose}
+            onToggle={(): void =>
+              setOpenMenu((v: MenuKey | null): MenuKey | null =>
+                v === 'programmes' ? null : 'programmes',
+              )
+            }
+            panel={
+              <DropdownPanel
+                id={programmesId}
+                open={openMenu === 'programmes'}
+                entries={PROGRAMME_ENTRIES}
+                getName={(e: NavMenuEntry): string => tProgrammes(e.labelKey)}
+                getDesc={(e: NavMenuEntry): string => tProgrammes(e.descKey)}
+                seeAll={{ label: t('allProgrammes'), href: '/programmes' }}
+                onNavigate={closeDropdown}
+              />
+            }
+          />
           <HoverDropdown
             id={toolsId}
             label={t('tools')}
@@ -282,6 +310,13 @@ export function SiteNav(): ReactNode {
               <MobileSection
                 label={t('home')}
                 href="/"
+                onNavigate={closeMobile}
+              />
+              <MobileGroup
+                label={t('programmes')}
+                entries={PROGRAMME_ENTRIES}
+                getName={(e: NavMenuEntry): string => tProgrammes(e.labelKey)}
+                seeAll={{ label: t('allProgrammes'), href: '/programmes' }}
                 onNavigate={closeMobile}
               />
               <MobileGroup

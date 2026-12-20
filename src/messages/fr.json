@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Stanzy — Conseil en immigration canadienne",
-    "description": "Outils gratuits Entrée Express, blog et services de conseil en immigration canadienne."
+    "description": "Outils gratuits Entrée Express, programmes des communautés rurales et francophones, blog et services de conseil en immigration canadienne."
   },
   "ToolPlaceholder": {
     "status": "En développement",
@@ -69,7 +69,18 @@
       "allTools": "Voir tous les outils",
       "mySpace": "Mon espace",
       "report": "Signaler un problème",
-      "myAccount": "Mon compte"
+      "myAccount": "Mon compte",
+      "programmes": "Programmes",
+      "programmesAriaLabel": "Ouvrir le menu Programmes",
+      "allProgrammes": "Tous les programmes",
+      "Programmes": {
+        "expressEntryName": "Entrée Express",
+        "expressEntryDesc": "Tous les outils du système fédéral",
+        "ruralName": "Communautés rurales",
+        "ruralDesc": "Offre d'un employeur désigné + recommandation",
+        "francophoneName": "Communautés francophones",
+        "francophoneDesc": "La résidence permanente en français"
+      }
     },
     "TikTok": {
       "eyebrow": "Stanzy sur TikTok",
@@ -293,11 +304,11 @@
       "back": "Retour à l'accueil"
     },
     "Hero": {
-      "eyebrow": "Entrée Express · Canada",
+      "eyebrow": "Immigration · Canada",
       "headlineLead": "Immigrez au Canada",
       "headlineRest": "avec",
       "headlineAccent": "Confiance.",
-      "subtitle": "Accédez à des outils gratuits, du contenu expert et un accompagnement personnalisé pour maximiser vos chances de succès à l'Entrée Express.",
+      "subtitle": "Des outils gratuits, du contenu expert et un accompagnement personnalisé pour l'Entrée Express et les programmes des communautés rurales et francophones.",
       "ctaBook": "Réserver une consultation",
       "ctaWhatsapp": "Chaîne WhatsApp",
       "imageAlt": "Candidat à l'immigration canadienne célébrant son succès",
@@ -6042,5 +6053,76 @@
       "a2": "Regroupez les pages d'un même document dans un seul PDF, dans l'ordre demandé, puis compressez-le jusqu'à passer sous 4 Mo. Vérifiez ensuite que le texte reste lisible : un document illisible peut retarder ou bloquer votre demande."
     },
     "sources": "Sources officielles :"
+  },
+  "Programmes": {
+    "Common": {
+      "sourcesTitle": "Sources officielles (IRCC)"
+    },
+    "Home": {
+      "eyebrow": "Programmes",
+      "title": "Quel programme pour vous ?",
+      "lead": "Entrée Express, communautés rurales ou francophones : chaque programme a sa page, ses conditions officielles et ses outils."
+    },
+    "Doors": {
+      "open": "Voir le programme",
+      "expressEntry": {
+        "name": "Entrée Express",
+        "desc": "Calculateur CRS, tirages, 67 points, NCLC, checklist : tous les outils pour le système fédéral."
+      },
+      "rural": {
+        "name": "Communautés rurales",
+        "desc": "La résidence permanente avec une offre d'emploi d'un employeur désigné dans une communauté participante."
+      },
+      "francophone": {
+        "name": "Communautés francophones",
+        "desc": "La résidence permanente en français, dans une communauté francophone en situation minoritaire."
+      }
+    },
+    "Hub": {
+      "metaTitle": "Programmes d'immigration au Canada",
+      "metaDescription": "Entrée Express, communautés rurales ou francophones : les conditions officielles d'IRCC et les outils Stanzy pour chaque programme d'immigration.",
+      "eyebrow": "Stanzy · Programmes",
+      "title": "Programmes d'immigration au Canada",
+      "lead": "Choisissez votre programme : ses conditions telles qu'IRCC les publie, ses communautés participantes et les outils Stanzy qui vous aident à constituer votre demande."
+    },
+    "ExpressEntry": {
+      "metaTitle": "Stanzy Entrée Express : tous les outils",
+      "metaDescription": "Calculateur CRS, derniers tirages, grille des 67 points, NCLC, compte à rebours ITA et checklist : les outils gratuits Stanzy pour l'Entrée Express.",
+      "eyebrow": "Stanzy Entrée Express",
+      "title": "Stanzy Entrée Express",
+      "lead": "Le système fédéral d'IRCC pour les travailleurs qualifiés. Calculez votre score, suivez les tirages et préparez vos documents avec nos outils gratuits.",
+      "toolsTitle": "Les outils Entrée Express"
+    },
+    "rural": {
+      "metaTitle": "Immigrer dans une communauté rurale du Canada",
+      "metaDescription": "Programme d'immigration dans les communautés rurales : conditions officielles d'IRCC, 14 communautés participantes et fin du pilote au 1er janvier 2027.",
+      "eyebrow": "Communautés rurales",
+      "title": "Immigrer dans une communauté rurale du Canada",
+      "lead": "Le Programme d'immigration dans les communautés rurales offre la résidence permanente aux travailleurs qualifiés qui veulent travailler et s'établir dans une communauté participante.",
+      "noticeTitle": "Le programme pilote devient permanent le 1er janvier 2027",
+      "notice": "Le Programme pilote d'immigration dans les communautés rurales, PPICR (RCIP), prend fin le 1er janvier 2027, jour du lancement du Programme d'immigration dans les communautés rurales. Si votre recommandation de communauté est datée du 31 décembre 2026 ou avant, présentez votre demande de résidence permanente avant qu'elle expire. IRCC continue de traiter les demandes déjà reçues.",
+      "conditionsTitle": "Les conditions pour présenter une demande",
+      "condition1": "Obtenir un certificat de recommandation valide d'une communauté participante.",
+      "condition2": "Avoir reçu une offre d'emploi d'un employeur désigné dans la communauté.",
+      "condition3": "Avoir au moins 1 an (1 560 heures) d'expérience de travail liée au cours des 3 dernières années.",
+      "condition4": "Prouver vos compétences linguistiques avec un test approuvé.",
+      "condition5": "Avoir un diplôme canadien ou un diplôme étranger équivalent.",
+      "condition6": "Prouver que vous avez assez d'argent pour subvenir à vos besoins et à ceux de votre famille.",
+      "communitiesTitle": "{count} communautés participantes"
+    },
+    "francophone": {
+      "metaTitle": "Immigrer dans une communauté francophone",
+      "metaDescription": "Programme pilote d'immigration dans les communautés francophones (PPICF) : conditions officielles d'IRCC, NCLC 5 en français et 6 communautés participantes.",
+      "eyebrow": "Communautés francophones",
+      "title": "Immigrer dans une communauté francophone du Canada",
+      "lead": "Le Programme pilote d'immigration dans les communautés francophones, PPICF (FCIP), offre la résidence permanente aux travailleurs qualifiés qui veulent travailler et s'établir dans une communauté francophone en situation minoritaire.",
+      "conditionsTitle": "Les conditions pour présenter une demande",
+      "condition1": "Avoir reçu une offre d'emploi d'un employeur désigné dans la communauté.",
+      "condition2": "Avoir au moins 1 an (1 560 heures) d'expérience de travail liée au cours des 3 dernières années.",
+      "condition3": "Obtenir au moins NCLC 5 en français dans les quatre habiletés, au TEF Canada ou au TCF Canada, avec des résultats de moins de 2 ans.",
+      "condition4": "Avoir un diplôme canadien ou un diplôme étranger équivalent.",
+      "condition5": "Prouver que vous avez assez d'argent pour subvenir à vos besoins et à ceux de votre famille.",
+      "communitiesTitle": "{count} communautés participantes"
+    }
   }
 }
