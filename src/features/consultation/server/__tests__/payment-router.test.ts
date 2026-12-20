@@ -120,6 +120,7 @@ function fakeDatabase({ meetings = [] as Row[], others = [] as Row[], codes = []
       findUnique: async ({ where }: { where: { id: string } }) => find(promoCodes, where) ?? null,
       findMany: async () => promoCodes.filter((c) => c.deletedAt === null),
     },
+    creditPurchase: { count: async () => 0, groupBy: async () => [] },
     consultationPayment: {
       count: async ({ where }: { where: Record<string, unknown> }) =>
         payments.filter((p) => {

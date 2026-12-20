@@ -60,6 +60,7 @@ function fakeDatabase(opts: { costs?: Record<string, number>; welcome?: number; 
       findUnique: async () => ({ id: 'default', welcomeCredits: welcome }),
       upsert: async ({ update }: { update: { welcomeCredits: number } }) => void (welcome = update.welcomeCredits),
     },
+    creditPurchase: { count: async () => 0, groupBy: async () => [], findFirst: async () => null, findMany: async () => [] },
     creditPack: {
       findMany: async ({ where }: { where?: { active: boolean } } = {}) => packs.filter((p) => !where || p.active === where.active),
       create: async ({ data }: { data: Record<string, unknown> }) => {

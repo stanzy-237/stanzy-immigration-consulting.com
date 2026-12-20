@@ -5,28 +5,31 @@ import { discountFor, nearestCode, PROMO_ERRORS, type PromoService } from '@/fea
 import { MINUTE } from '@/features/consultation/lib/slots';
 import type { Db } from '@/features/consultation/server/booking-calendar';
 
-/** Payments that succeeded with each code: its places used. */
+/** Payments that succeeded with each code, Consultations and Paquets de crédits together: its places used. */
 export async function usedCounts(prisma: Db, codeIds: string[]): Promise<Map<string, number>> {
   if (codeIds.length === 0) return new Map();
-  const rows = await prisma.consultationPayment.groupBy({
-    by: ['promoCodeId'],
-    where: { promoCodeId: { in: codeIds }, status: 'SUCCESS' },
-    _count: { _all: true },
-  });
-  return new Map(rows.map((row) => [row.promoCodeId!, row._count._all]));
+  const where = { promoCodeId: { in: codeIds }, status: 'SUCCESS' as const };
+  const [consultations, purchases] = await Promise.all([
+    prisma.consultationPayment.groupBy({ by: ['promoCodeId'], where, _count: { _all: true } }),
+    prisma.creditPurchase.groupBy({ by: ['promoCodeId'], where, _count: { _all: true } }),
+  ]);
+  const used = new Map<string, number>();
+  for (const row of [...consultations, ...purchases]) used.set(row.promoCodeId!, (used.get(row.promoCodeId!) ?? 0) + row._count._all);
+  return used;
 }
 
 type Verdict = { ok: true; code: PromoCode; used: number } | { ok: false; error: string; suggestion?: string | null };
 
 /**
- * Whether `code` can be used by this Compte on the Consultation now. Applying
- * counts the places paid (`SUCCESS`). Just before paying (`paying`), the
- * payments still on their way with it count too, except this booking's own:
- * so two people can't both get the last place, and the cap is never exceeded.
+ * Whether `code` can be used by this Compte on `service` now. Applying
+ * counts the places paid (`SUCCESS`), Consultations and Paquets de crédits
+ * together. Just before paying (`paying`, behind BOOKING_LOCK), the payments
+ * still on their way with it count too, except this booking's own: so two
+ * people can't both get the last place, and the cap is never exceeded.
  */
 export async function checkPromo(
   prisma: Db,
-  opts: { code: string; accountId: string; consultationId: string; service: PromoService; now: Date; paying?: boolean },
+  opts: { code: string; accountId: string; consultationId?: string; service: PromoService; now: Date; paying?: boolean },
 ): Promise<Verdict> {
   const found = await prisma.promoCode.findFirst({ where: { code: opts.code, deletedAt: null } });
   if (!found) {
@@ -39,24 +42,23 @@ export async function checkPromo(
   if (!found.services.includes(opts.service)) return { ok: false, error: PROMO_ERRORS.service };
   if (found.endsAt && found.endsAt <= opts.now) return { ok: false, error: PROMO_ERRORS.ended };
 
-  const used = await prisma.consultationPayment.count({ where: { promoCodeId: found.id, status: 'SUCCESS' } });
+  const paid = { promoCodeId: found.id, status: 'SUCCESS' as const };
+  const used = (await prisma.consultationPayment.count({ where: paid })) + (await prisma.creditPurchase.count({ where: paid }));
   if (found.places !== null) {
-    const onTheWay = opts.paying
-      ? await prisma.consultationPayment.count({
-          where: {
-            promoCodeId: found.id,
-            status: 'PENDING',
-            consultationId: { not: opts.consultationId },
-            createdAt: { gt: new Date(opts.now.getTime() - HOLD_LIMIT_MINUTES * MINUTE) },
-          },
-        })
-      : 0;
+    let onTheWay = 0;
+    if (opts.paying) {
+      const pending = { promoCodeId: found.id, status: 'PENDING' as const, createdAt: { gt: new Date(opts.now.getTime() - HOLD_LIMIT_MINUTES * MINUTE) } };
+      onTheWay =
+        (await prisma.consultationPayment.count({
+          where: { ...pending, ...(opts.consultationId ? { consultationId: { not: opts.consultationId } } : {}) },
+        })) + (await prisma.creditPurchase.count({ where: pending }));
+    }
     if (used + onTheWay >= found.places) return { ok: false, error: opts.paying ? PROMO_ERRORS.lastPlace : PROMO_ERRORS.soldOut };
   }
   if (found.oncePerAccount) {
-    const mine = await prisma.consultationPayment.count({
-      where: { promoCodeId: found.id, status: 'SUCCESS', consultation: { accountId: opts.accountId } },
-    });
+    const mine =
+      (await prisma.consultationPayment.count({ where: { ...paid, consultation: { accountId: opts.accountId } } })) +
+      (await prisma.creditPurchase.count({ where: { ...paid, accountId: opts.accountId } }));
     if (mine > 0) return { ok: false, error: PROMO_ERRORS.used };
   }
   return { ok: true, code: found, used };

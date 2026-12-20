@@ -8,8 +8,8 @@ import { bookingRefSchema } from '@/features/consultation/lib/booking';
  * once. These are the rules both the checkout and the Tableau de bord follow.
  */
 
-/** The services a code can apply to: the Consultation, and the Dossier services. */
-export const PROMO_SERVICES = ['CONSULTATION', 'ACCOMPAGNEMENT', 'VERIFICATION', 'EDE'] as const;
+/** The services a code can apply to: the Consultation, the Dossier services, and the Paquets de crédits (#195). */
+export const PROMO_SERVICES = ['CONSULTATION', 'ACCOMPAGNEMENT', 'VERIFICATION', 'EDE', 'CREDIT_PACKS'] as const;
 export type PromoService = (typeof PROMO_SERVICES)[number];
 
 /** What a payment can never go under: SasPay can't take a free Consultation. */

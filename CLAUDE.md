@@ -36,6 +36,10 @@ Public pages keep the SEO baseline: shared metadata, a share card per language, 
 
 The paid Consultation (booking, payment, promo codes, Mon espace, the dashboard's Consultations, Codes promo and Aperçu, its e-mails) is designed in Paper. Every agent MUST read `docs/design/consultation.md` before planning, specifying or building any part of it. Its motion (the public Consultation page included) is specified in `docs/design/consultation-motion.md`: every agent MUST read it before animating any Consultation screen, and adds a row there before building a new motion.
 
+### Design first in Paper (mandatory)
+
+No frontend work (page, screen, state, component, e-mail, or a visible change to one) starts before it is designed in Paper, desktop and mobile. Built screens with no design get their artboards before they are changed again. Every agent MUST read the « Design work » section of `AGENTS.md` and the feature's `docs/design/<feature>.md` before touching UI.
+
 ### Tailwind — no arbitrary values (mandatory)
 
 The editor's `tailwindcss(suggestCanonicalClasses)` warning is a hard rule, not a nag. **Do not ship `className` strings containing `[...]` arbitrary values** — not for colors, spacing, radius, font-size, line-height, letter-spacing, shadow, or anything else — when a canonical class or project token exists.

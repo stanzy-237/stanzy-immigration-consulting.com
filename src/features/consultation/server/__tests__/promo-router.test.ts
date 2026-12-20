@@ -26,6 +26,7 @@ function fakeDatabase(codes: Row[] = [], payments: Row[] = []) {
         return { count: 1 };
       },
     },
+    creditPurchase: { count: async () => 0, groupBy: async () => [] },
     consultationPayment: {
       groupBy: async ({ where }: { where: { promoCodeId: { in: string[] } } }) => {
         const counts = new Map<string, number>();

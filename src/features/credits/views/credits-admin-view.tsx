@@ -4,12 +4,13 @@ import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-q
 import { ChevronLeft } from 'lucide-react';
 // The dashboard runs on admin.<site>: plain links to its short paths (see dashboard-host).
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useState, type FormEvent, type ReactNode } from 'react';
 
 import { QueryBoundary } from '@/components/query-boundary';
 import { Skeleton } from '@/components/ui/skeleton';
 import { toast } from '@/components/ui/toast';
+import { fcfa } from '@/features/consultation/lib/slot-format';
 import { LABEL_CLASS, PRESS } from '@/features/consultation/lib/styles';
 import type { CreditAction } from '@/features/credits/lib/actions';
 import { cn } from '@/lib/utils';
@@ -67,15 +68,36 @@ function useSaved() {
 }
 
 function Settings(): ReactNode {
+  const t = useTranslations('Credits.admin');
   const trpc = useTRPC();
   const { data } = useSuspenseQuery(trpc.credits.admin.overview.queryOptions());
+  // Mobile: « Coûts » / « Paquets » (Paper `Tableau de bord · Crédits · Mobile`); desktop: both columns.
+  const [tab, setTab] = useState<'costs' | 'packs'>('costs');
   return (
-    <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
-      <div className="flex flex-col gap-6">
-        <Welcome key={data.welcomeCredits} value={data.welcomeCredits} />
-        <Packs packs={data.packs} />
+    <div className="flex flex-col gap-5">
+      <div role="tablist" className="flex rounded-full bg-fog-light p-1 md:hidden">
+        {(['costs', 'packs'] as const).map((key) => (
+          <button
+            key={key}
+            type="button"
+            role="tab"
+            aria-selected={tab === key}
+            onClick={() => setTab(key)}
+            className={cn('h-10 flex-1 rounded-full text-body-sm font-bold', tab === key ? 'bg-white text-navy-deep shadow-sm' : 'text-slate')}
+          >
+            {key === 'costs' ? t('tabCosts') : t('tabPacks')}
+          </button>
+        ))}
       </div>
-      <Costs costs={data.costs} />
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+        <div className={cn('min-w-0 flex-1', tab !== 'costs' && 'max-md:hidden')}>
+          <Costs costs={data.costs} />
+        </div>
+        <div className={cn('flex w-full flex-col gap-6 lg:w-96 lg:shrink-0', tab !== 'packs' && 'max-md:hidden')}>
+          <Welcome key={data.welcomeCredits} value={data.welcomeCredits} />
+          <Packs packs={data.packs} />
+        </div>
+      </div>
     </div>
   );
 }
@@ -141,7 +163,10 @@ function CostRow({ action, credits }: { action: CreditAction; credits: number | 
   return (
     <li>
       <form onSubmit={submit} className="flex items-center gap-3 py-3">
-        <span className="min-w-0 flex-1 text-body-sm leading-5 text-ink">{label}</span>
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="text-body-sm leading-5 font-semibold text-ink">{label}</span>
+          {credits === null ? <span className="text-caption font-semibold text-honey">{t('admin.notSetHint')}</span> : null}
+        </span>
         <input aria-label={t('admin.creditsLabel', { action: label })} placeholder={t('admin.notSet')} inputMode="numeric" value={text} onChange={(e) => setText(e.target.value)} className={cn(INPUT, 'w-24')} />
         <button type="submit" disabled={n === null || n === credits || save.isPending} className={BUTTON}>
           {t('admin.save')}
@@ -153,42 +178,67 @@ function CostRow({ action, credits }: { action: CreditAction; credits: number | 
 
 function Packs({ packs }: { packs: Pack[] }): ReactNode {
   const t = useTranslations('Credits.admin');
+  const locale = useLocale();
+  const [editing, setEditing] = useState<string | null>(null);
   return (
     <section aria-labelledby="packs" className={CARD}>
       <div className="flex flex-col gap-1">
-        <h2 id="packs" className="font-heading text-h4 font-bold text-navy-deep">
-          {t('packsTitle')}
-        </h2>
+        <div className="flex items-center justify-between gap-3">
+          <h2 id="packs" className="font-heading text-h4 font-bold text-navy-deep">
+            {t('packsTitle')}
+          </h2>
+          <button
+            type="button"
+            aria-expanded={editing === 'new'}
+            onClick={() => setEditing(editing === 'new' ? null : 'new')}
+            className="h-9 shrink-0 rounded-full border-2 border-navy-deep px-3.5 text-body-sm font-bold text-navy-deep"
+          >
+            {t('newShort')}
+          </button>
+        </div>
         <p className="text-body-sm leading-5 text-slate">{t('packsLead')}</p>
       </div>
-      <div className={cn(LABEL_CLASS, 'grid grid-cols-12 gap-3 text-slate')}>
-        <span className="col-span-3">{t('packCredits')}</span>
-        <span className="col-span-4">{t('packPrice')}</span>
-        <span className="col-span-2">{t('packPosition')}</span>
-        <span className="col-span-3">{t('packActive')}</span>
-      </div>
+      {editing === 'new' ? <PackForm key={packs.length} pack={null} onDone={() => setEditing(null)} /> : null}
       {packs.length === 0 ? <p className="text-body-sm text-slate">{t('packsEmpty')}</p> : null}
-      <ul className="flex flex-col gap-3">
+      <ul className="flex flex-col divide-y divide-fog-light border-t border-fog-light">
         {packs.map((pack) => (
-          <PackForm key={`${pack.id}:${pack.credits}:${pack.price}:${pack.position}:${pack.active}`} pack={pack} />
+          <li key={pack.id} className="flex flex-col gap-3 py-3.5">
+            <div className="flex items-center gap-3">
+              <div className="flex min-w-0 flex-1 flex-col">
+                <span className="font-heading text-body font-bold text-ink">{t('packCount', { count: pack.credits })}</span>
+                <span className="text-caption text-slate">{t('packSold', { price: fcfa(pack.price, locale), count: pack.sold })}</span>
+              </div>
+              <span className={cn('rounded-full px-2.5 py-1 text-caption font-bold', pack.active ? 'bg-leaf-tint text-leaf' : 'bg-fog-light text-slate')}>
+                {pack.active ? t('packActive') : t('packOff')}
+              </span>
+              <button
+                type="button"
+                aria-expanded={editing === pack.id}
+                onClick={() => setEditing(editing === pack.id ? null : pack.id)}
+                className="text-body-sm font-bold text-ink underline underline-offset-2"
+              >
+                {editing === pack.id ? t('cancel') : t('edit')}
+              </button>
+            </div>
+            {editing === pack.id ? (
+              <PackForm key={`${pack.id}:${pack.credits}:${pack.price}:${pack.position}:${pack.active}`} pack={pack} onDone={() => setEditing(null)} />
+            ) : null}
+          </li>
         ))}
       </ul>
-      <div className="flex flex-col gap-2 border-t border-fog-light pt-4">
-        <h3 className="font-heading text-body font-bold text-navy-deep">{t('newPack')}</h3>
-        <PackForm key={packs.length} pack={null} />
-      </div>
     </section>
   );
 }
 
-function PackForm({ pack }: { pack: Pack | null }): ReactNode {
+function PackForm({ pack, onDone }: { pack: Pack | null; onDone: () => void }): ReactNode {
   const t = useTranslations('Credits.admin');
   const trpc = useTRPC();
   const [credits, setCredits] = useState(pack ? String(pack.credits) : '');
   const [price, setPrice] = useState(pack ? String(pack.price) : '');
   const [position, setPosition] = useState(pack ? String(pack.position) : '0');
   const [active, setActive] = useState(pack?.active ?? true);
-  const save = useMutation(trpc.credits.admin.savePack.mutationOptions(useSaved()));
+  const saved = useSaved();
+  const save = useMutation(trpc.credits.admin.savePack.mutationOptions({ ...saved, onSuccess: async () => (await saved.onSuccess(), onDone()) }));
   const values = { credits: wholeNumber(credits), price: wholeNumber(price), position: wholeNumber(position) };
   const valid = values.credits !== null && values.credits > 0 && values.price !== null && values.price > 0 && values.position !== null;
   const changed = !pack || pack.credits !== values.credits || pack.price !== values.price || pack.position !== values.position || pack.active !== active;
@@ -197,21 +247,28 @@ function PackForm({ pack }: { pack: Pack | null }): ReactNode {
     if (!valid) return;
     save.mutate({ id: pack?.id, credits: values.credits!, price: values.price!, position: values.position!, active });
   };
-  const Row = pack ? 'li' : 'div';
+  const field = 'flex flex-col gap-1 text-caption font-semibold text-slate';
   return (
-    <Row>
-      <form onSubmit={submit} className="grid grid-cols-12 items-center gap-3">
-        <input aria-label={t('packCredits')} inputMode="numeric" value={credits} onChange={(e) => setCredits(e.target.value)} className={cn(INPUT, 'col-span-3')} />
-        <input aria-label={t('packPrice')} inputMode="numeric" value={price} onChange={(e) => setPrice(e.target.value)} className={cn(INPUT, 'col-span-4')} />
-        <input aria-label={t('packPosition')} inputMode="numeric" value={position} onChange={(e) => setPosition(e.target.value)} className={cn(INPUT, 'col-span-2')} />
-        <label className="col-span-3 flex items-center gap-2 text-body-sm text-ink">
-          <input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} className="size-4 accent-navy-deep" />
-          {active ? t('packActive') : t('packOff')}
-        </label>
-        <button type="submit" disabled={!valid || !changed || save.isPending} className={cn(BUTTON, 'col-span-12')}>
-          {pack ? t('save') : t('add')}
-        </button>
-      </form>
-    </Row>
+    <form onSubmit={submit} className="grid grid-cols-2 gap-3 rounded-2xl bg-off-white p-4">
+      <label className={field}>
+        {t('packCredits')}
+        <input inputMode="numeric" value={credits} onChange={(e) => setCredits(e.target.value)} className={INPUT} />
+      </label>
+      <label className={field}>
+        {t('packPrice')}
+        <input inputMode="numeric" value={price} onChange={(e) => setPrice(e.target.value)} className={INPUT} />
+      </label>
+      <label className={field}>
+        {t('packPosition')}
+        <input inputMode="numeric" value={position} onChange={(e) => setPosition(e.target.value)} className={INPUT} />
+      </label>
+      <label className="flex items-center gap-2 self-end pb-3 text-body-sm text-ink">
+        <input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} className="size-4 accent-navy-deep" />
+        {active ? t('packActive') : t('packOff')}
+      </label>
+      <button type="submit" disabled={!valid || !changed || save.isPending} className={cn(BUTTON, 'col-span-2')}>
+        {pack ? t('save') : t('add')}
+      </button>
+    </form>
   );
 }
