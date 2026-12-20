@@ -19,7 +19,7 @@ The screens in Paper are the source of truth for layout and copy. This file is t
 
 Paper file « Stanzy Immgration consulting », page « Stanzy · Produit ». Each artboard below exists as `· Desktop` and `· Mobile`, unless marked otherwise.
 
-### Lettre explicative (y ≈ 45 300 desktop / 46 400 mobile)
+### Lettre explicative (section 4.3, y ≈ 47 840 desktop / 48 940 mobile)
 
 | Step | Artboards |
 |---|---|
@@ -32,7 +32,7 @@ Paper file « Stanzy Immgration consulting », page « Stanzy · Produit ». Eac
 | 5 Sign | `Lettre explicative · 5 Signer` |
 | 6 Signed, export | `Lettre explicative · 6 Signée · Exporter` |
 
-### Recherche CNP (y ≈ 47 500 desktop / 48 600 mobile)
+### Recherche CNP (section 4.4, y ≈ 50 620 desktop / 51 720 mobile)
 
 | Step | Artboards |
 |---|---|
@@ -45,7 +45,7 @@ Paper file « Stanzy Immgration consulting », page « Stanzy · Produit ». Eac
 
 Both documents open in the shared editor, the same one as the Lettre explicative.
 
-### States kept from the first pass (y ≈ 42 200 / 43 300)
+### States kept from the first pass (section 4.2, y ≈ 44 250 / 45 350)
 
 | State | Artboards |
 |---|---|
@@ -56,7 +56,7 @@ Both documents open in the shared editor, the same one as the Lettre explicative
 
 ### Parts
 
-The parts are on `Design system · Outils IA` (x = 8 200, beside the other boards):
+The parts are on `Design system · Outils IA` (x = 9 840, beside the other boards):
 
 - composer;
 - formatting toolbar;
