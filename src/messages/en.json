@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Stanzy — Canadian Immigration Consulting",
-    "description": "Free Express Entry tools, a blog, and Canadian immigration consulting services."
+    "description": "Free Express Entry tools, rural and Francophone community programs, a blog and Canadian immigration consulting services."
   },
   "ToolPlaceholder": {
     "status": "In development",
@@ -69,7 +69,18 @@
       "allTools": "See all tools",
       "mySpace": "My space",
       "report": "Report a problem",
-      "myAccount": "My account"
+      "myAccount": "My account",
+      "programmes": "Programs",
+      "programmesAriaLabel": "Open the Programs menu",
+      "allProgrammes": "All programs",
+      "Programmes": {
+        "expressEntryName": "Express Entry",
+        "expressEntryDesc": "Every tool for the federal system",
+        "ruralName": "Rural communities",
+        "ruralDesc": "Designated employer offer + recommendation",
+        "francophoneName": "Francophone communities",
+        "francophoneDesc": "Permanent residence in French"
+      }
     },
     "TikTok": {
       "eyebrow": "Stanzy on TikTok",
@@ -293,11 +304,11 @@
       "back": "Back to home"
     },
     "Hero": {
-      "eyebrow": "Express Entry · Canada",
+      "eyebrow": "Immigration · Canada",
       "headlineLead": "Move to Canada",
       "headlineRest": "with",
       "headlineAccent": "Confidence.",
-      "subtitle": "Access free tools, expert content and personal support to maximise your chances of success in Express Entry.",
+      "subtitle": "Free tools, expert content and personal guidance for Express Entry and the rural and Francophone community programs.",
       "ctaBook": "Book a consultation",
       "ctaWhatsapp": "WhatsApp channel",
       "imageAlt": "Canadian immigration candidate celebrating success",
@@ -6025,5 +6036,76 @@
       "a2": "Merge the pages of one document into a single PDF, in the order requested, then compress it until it is under 4 MB. Then check the text is still readable: an unreadable document can delay or stop your application."
     },
     "sources": "Official sources:"
+  },
+  "Programmes": {
+    "Common": {
+      "sourcesTitle": "Official sources (IRCC)"
+    },
+    "Home": {
+      "eyebrow": "Programs",
+      "title": "Which program is yours?",
+      "lead": "Express Entry, rural or Francophone communities: each program has its own page, its official requirements and its tools."
+    },
+    "Doors": {
+      "open": "See the program",
+      "expressEntry": {
+        "name": "Express Entry",
+        "desc": "CRS calculator, draws, 67 points, CLB, checklist: every tool for the federal system."
+      },
+      "rural": {
+        "name": "Rural communities",
+        "desc": "Permanent residence with a job offer from a designated employer in a participating community."
+      },
+      "francophone": {
+        "name": "Francophone communities",
+        "desc": "Permanent residence in French, in a Francophone-minority community."
+      }
+    },
+    "Hub": {
+      "metaTitle": "Immigration programs in Canada",
+      "metaDescription": "Express Entry, rural or Francophone communities: IRCC's official requirements and Stanzy's tools for each Canadian immigration program.",
+      "eyebrow": "Stanzy · Programs",
+      "title": "Immigration programs in Canada",
+      "lead": "Pick your program: its requirements as IRCC publishes them, its participating communities, and the Stanzy tools that help you build your application."
+    },
+    "ExpressEntry": {
+      "metaTitle": "Stanzy Express Entry: every tool",
+      "metaDescription": "CRS calculator, latest draws, 67-point grid, CLB, ITA countdown and checklist: Stanzy's free tools for Express Entry candidates.",
+      "eyebrow": "Stanzy Express Entry",
+      "title": "Stanzy Express Entry",
+      "lead": "IRCC's federal system for skilled workers. Work out your score, follow the draws and prepare your documents with our free tools.",
+      "toolsTitle": "Express Entry tools"
+    },
+    "rural": {
+      "metaTitle": "Immigrate to a rural community in Canada",
+      "metaDescription": "Rural Community Immigration Program: IRCC's official requirements, the 14 participating communities, and the pilot closing on January 1, 2027.",
+      "eyebrow": "Rural communities",
+      "title": "Immigrate to a rural community in Canada",
+      "lead": "The Rural Community Immigration Program offers permanent residence to skilled workers who want to work and settle in a participating community.",
+      "noticeTitle": "The pilot becomes permanent on January 1, 2027",
+      "notice": "The Rural Community Immigration Pilot (RCIP) closes on January 1, 2027, the day the Rural Community Immigration Program opens. If your community recommendation is dated December 31, 2026, or earlier, apply for permanent residence before it expires. IRCC keeps processing applications it has already received.",
+      "conditionsTitle": "What you need to apply",
+      "condition1": "Obtain a valid recommendation certificate from a participating community.",
+      "condition2": "Have a valid job offer from a designated employer in the community.",
+      "condition3": "Have at least 1 year (1,560 hours) of related work experience in the past 3 years.",
+      "condition4": "Prove your language abilities by taking an approved test.",
+      "condition5": "Have a Canadian educational credential or the foreign equivalent.",
+      "condition6": "Prove you have enough money to support yourself and your family.",
+      "communitiesTitle": "{count} participating communities"
+    },
+    "francophone": {
+      "metaTitle": "Immigrate to a Francophone community",
+      "metaDescription": "Francophone Community Immigration Pilot (FCIP): IRCC's official requirements, NCLC 5 in French, and the 6 participating communities.",
+      "eyebrow": "Francophone communities",
+      "title": "Immigrate to a Francophone community in Canada",
+      "lead": "The Francophone Community Immigration Pilot (FCIP) offers permanent residence to skilled workers who want to work and settle in a Francophone-minority community.",
+      "conditionsTitle": "What you need to apply",
+      "condition1": "Have a valid job offer from a designated employer in the community.",
+      "condition2": "Have at least 1 year (1,560 hours) of related work experience in the past 3 years.",
+      "condition3": "Score at least NCLC 5 in French in all 4 abilities, on TEF Canada or TCF Canada, with results less than 2 years old.",
+      "condition4": "Have a Canadian educational credential or the foreign equivalent.",
+      "condition5": "Prove you have enough money to support yourself and your family.",
+      "communitiesTitle": "{count} participating communities"
+    }
   }
 }

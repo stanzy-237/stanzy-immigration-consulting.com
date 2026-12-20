@@ -8,6 +8,8 @@ import {
   FileCheck,
   FileStack,
   GanttChartSquare,
+  Trees,
+  Zap,
   Hourglass,
   Languages,
   Leaf,
@@ -127,3 +129,38 @@ export const SERVICE_ENTRIES: ReadonlyArray<NavMenuEntry> = [
     href: '/services/verification',
   },
 ] as const;
+
+/** The Programmes menu (ADR 0008): « Stanzy Entrée Express » and the community Programmes. */
+export const PROGRAMME_ENTRIES: ReadonlyArray<NavMenuEntry> = [
+  {
+    icon: Zap,
+    labelKey: 'expressEntryName',
+    descKey: 'expressEntryDesc',
+    href: '/entree-express',
+  },
+  {
+    icon: Trees,
+    labelKey: 'ruralName',
+    descKey: 'ruralDesc',
+    href: '/programmes/communautes-rurales',
+  },
+  {
+    icon: Languages,
+    labelKey: 'francophoneName',
+    descKey: 'francophoneDesc',
+    href: '/programmes/communautes-francophones',
+  },
+] as const;
+
+/** The tools made for Entrée Express, listed on `/entree-express`. Budget, PDF and Coffre-fort serve every Programme. */
+export const EXPRESS_ENTRY_TOOL_HREFS: ReadonlyArray<string> = [
+  '/outils/crs',
+  '/outils/67-points',
+  '/outils/nclc-clb',
+  '/outils/dernier-tirage',
+  '/outils/prochain-tirage',
+  '/outils/compte-a-rebours-ita',
+  '/outils/timeline',
+  '/outils/checklist',
+  '/outils/cnp',
+];

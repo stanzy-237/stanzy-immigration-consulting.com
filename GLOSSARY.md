@@ -49,11 +49,14 @@ _Avoid_: "score" for the level (the score is the test's own result, e.g. TCF 699
 ### Programmes
 
 **Programme**:
-A Canadian immigration pathway the platform has its own section for, under one domain: « Stanzy Entrée Express », « Stanzy PPICR », « Stanzy PPICF ». Each has a page that gathers its tools and articles.
+A Canadian immigration pathway the platform has its own section for, under one domain: « Stanzy Entrée Express », « Stanzy Communautés rurales », « Stanzy PPICF ». Each has a page that gathers its conditions and tools: `/entree-express`, `/programmes/communautes-rurales`, `/programmes/communautes-francophones`, all listed on `/programmes`.
 _Avoid_: separate sites or sub-domains per Programme (ADR 0008).
 
 **PPICR** (RCIP — Rural Community Immigration Pilot):
-IRCC's Programme pilote d'immigration dans les communautés rurales: permanent residence through a job offer from an employer designated by a participating rural community (Greater Sudbury among them), then the community's recommendation. Written « PPICR (RCIP) » at its first mention on a page.
+IRCC's Programme pilote d'immigration dans les communautés rurales: permanent residence through a job offer from an employer designated by a participating rural community (Greater Sudbury among them), then the community's recommendation. It closes on 1 January 2027; applications already received are still processed. Written « PPICR (RCIP) » at its first mention on a page.
+
+**Programme d'immigration dans les communautés rurales** (Rural Community Immigration Program):
+The permanent programme that replaces the PPICR from 1 January 2027, with the same steps: a designated employer's job offer and a community's recommendation. Its page is `/programmes/communautes-rurales`.
 
 **PPICF** (FCIP — Francophone Community Immigration Pilot):
 IRCC's Programme pilote d'immigration dans les communautés francophones, built like the PPICR for French-speaking candidates and francophone communities outside Québec. Written « PPICF (FCIP) » at its first mention on a page.

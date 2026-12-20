@@ -11,6 +11,7 @@ import { BlogRow } from "@/features/landing/components/blog-row";
 import { ConsultationCta } from "@/features/landing/components/consultation-cta";
 import { Draws } from "@/features/landing/components/draws";
 import { Faq } from "@/features/landing/components/faq";
+import { ProgrammesSection } from "@/features/landing/components/programmes-section";
 import { ServicesGrid } from "@/features/landing/components/services-grid";
 import { Subscribe } from "@/features/landing/components/subscribe";
 import { TikTokRow } from "@/features/landing/components/tiktok-row";
@@ -25,6 +26,7 @@ export async function HomeView({ locale }: { locale: string }): Promise<ReactNod
       <SiteNav />
       <main>
         <Hero />
+        <ProgrammesSection />
         <TikTokRow />
         <ToolsGrid />
         <BlogRow articles={articles} locale={locale} />
