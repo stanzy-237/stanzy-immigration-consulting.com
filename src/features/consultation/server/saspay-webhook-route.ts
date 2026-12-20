@@ -2,6 +2,7 @@ import { after } from 'next/server';
 
 import { refreshPayment } from '@/features/consultation/server/consultation-payments';
 import { saspay, webhookIsValid } from '@/features/consultation/server/saspay';
+import { refreshPurchase } from '@/features/credits/server/credit-payments';
 import { env } from '@/lib/env';
 import { prisma } from '@/server/db/client';
 
@@ -38,8 +39,11 @@ export async function POST(request: Request): Promise<Response> {
 
   after(async () => {
     try {
+      // A Consultation's payment, or a Paquet de crédits' (#195): the same webhook serves both.
       const payment = await prisma.consultationPayment.findUnique({ where: { transactionId } });
-      if (payment) await refreshPayment(prisma, client, payment, true);
+      if (payment) return void (await refreshPayment(prisma, client, payment, true));
+      const purchase = await prisma.creditPurchase.findUnique({ where: { transactionId } });
+      if (purchase) await refreshPurchase(prisma, client, purchase, true);
     } catch (error) {
       console.error('[saspay] webhook could not be handled', transactionId, error);
     }

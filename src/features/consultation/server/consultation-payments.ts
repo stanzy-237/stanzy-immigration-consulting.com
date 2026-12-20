@@ -24,16 +24,16 @@ import { appMailer } from '@/server/email/app-mailer';
 import type { EmailMessage } from '@/server/email/mailer';
 
 /** FCFA: the price's currency, and the two currencies SasPay can take it in as is (1 XAF = 1 XOF). */
-const FCFA = new Set(['XAF', 'XOF']);
+export const FCFA = new Set(['XAF', 'XOF']);
 
 /** How often a polling page may make us ask SasPay about one payment. */
-const CHECK_EVERY_MS = 4000;
+export const CHECK_EVERY_MS = 4000;
 
 /** SasPay's networks change rarely; asked at most every 10 minutes. */
 const NETWORKS_TTL_MS = 10 * 60 * 1000;
 let networksCache: { at: number; value: SasPayNetwork[] } | null = null;
 
-async function allNetworks(client: SasPay): Promise<SasPayNetwork[]> {
+export async function allNetworks(client: SasPay): Promise<SasPayNetwork[]> {
   if (networksCache && Date.now() - networksCache.at < NETWORKS_TTL_MS) return networksCache.value;
   const value = await client.networks();
   networksCache = { at: Date.now(), value };
@@ -93,7 +93,7 @@ type Booking = {
   account: { name: string; email: string };
 };
 
-const splitName = (name: string) => {
+export const splitName = (name: string) => {
   const [first = name, ...rest] = name.trim().split(/\s+/);
   return { firstName: first, lastName: rest.join(' ') || first };
 };

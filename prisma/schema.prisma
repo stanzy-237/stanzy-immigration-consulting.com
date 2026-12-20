@@ -82,6 +82,7 @@ model Account {
   consultations     Consultation[]
   promoCodes        PromoCode[]
   creditEntries     CreditEntry[]
+  creditPurchases   CreditPurchase[]
 
   @@map("account")
 }
@@ -1712,26 +1713,27 @@ enum PromoReduction {
 /// already made keep their reduction). One live code per text: a partial
 /// unique index in the migration.
 model PromoCode {
-  id             String                @id @default(cuid())
+  id              String                @id @default(cuid())
   /// Upper case, as typed at checkout (« BLACKFRIDAY »).
-  code           String
-  reductionType  PromoReduction
+  code            String
+  reductionType   PromoReduction
   /// A percentage (1–99) or FCFA.
-  reductionValue Int
+  reductionValue  Int
   /// The services it applies to: `CONSULTATION` and the `ServiceType`s.
-  services       String[]
+  services        String[]
   /// Null: no limit.
-  places         Int?
+  places          Int?
   /// Null: no end date. Douala time in the form, stored UTC.
-  endsAt         DateTime?
-  oncePerAccount Boolean               @default(true)
-  deletedAt      DateTime?
-  createdById    String?
-  createdBy      Account?              @relation(fields: [createdById], references: [id], onDelete: SetNull)
-  consultations  Consultation[]
-  payments       ConsultationPayment[]
-  createdAt      DateTime              @default(now())
-  updatedAt      DateTime              @updatedAt
+  endsAt          DateTime?
+  oncePerAccount  Boolean               @default(true)
+  deletedAt       DateTime?
+  createdById     String?
+  createdBy       Account?              @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  consultations   Consultation[]
+  payments        ConsultationPayment[]
+  creditPurchases CreditPurchase[]
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
 
   @@index([code])
   @@map("promo_code")
@@ -1790,16 +1792,17 @@ model CreditActionCost {
 
 /// GLOSSARY: Paquet de crédits. Sold through SasPay; its buyer pays SasPay's fees.
 model CreditPack {
-  id        String   @id @default(cuid())
+  id        String           @id @default(cuid())
   credits   Int
   /// XAF.
   price     Int
   /// Off: no longer sold. Packs are never deleted, past purchases point at them.
-  active    Boolean  @default(true)
+  active    Boolean          @default(true)
   /// Order on the page, smallest first.
-  position  Int      @default(0)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  position  Int              @default(0)
+  purchases CreditPurchase[]
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
 
   @@map("credit_pack")
 }
@@ -1812,4 +1815,49 @@ model CreditSettings {
   updatedAt      DateTime @updatedAt
 
   @@map("credit_settings")
+}
+
+/// One try at buying a Paquet de crédits through SasPay (#195). Paid means
+/// SasPay said `SUCCESS` (verify or a verified webhook); only then are the
+/// credits written, once, as `purchase:<id>` in the Registre.
+model CreditPurchase {
+  /// A random UUID: also the key of the page SasPay brings the payer back to.
+  id              String                    @id
+  accountId       String
+  account         Account                   @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  packId          String
+  pack            CreditPack                @relation(fields: [packId], references: [id], onDelete: Restrict)
+  /// The pack as it was bought: its credits and price (FCFA) may change later.
+  credits         Int
+  price           Int
+  /// Sent as `Idempotency-Key`, so a network retry never charges twice.
+  idempotencyKey  String                    @unique
+  transactionId   String?                   @unique
+  checkoutUrl     String?
+  country         String
+  network         String?
+  networkName     String?
+  phone           String?
+  /// What was asked (FCFA): the price less `discount`.
+  amount          Int
+  discount        Int                       @default(0)
+  promoCodeId     String?
+  promoCode       PromoCode?                @relation(fields: [promoCodeId], references: [id], onDelete: Restrict)
+  currency        String
+  fee             Decimal?                  @db.Decimal(12, 2)
+  charged         Decimal?                  @db.Decimal(12, 2)
+  netAmount       Decimal?                  @db.Decimal(12, 2)
+  settledCurrency String?
+  /// Its Facture payée, numbered with the Dossiers' Factures (`invoice_counter`).
+  invoiceNumber   String?                   @unique
+  status          ConsultationPaymentStatus @default(PENDING)
+  failureCode     String?
+  checkedAt       DateTime?
+  settledAt       DateTime?
+  createdAt       DateTime                  @default(now())
+  updatedAt       DateTime                  @updatedAt
+
+  @@index([accountId, createdAt])
+  @@index([promoCodeId, status])
+  @@map("credit_purchase")
 }
