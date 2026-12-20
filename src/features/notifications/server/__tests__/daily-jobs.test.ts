@@ -69,6 +69,11 @@ function fakeDatabase(invoices: Row[], accounts: Row[] = []) {
         return [];
       },
     },
+    aiImport: {
+      async findMany() {
+        return [];
+      },
+    },
     meetingRecording: {
       async findMany() {
         return [];

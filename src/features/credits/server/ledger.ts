@@ -57,10 +57,10 @@ export type Spent = { run: string; credits: number; balance: number };
 /**
  * Takes an action's cost from the Account, one spend at a time per Account (an
  * advisory lock), so two tabs can't both spend the last credits. `run` names
- * this run of the action: the same `run` never spends twice. `run` is made on
+ * this run of the action: the same `run` never spends twice; `free` spends nothing. `run` is made on
  * the server, never taken from the client: `refund(run)` gives credits back.
  */
-export async function spend(db: Db, input: { accountId: string; action: CreditAction; run?: string }): Promise<Spent> {
+export async function spend(db: Db, input: { accountId: string; action: CreditAction; run?: string; free?: boolean }): Promise<Spent> {
   const run = input.run ?? randomUUID();
   const reference = `spend:${run}`;
   return db.$transaction(async (tx) => {
@@ -70,6 +70,8 @@ export async function spend(db: Db, input: { accountId: string; action: CreditAc
       if (done.accountId !== input.accountId) throw new Error('Spend reference belongs to another Account');
       return { run, credits: -done.delta, balance: await balanceOf(tx, input.accountId) };
     }
+    // A free run (the first Retouches of a document) writes nothing.
+    if (input.free) return { run, credits: 0, balance: await balanceOf(tx, input.accountId) };
     const cost = await tx.creditActionCost.findUnique({ where: { action: input.action } });
     if (!cost) throw new CreditError(CREDIT_ERRORS.COST_NOT_SET);
     const balance = await balanceOf(tx, input.accountId);

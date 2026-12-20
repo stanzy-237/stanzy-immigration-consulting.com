@@ -13,6 +13,7 @@ import { consultationAdminRouter } from '@/features/consultation/server/consulta
 import { consultationSpaceRouter } from '@/features/consultation/server/consultation-space-router';
 import { consultationRouter } from '@/features/consultation/server/consultation-router';
 import { promoCodesRouter } from '@/features/consultation/server/promo-router';
+import { aiRouter } from '@/features/ai/server/ai-router';
 import { creditsRouter } from '@/features/credits/server/credits-router';
 import { contractsRouter } from '@/features/contracts/server/contracts-router';
 import { invoicesRouter } from '@/features/invoices/server/invoices-router';
@@ -47,6 +48,7 @@ export const appRouter = createTRPCRouter({
   promoCodes: promoCodesRouter,
   contracts: contractsRouter,
   credits: creditsRouter,
+  ai: aiRouter,
   crs: crsRouter,
   documentServices: documentServicesRouter,
   dossiers: dossiersRouter,

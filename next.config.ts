@@ -1,3 +1,4 @@
+import { withWorkflow } from 'workflow/next';
 import type { NextConfig } from 'next';
 import { withBotId } from 'botid/next/config';
 import createNextIntlPlugin from 'next-intl/plugin';
@@ -36,5 +37,6 @@ const nextConfig: NextConfig = {
   },
 };
 
-// BotID (#162) proxies its challenge through this site's own paths.
-export default withBotId(withNextIntl(nextConfig));
+// BotID (#162) proxies its challenge through this site's own paths. Workflow (#196)
+// compiles the Outils IA's durable runs (`"use workflow"` / `"use step"`).
+export default withWorkflow(withBotId(withNextIntl(nextConfig)));

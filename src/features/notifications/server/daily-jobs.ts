@@ -6,6 +6,7 @@ import { invoiceTotal } from '@/features/invoices/lib/money';
 import { purgeOldMeetingFiles } from '@/features/meetings/server/purge';
 import { addDays, doualaDay } from '@/features/notifications/lib/douala-days';
 import { notify } from '@/features/notifications/server/notify';
+import { purgeImports } from '@/features/ai/server/ai-imports';
 import { purgeOldPdfToolFiles } from '@/features/pdf-tools/server/purge';
 import { remindUnsigned } from '@/features/signatures/server/sign-reminders';
 import { toLocale } from '@/i18n/routing';
@@ -33,6 +34,7 @@ export type DailyReport = {
   deleted: number;
   /** Outils PDF history files past 90 days. */
   pdfFilesPurged: number;
+  aiImportsPurged: number;
   /** Réunion files of Dossiers closed more than 2 years ago (#94). */
   meetingFilesPurged: number;
   /** Monthly Charges copied into this month (#95). */
@@ -69,6 +71,7 @@ export async function runDailyJobs(deps: {
     signups: null,
     deleted: 0,
     pdfFilesPurged: 0,
+    aiImportsPurged: 0,
     meetingFilesPurged: 0,
     chargesRepeated: 0,
   };
@@ -160,6 +163,7 @@ export async function runDailyJobs(deps: {
   });
   report.deleted = count;
   report.pdfFilesPurged = await purgeOldPdfToolFiles(db, now);
+  report.aiImportsPurged = await purgeImports(db, now);
   report.meetingFilesPurged = await purgeOldMeetingFiles(db, now);
   report.chargesRepeated = await makeMonthlyCopies(db, today);
   return report;

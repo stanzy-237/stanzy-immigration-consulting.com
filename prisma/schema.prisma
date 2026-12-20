@@ -32,6 +32,8 @@ model Account {
   image             String?
   /// Language the Account signed up in; drives email copy. `fr` | `en`.
   locale            String               @default("fr")
+  /// When the Account agreed that its files are read by an AI service that keeps nothing (ADR 0010). Null: not yet.
+  aiConsentAt       DateTime?
   /// Commercial journey; moves forward only (src/features/auth/lib/account-status.ts).
   status            AccountStatus        @default(USER)
   /// Access level; CONSULTANT comes only from CONSULTANT_EMAILS, PARTNER only
@@ -83,6 +85,9 @@ model Account {
   promoCodes        PromoCode[]
   creditEntries     CreditEntry[]
   creditPurchases   CreditPurchase[]
+  aiRuns            AiRun[]
+  aiDocuments       AiDocument[]
+  aiImports         AiImport[]
 
   @@map("account")
 }
@@ -1860,4 +1865,80 @@ model CreditPurchase {
   @@index([accountId, createdAt])
   @@index([promoCodeId, status])
   @@map("credit_purchase")
+}
+
+// ─── Outils IA (#196, ADR 0010) ──────────────────────────────────────────────
+
+enum AiRunStatus {
+  RUNNING
+  SUCCEEDED
+  FAILED
+}
+
+/// One run of an Action IA: its credits were spent as `spend:<id>` and, if it
+/// failed, given back as `refund:<id>`. Latency and Gateway cost for the dashboard.
+model AiRun {
+  /// A random UUID, also the `run` of the Registre's lines.
+  id           String      @id
+  accountId    String
+  account      Account     @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  /// One of `CREDIT_ACTIONS`.
+  action       String
+  status       AiRunStatus @default(RUNNING)
+  /// Credits spent (0 for a free Retouche).
+  credits      Int         @default(0)
+  documentId   String?
+  document     AiDocument? @relation(fields: [documentId], references: [id], onDelete: SetNull)
+  /// Why it failed (an error code, never the model's words).
+  failureCode  String?
+  latencyMs    Int?
+  inputTokens  Int?
+  outputTokens Int?
+  /// What the Gateway charged, in USD.
+  costUsd      Decimal?    @db.Decimal(10, 6)
+  createdAt    DateTime    @default(now())
+  finishedAt   DateTime?
+
+  @@index([accountId, createdAt])
+  @@map("ai_run")
+}
+
+/// A document an Outil IA wrote for its Account (a CV, a letter…), private to
+/// it, edited in the shared editor and exported as PDF or Word.
+model AiDocument {
+  id            String   @id @default(cuid())
+  accountId     String
+  account       Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  /// The Action IA that wrote it.
+  action        String
+  title         String
+  /// Plain text, paragraphs split by blank lines.
+  content       String
+  /// Retouches done on it: the first FREE_RETOUCHES cost nothing.
+  retouchesUsed Int      @default(0)
+  runs          AiRun[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([accountId, updatedAt])
+  @@map("ai_document")
+}
+
+/// A file imported for an Action IA (encrypted, ADR 0007), deleted once the
+/// action is done; any left after a day is purged.
+model AiImport {
+  id          String   @id @default(cuid())
+  accountId   String
+  account     Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  objectKey   String   @unique
+  wrappedKey  String
+  iv          String
+  fileName    String
+  contentType String
+  size        Int
+  pages       Int
+  createdAt   DateTime @default(now())
+
+  @@index([accountId, createdAt])
+  @@map("ai_import")
 }
