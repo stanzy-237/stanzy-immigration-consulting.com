@@ -36,12 +36,14 @@ Paper file « Stanzy Immgration consulting », page « Stanzy · Produit ». Eac
 
 | Step | Artboards |
 |---|---|
-| 1 Free search, public | `Recherche CNP · 1 Recherche gratuite`. On desktop the list and the record sit side by side, and the record ends with the « Rédigez vos documents » block. |
-| 1b CNP record, mobile | `Recherche CNP · 1b Fiche CNP · Mobile`, with « Mes tâches · X cr » and « Attestation · X cr » at the bottom |
-| 2 Write | `Recherche CNP · 2 Rédiger` |
-| 3 Job description | `Recherche CNP · 3 Description de poste` |
+| 1 Free search, public | `Recherche CNP · 1 Recherche gratuite`. On desktop the list and the record sit side by side; the record ends with one button, « Rédiger mes tâches ou mon attestation », with both costs under it. |
+| 1b CNP record, mobile | `Recherche CNP · 1b Fiche CNP · Mobile`, the same single button in the bottom bar |
+| 2 Thread, describe the job | `Recherche CNP · 2 Fil · Décrivez votre poste` |
+| 3 Thread, questions (free) | `Recherche CNP · 3 Fil · Questions` |
+| 4 Job description in the editor | `Recherche CNP · 4 Description de poste · Éditeur · Desktop` |
+| 5 Attestation in the editor | `Recherche CNP · 5 Attestation · Éditeur` |
 
-The attestation itself opens in the shared editor, the same one as the Lettre explicative. Its own screens come with #199.
+Both documents open in the shared editor, the same one as the Lettre explicative.
 
 ### States kept from the first pass (y ≈ 42 200 / 43 300)
 
@@ -60,8 +62,7 @@ The parts are on `Design system · Outils IA` (x = 8 200, beside the other board
 - formatting toolbar;
 - selection bubble;
 - the CNP result row;
-- the « Rédigez vos documents » block;
-- the « Vers l'attestation » card;
+- the « Rédiger mes tâches ou mon attestation » block;
 - the mobile bottom toolbar;
 - the Mise en forme, Fautes, Signer and Exporter sheets.
 
@@ -99,31 +100,29 @@ The parts are on `Design system · Outils IA` (x = 8 200, beside the other board
      - category-based draws;
      - the link to the Statistique Canada record and the source version.
    - This part is the essential: it is free, and one public page per code brings traffic.
-2. **Write** (signed in, paid). The record ends with « C'est votre poste ? Rédigez vos documents » and two choices, each showing `X cr`:
-   - **Description de poste**: the User's tasks for this job at this employer.
-   - **Attestation de travail**: the full Lettre de référence (job, dates, hours, salary, tasks).
-
-   The form asks for:
-   - the chosen code (changeable);
-   - the User's title at the employer;
-   - the employer and city;
-   - what the User does day to day (optional);
-   - an old job description (optional).
-
-   For the attestation, the form also asks for dates, hours, salary and signatory.
-
-   The form shows « Remboursé si la rédaction échoue ».
-3. **Job description.**
-   - 8–12 tasks, written in the present tense and in the User's name.
-   - They stay faithful to the code's main tasks without copying them. A side card checks that they cover those tasks.
-   - The tasks are editable and include 3 free retouches. Word export is free.
-   - « Ce que Stanzy a trouvé sur l'employeur » cites its sources.
-   - « Faire mon attestation · X cr » turns the tasks into the attestation. It costs less, because the tasks are already paid for.
-   - The result is saved in Mes documents.
+2. **One button.** « Rédiger mes tâches ou mon attestation », with « Description de poste · X cr » and « Attestation de travail · X cr » under it. It opens a thread for this job, signed in.
+3. **Thread, one per job** (« Clinique de l'Espérance · 33102 » in the sidebar; « Nouvel emploi » opens the search).
+   - The CNP code is pinned at the top and can be changed.
+   - Stanzy asks the User to describe the job. Optional chips: Emploi en cours / Emploi passé / Prime ou revenu (the AI infers the type if none is chosen), and « English » (French by default).
+   - Suggested documents under the composer: fiche de poste, document de l'entreprise (RCCM, NIU, attestation d'immatriculation, letterhead), contrat, bulletin de paie. PDF or photo, 20 pages and 10 MB max.
+   - The « Vos informations » card: filled once, prefilled from the Account, reused for every letter. Only the full name is required; date and place of birth, CNI or passport number, address and phone are optional.
+4. **Questions round (free).** The AI reads the documents and the message, lists what it found (employer, RCCM, address, poste) and what is missing (hours, salary, signatory).
+   - The User answers, or clicks « Rédiger ma description · X cr » / « Rédiger mon attestation · X cr » right away.
+   - Nothing is debited before the writing. With no document, the thread warns first: « Sans document, X champs resteront à compléter ».
+   - Web search on the employer only when no company document is given, with its sources shown.
+5. **Description de poste, in the editor.** A real document: a short header (employé, poste, employeur, CNP, période), then 8–12 tasks in the present tense, faithful to the code's main tasks without copying them. The Assistant panel holds the thread and offers « Faire mon attestation · X cr », at a reduced cost because the tasks are paid for.
+6. **Attestation, in the editor.**
+   - Employer header block (raison sociale, RCCM, NIU, address, phone) prefilled from the company document. « Imprimer sur l'en-tête de l'entreprise » hides it.
+   - Missing facts are « [à compléter : …] », highlighted orange. A click fills them in at no cost and with no AI. A counter in the top bar shows how many remain. Export warns but does not block.
+   - No « Signer » for the User: a « Signature et cachet de l'employeur » zone instead. Employer e-signing comes later, in its own issue.
+   - Translating an existing document is paid (« Version anglaise · X cr »).
 
 ## Rules
 
 - **Costs before use.** Every paid action shows `X cr` on the control itself. Free actions say « gratuit » or show no cost.
+- **Facts come only from the documents or the User.** The AI invents no employer, date, salary or signatory: anything missing stays « [à compléter] ».
+- **Imported documents are deleted** as in the socle; only the extracted facts are kept, encrypted, in « Infos de l'emploi », which the User can see and edit.
+- **Sensitive personal data.** Date of birth and ID number in « Vos informations » are encrypted, visible only to their owner, sent to the model only when the letter needs them, editable and deletable in Mon espace. Read `docs/agents/security.md` before building them.
 - **Truthful tasks.** The Description de poste must describe what the User really does: the agent compares the attestation with the declared CNP code. The screens say so.
 - **AI consent at first use.** Show it once per account (`aiConsentAt`).
 - **Imported files are private and temporary.** They are encrypted, deleted after use, and purged after 24 h.
@@ -139,8 +138,10 @@ The socle (#196 part 1, PR #208) built only RETOUCH, on plain text. The design a
 - Recherche CNP (#197):
   - the CNP 2021 dataset in the database, with its example titles;
   - a public search and one page per code;
-  - the actions JOB_DESCRIPTION and REFERENCE_LETTER, the second with a reduced cost when it starts from a paid Description de poste;
-  - web search on the employer.
+  - a thread per job, with a free question round (document reading, no debit);
+  - the actions JOB_DESCRIPTION and REFERENCE_LETTER, the second with a reduced cost when it starts from a paid Description de poste, plus TRANSLATE;
+  - « Vos informations » (per Account) and « Infos de l'emploi » (per thread), encrypted;
+  - web search on the employer, only without a company document.
 
 ## Where they are built
 

@@ -314,7 +314,7 @@ One run of an Outil IA that costs credits: a Description de poste, a letter, a s
 Asking the AI to rewrite a passage the User selected in a generated letter or CV. The first three per document are free.
 
 **Recherche CNP** (CNP search):
-The free, public tool that finds a CNP code from a job title or a code, in the official CNP 2021 list (its example titles included), and shows its record: TEER, official main tasks, Entrée Express eligibility, category-based draws, link to the official record. No AI and no credits. From a record, the User can pay to write a Description de poste or a Lettre de référence for that code.
+The free, public tool that finds a CNP code from a job title or a code, in the official CNP 2021 list (its example titles included), and shows its record: TEER, official main tasks, Entrée Express eligibility, category-based draws, link to the official record. No AI and no credits. From a record, one button opens a thread where the User can pay to write a Description de poste or a Lettre de référence for that code.
 
 **Description de poste** (Job description):
 The User's tasks for one job at one employer, written by the AI from the official main tasks of the chosen CNP code and what the User says they do (and, if given, an old job description and what the AI finds about the employer). Present tense, specific, in the User's name; it must describe what they really do. Costs credits; editable, exported to Word; reused by the Lettre de référence for the same job.
@@ -322,6 +322,13 @@ _Avoid_: "cahier des charges" (that is a project brief, not a job's tasks); "Rec
 
 **Lettre explicative** (Letter of explanation):
 A letter to IRCC explaining a point of an application (origin of funds, a gap, a name mismatch…), written by the AI from what the User writes or from documents they import, in a sub-model per case. Dates and amounts come only from the documents; anything missing is left « [à compléter] » with a note at the bottom. Edited in place, exported to PDF or Word.
+
+**Vos informations** (Your details):
+The User's own facts that letters reuse: full name (required), date and place of birth, CNI or passport number, address, phone. Filled once, prefilled from the Account. Date of birth and ID number are encrypted and sent to the model only when a letter needs them.
+
+**Infos de l'emploi** (Job facts):
+The facts the AI extracted from the documents of one job thread (employer, RCCM, NIU, address, poste, dates, hours, salary, signatory). Kept encrypted after the documents are deleted; the User can see and edit them.
+_Avoid_: "documents de l'emploi" (the files themselves are not kept).
 
 **Lettre de référence** (Employment reference letter):
 A draft attestation de travail, written by the AI for the employer to put on letterhead, sign and stamp: employer, signatory, employee, poste, CNP, dates, hours, pay, tasks. Its tasks come from the Description de poste of the same job when there is one. In the product copy it is offered as « Attestation de travail ». Sub-models: emploi en cours, emploi passé, prime ou revenu.
