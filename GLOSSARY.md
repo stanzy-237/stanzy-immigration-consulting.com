@@ -291,7 +291,7 @@ _Avoid_: treating this as an in-platform product.
 ### Outils IA (credit-based)
 
 **Outils IA** (AI tools):
-The tools that run on an AI model and cost Crédits Stanzy: Recherche CNP IA, Lettre explicative, Lettre de référence, CV pour une offre, Lettre de motivation, and the Assistant Stanzy beyond its free questions. Open to any signed-in Account, Client or not. Every model call goes through Vercel AI Gateway (ADR 0010). What an Outil IA produces is private to its Account; there is no public gallery.
+The tools that run on an AI model and cost Crédits Stanzy: Recherche CNP IA, Lettre explicative, Lettre de référence, and the Assistant Stanzy beyond its free questions. (The CV pour une offre and the Lettre de motivation belong to Stanzy Jobs, a separate application.) Open to any signed-in Account, Client or not. Every model call goes through Vercel AI Gateway (ADR 0010). What an Outil IA produces is private to its Account; there is no public gallery.
 _Avoid_: "IA" alone as a product name.
 
 **Crédits Stanzy** (Credits):
@@ -332,7 +332,7 @@ The AI assistant that answers questions on Canadian immigration procedures from 
 ### Stanzy Jobs
 
 **Stanzy Jobs**:
-The job-application part of the platform: the Candidatures, the CV pour une offre and its Lettre de motivation, and the Extension Stanzy Jobs. Not a job board.
+The job-application part of the platform, built as a separate application on its own subdomain (issue #211): a public landing page on Mobilité francophone and Canadian work permits, the Profil professionnel, a library of Canadian CV templates, a canvas CV editor, the Candidatures, the CV pour une offre and its Lettre de motivation, and the Extension Stanzy Jobs. Not a job board.
 _Avoid_: "job board" (Stanzy lists no jobs).
 
 **Offre d'emploi** (Job posting):
