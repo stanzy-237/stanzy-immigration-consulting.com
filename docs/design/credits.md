@@ -11,7 +11,7 @@ Before building any part, open its artboards with the Paper MCP and copy exact v
 
 ## Screens
 
-Paper file « Stanzy Immgration consulting », page « Stanzy · Produit », band « Crédits » (y ≈ 36 400).
+Paper file « Stanzy Immgration consulting », page « Stanzy · Produit », section « 4.1 Crédits Stanzy » (y ≈ 38 470).
 
 | Part | Artboards |
 |---|---|
