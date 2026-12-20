@@ -3,9 +3,9 @@
 This file covers the Outils IA of the main site (issue #196, ADR 0009):
 
 - **Lettre explicative.** One letter, written from the Client's situation and the PDFs that prove it. The **Lettre de référence** (#199) follows the same path.
-- **Recherche CNP** (#197).
-  - A free, public search of the official CNP 2021 list.
-  - A paid AI search, which finds the code from a job title, from a title plus employer, or from an imported list of tasks.
+- **Recherche CNP** (#197). It has a free part and a paid part.
+  - **Free.** Search the official CNP 2021 list and read a code's record.
+  - **Paid.** From a record, write the **Description de poste** (the User's tasks) or the **Attestation de travail** (Lettre de référence, #199) with those tasks.
 
 The CV and the Lettre de motivation are **not** here. They belong to Stanzy Jobs, a separate application on its own subdomain (issue #211), which gets its own design.
 
@@ -36,10 +36,12 @@ Paper file « Stanzy Immgration consulting », page « Stanzy · Produit ». Eac
 
 | Step | Artboards |
 |---|---|
-| 1 Free search, public | `Recherche CNP · 1 Recherche gratuite` (desktop: list plus record side by side) |
-| 1b CNP record, mobile | `Recherche CNP · 1b Fiche CNP · Mobile` |
-| 2 AI search | `Recherche CNP · 2 Recherche IA` |
-| 3 AI result | `Recherche CNP · 3 Résultat IA` |
+| 1 Free search, public | `Recherche CNP · 1 Recherche gratuite`. On desktop the list and the record sit side by side, and the record ends with the « Rédigez vos documents » block. |
+| 1b CNP record, mobile | `Recherche CNP · 1b Fiche CNP · Mobile`, with « Mes tâches · X cr » and « Attestation · X cr » at the bottom |
+| 2 Write | `Recherche CNP · 2 Rédiger` |
+| 3 Job description | `Recherche CNP · 3 Description de poste` |
+
+The attestation itself opens in the shared editor, the same one as the Lettre explicative. Its own screens come with #199.
 
 ### States kept from the first pass (y ≈ 42 200 / 43 300)
 
@@ -57,8 +59,9 @@ The parts are on `Design system · Outils IA` (x = 8 200, beside the other board
 - composer;
 - formatting toolbar;
 - selection bubble;
-- the CNP result row and the proposed-code card;
-- the « Demander à l'IA » call-out;
+- the CNP result row;
+- the « Rédigez vos documents » block;
+- the « Vers l'attestation » card;
 - the mobile bottom toolbar;
 - the Mise en forme, Fautes, Signer and Exporter sheets.
 
@@ -88,31 +91,40 @@ The parts are on `Design system · Outils IA` (x = 8 200, beside the other board
 ## Recherche CNP flow
 
 1. **Free search** (public, signed out, indexable; follow `docs/agents/seo.md`).
-   - The Client searches by title or code in the CNP 2021 list imported into the database.
+   - The User types a job title or a code. The search matches the official titles and the **example titles** of CNP 2021, with no AI.
    - Each result row shows the code, the title and the TEER.
-   - The record shows:
+   - Clicking a code opens its record:
      - TEER and Entrée express eligibility;
      - official main tasks;
      - category-based draws;
      - the link to the Statistique Canada record and the source version.
-   - Under the results, « Demander à l'IA » leads to the AI search. On mobile it shows as a row, and the record shows « Tâches pour mon entreprise · X cr ».
-2. **AI search** (signed in). The Client picks one of three modes, each with its cost:
-   - Intitulé;
-   - Intitulé + entreprise;
-   - Liste de tâches (import a PDF, Word file or photo; the import rules of the socle apply).
+   - This part is the essential: it is free, and one public page per code brings traffic.
+2. **Write** (signed in, paid). The record ends with « C'est votre poste ? Rédigez vos documents » and two choices, each showing `X cr`:
+   - **Description de poste**: the User's tasks for this job at this employer.
+   - **Attestation de travail**: the full Lettre de référence (job, dates, hours, salary, tasks).
 
-   The form shows « Remboursé si la recherche échoue ».
-3. **AI result.**
-   - **Proposed codes.** 1–3 codes, each with a label (Le plus proche / Possible si… / Moins probable) and the reason for the choice.
-   - **Tasks.** They are written for this job at this employer. The Client can edit them, and they save automatically.
-   - **Employer.** « Ce que l'IA a trouvé sur l'entreprise » cites its sources.
-   - **Actions.** « Exporter en Word » and « Générer la lettre de référence → » (#199).
-   - **History.** The result is saved in Mes documents.
+   The form asks for:
+   - the chosen code (changeable);
+   - the User's title at the employer;
+   - the employer and city;
+   - what the User does day to day (optional);
+   - an old job description (optional).
+
+   For the attestation, the form also asks for dates, hours, salary and signatory.
+
+   The form shows « Remboursé si la rédaction échoue ».
+3. **Job description.**
+   - 8–12 tasks, written in the present tense and in the User's name.
+   - They stay faithful to the code's main tasks without copying them. A side card checks that they cover those tasks.
+   - The tasks are editable and include 3 free retouches. Word export is free.
+   - « Ce que Stanzy a trouvé sur l'employeur » cites its sources.
+   - « Faire mon attestation · X cr » turns the tasks into the attestation. It costs less, because the tasks are already paid for.
+   - The result is saved in Mes documents.
 
 ## Rules
 
 - **Costs before use.** Every paid action shows `X cr` on the control itself. Free actions say « gratuit » or show no cost.
-- **Official codes only.** The server checks every code the AI returns against the CNP 2021 list. The screens say so.
+- **Truthful tasks.** The Description de poste must describe what the User really does: the agent compares the attestation with the declared CNP code. The screens say so.
 - **AI consent at first use.** Show it once per account (`aiConsentAt`).
 - **Imported files are private and temporary.** They are encrypted, deleted after use, and purged after 24 h.
 - **Mobile is its own design.** It uses bottom bars and bottom sheets, not the desktop toolbars.
@@ -125,8 +137,9 @@ The socle (#196 part 1, PR #208) built only RETOUCH, on plain text. The design a
 - New actions: DRAFT, SPELLCHECK and CHANGE.
 - PDF and DOCX export that renders the formatting and the signature.
 - Recherche CNP (#197):
-  - the CNP 2021 dataset in the database, with a public search;
-  - the three AI modes, with server-side code validation;
+  - the CNP 2021 dataset in the database, with its example titles;
+  - a public search and one page per code;
+  - the actions JOB_DESCRIPTION and REFERENCE_LETTER, the second with a reduced cost when it starts from a paid Description de poste;
   - web search on the employer.
 
 ## Where they are built

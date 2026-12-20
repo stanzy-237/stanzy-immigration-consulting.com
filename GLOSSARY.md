@@ -291,7 +291,7 @@ _Avoid_: treating this as an in-platform product.
 ### Outils IA (credit-based)
 
 **Outils IA** (AI tools):
-The tools that run on an AI model and cost Crédits Stanzy: Recherche CNP IA, Lettre explicative, Lettre de référence, and the Assistant Stanzy beyond its free questions. (The CV pour une offre and the Lettre de motivation belong to Stanzy Jobs, a separate application.) Open to any signed-in Account, Client or not. Every model call goes through Vercel AI Gateway (ADR 0010). What an Outil IA produces is private to its Account; there is no public gallery.
+The tools that run on an AI model and cost Crédits Stanzy: Description de poste, Lettre explicative, Lettre de référence, and the Assistant Stanzy beyond its free questions. (The CV pour une offre and the Lettre de motivation belong to Stanzy Jobs, a separate application.) Open to any signed-in Account, Client or not. Every model call goes through Vercel AI Gateway (ADR 0010). What an Outil IA produces is private to its Account; there is no public gallery.
 _Avoid_: "IA" alone as a product name.
 
 **Crédits Stanzy** (Credits):
@@ -308,19 +308,23 @@ The fixed number of Crédits Stanzy an Action IA costs, set per action in the Ta
 Every movement of an Account's Crédits Stanzy, one line each: purchase, gift, spend, refund. The balance is their sum.
 
 **Action IA** (AI action):
-One run of an Outil IA that costs credits: a CNP search, a letter, a CV, a set of retouches beyond the free ones.
+One run of an Outil IA that costs credits: a Description de poste, a letter, a set of retouches beyond the free ones.
 
 **Retouche** (Retouch):
 Asking the AI to rewrite a passage the User selected in a generated letter or CV. The first three per document are free.
 
-**Recherche CNP IA** (AI CNP search):
-The Outil IA that finds the CNP code of a job from its title, from an imported list of tasks, or from its title and employer: then it also writes personalised tasks from what it finds about the employer. It only picks codes from the official CNP 2021 list. The free keyword search of the CNP list is not an Outil IA.
+**Recherche CNP** (CNP search):
+The free, public tool that finds a CNP code from a job title or a code, in the official CNP 2021 list (its example titles included), and shows its record: TEER, official main tasks, Entrée Express eligibility, category-based draws, link to the official record. No AI and no credits. From a record, the User can pay to write a Description de poste or a Lettre de référence for that code.
+
+**Description de poste** (Job description):
+The User's tasks for one job at one employer, written by the AI from the official main tasks of the chosen CNP code and what the User says they do (and, if given, an old job description and what the AI finds about the employer). Present tense, specific, in the User's name; it must describe what they really do. Costs credits; editable, exported to Word; reused by the Lettre de référence for the same job.
+_Avoid_: "cahier des charges" (that is a project brief, not a job's tasks); "Recherche CNP IA" (the search itself is free).
 
 **Lettre explicative** (Letter of explanation):
 A letter to IRCC explaining a point of an application (origin of funds, a gap, a name mismatch…), written by the AI from what the User writes or from documents they import, in a sub-model per case. Dates and amounts come only from the documents; anything missing is left « [à compléter] » with a note at the bottom. Edited in place, exported to PDF or Word.
 
 **Lettre de référence** (Employment reference letter):
-A draft attestation de l'employeur, written by the AI for the employer to put on letterhead, sign and stamp: employer, signatory, employee, poste, CNP, dates, hours, pay, tasks. Sub-models: emploi en cours, emploi passé, prime ou revenu.
+A draft attestation de travail, written by the AI for the employer to put on letterhead, sign and stamp: employer, signatory, employee, poste, CNP, dates, hours, pay, tasks. Its tasks come from the Description de poste of the same job when there is one. In the product copy it is offered as « Attestation de travail ». Sub-models: emploi en cours, emploi passé, prime ou revenu.
 _Avoid_: "attestation" alone (the signed letter is the employer's, not Stanzy's).
 
 **Modèle interne** (Internal template):
