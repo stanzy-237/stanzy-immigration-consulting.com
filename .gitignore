@@ -36,3 +36,7 @@ yarn-error.log*
 # prisma
 /prisma/*.db
 .env*
+/.swc
+
+# Vercel Workflow local world (#196)
+.workflow-data/
