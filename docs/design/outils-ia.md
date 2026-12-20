@@ -40,7 +40,7 @@ Paper file « Stanzy Immgration consulting », page « Stanzy · Produit ». Eac
 | 1b CNP record, mobile | `Recherche CNP · 1b Fiche CNP · Mobile`, the same single button in the bottom bar |
 | 2 Thread, describe the job | `Recherche CNP · 2 Fil · Décrivez votre poste` |
 | 3 Thread, questions (free) | `Recherche CNP · 3 Fil · Questions` |
-| 4 Job description in the editor | `Recherche CNP · 4 Description de poste · Éditeur · Desktop` |
+| 4 Job description in the editor | `Recherche CNP · 4 Description de poste · Éditeur · Desktop` / `4 Description de poste · Mobile` (the toolbar's last button opens the attestation) |
 | 5 Attestation in the editor | `Recherche CNP · 5 Attestation · Éditeur` |
 
 Both documents open in the shared editor, the same one as the Lettre explicative.
