@@ -88,6 +88,7 @@ model Account {
   aiRuns            AiRun[]
   aiDocuments       AiDocument[]
   aiImports         AiImport[]
+  cnpThreads        CnpThread[]
 
   @@map("account")
 }
@@ -1947,6 +1948,61 @@ model AiImport {
 
   @@index([accountId, createdAt])
   @@map("ai_import")
+}
+
+/// GLOSSARY: Fil CNP (#197, Rédiger part 2). One job a Client describes
+/// to write its duties or its attestation, under a pinned CNP code. Private
+/// to its Account; what it learned (`facts`) is sealed (`sealed-text.ts`).
+model CnpThread {
+  id          String         @id @default(cuid())
+  accountId   String
+  account     Account        @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  /// The pinned CNP code, five digits (checked against `cnp_unit_group`).
+  code        String
+  employment  CnpEmployment?
+  /// The job paid a bonus or other income worth stating.
+  income      Boolean        @default(false)
+  /// The documents are wanted in English.
+  english     Boolean        @default(false)
+  /// Free questions rounds taken (at most CNP_FREE_ROUNDS).
+  roundsUsed  Int            @default(0)
+  /// Sealed JSON: the facts found in the documents or given by the Client.
+  facts       String?
+  messages    CnpMessage[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@index([accountId, updatedAt])
+  @@map("cnp_thread")
+}
+
+enum CnpEmployment {
+  CURRENT
+  PAST
+}
+
+enum CnpMessageRole {
+  USER
+  ASSISTANT
+}
+
+/// One message of a Fil CNP. The Client's text and file names, or Stanzy's
+/// round (facts found, what is missing), sealed.
+model CnpMessage {
+  id        String         @id @default(cuid())
+  threadId  String
+  thread    CnpThread      @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  role      CnpMessageRole
+  /// An assistant message is RUNNING until its round is done.
+  status    AiRunStatus    @default(SUCCEEDED)
+  /// The round's AiRun, for an assistant message.
+  runId     String?        @unique
+  /// Sealed JSON (`cnpUserBody` / `cnpRoundBody`); null while RUNNING.
+  body      String?
+  createdAt DateTime       @default(now())
+
+  @@index([threadId, createdAt])
+  @@map("cnp_message")
 }
 
 /// GLOSSARY: CNP (#197). One unit group of the official CNP 2021 list
