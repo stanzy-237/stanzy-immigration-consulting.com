@@ -160,7 +160,7 @@ export function SiteNav(): ReactNode {
           />
         </Link>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           <NavItem href="/" active={pathname === '/'}>
             {t('home')}
           </NavItem>
@@ -246,7 +246,7 @@ export function SiteNav(): ReactNode {
           />
         </ul>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <LocaleToggle ariaLabel={t('localeToggle')} />
           {account && !account.isConsultant ? <NotificationBell audience="client" /> : null}
           {accountName ? (
@@ -281,7 +281,7 @@ export function SiteNav(): ReactNode {
         </div>
 
         {account && !account.isConsultant ? (
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <NotificationBell audience="client" />
           </div>
         ) : null}
@@ -291,7 +291,7 @@ export function SiteNav(): ReactNode {
               <button
                 type="button"
                 aria-label={t('openMenu')}
-                className="text-navy-deep hover:bg-fog/40 inline-flex h-9 w-9 items-center justify-center rounded-md md:hidden"
+                className="text-navy-deep hover:bg-fog/40 inline-flex h-9 w-9 items-center justify-center rounded-md lg:hidden"
               >
                 <Menu aria-hidden={true} className="h-5 w-5" />
               </button>
