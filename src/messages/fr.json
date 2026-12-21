@@ -6377,7 +6377,11 @@
           "researchers": "Chercheurs ayant de l’expérience de travail au Canada",
           "military": "Recrues militaires qualifiées"
         }
-      }
+      },
+      "write": "Rédiger mes tâches",
+      "writeMobile": "Rédiger mes tâches ou mon attestation",
+      "writeHint": "Gratuit : Stanzy lit vos documents et vous pose ses questions",
+      "yourJob": "C’est votre poste ?"
     }
   },
   "AiDocuments": {
@@ -6496,5 +6500,115 @@
     },
     "loading": "Chargement du document",
     "retoucheEdited": "Vous avez modifié ce passage pendant la retouche : le texte retouché n’a pas été posé."
+  },
+  "CnpThread": {
+    "metaTitle": "Tâches et attestations · Recherche CNP",
+    "eyebrow": "Recherche CNP",
+    "title": "Tâches et attestations",
+    "newJob": "Nouvel emploi",
+    "yourJobs": "Vos emplois",
+    "shortcuts": "Raccourcis",
+    "myDocuments": "Mes documents",
+    "noJobs": "Aucun emploi pour l’instant.",
+    "jobName": "{employer} · {code}",
+    "jobNameCode": "Code {code}",
+    "status": {
+      "new": "Nouveau",
+      "rounds": "{count, plural, =0 {Questions terminées} one {Questions · # tour restant} other {Questions · # tours restants}}",
+      "complete": "Infos complètes"
+    },
+    "back": "Retour",
+    "history": "Vos emplois",
+    "teer": "FEER {teer}",
+    "change": "Changer",
+    "infosLink": "Infos de l’emploi",
+    "intro": "Parlez-moi de ce poste : où, depuis quand, ce que vous faites. Joignez ce que vous avez : fiche de poste, document de l’entreprise (RCCM, NIU), contrat, bulletins de paie.",
+    "introNote": "Je ne prends les noms, dates et montants que dans vos documents ou vos réponses. Ce qui manque restera « [à compléter] ».",
+    "mobileTitle": "Décrivez votre poste",
+    "mobileLead": "Joignez votre fiche de poste ou un document de l’entreprise. Je vous pose ensuite mes questions, gratuitement.",
+    "chips": {
+      "label": "Cet emploi",
+      "CURRENT": "Emploi en cours",
+      "PAST": "Emploi passé",
+      "income": "Prime ou revenu",
+      "english": "English"
+    },
+    "placeholder": "Décrivez votre poste : où, depuis quand, ce que vous faites…",
+    "replyPlaceholder": "Répondez ou ajoutez un document…",
+    "suggest": {
+      "jobSheet": "+ Fiche de poste",
+      "company": "+ Document de l’entreprise",
+      "contract": "+ Contrat",
+      "payslip": "+ Bulletin de paie"
+    },
+    "attach": "Joindre un document",
+    "removeFile": "Retirer {name}",
+    "preparing": "Préparation…",
+    "limits": "PDF ou photo · 20 pages · 10 Mo max · {count, plural, one {# tour de questions gratuit} other {# tours de questions gratuits}}",
+    "limitsMobile": "Gratuit · {count, plural, one {# tour} other {# tours}}",
+    "send": "Envoyer · gratuit",
+    "sendShort": "Envoyer",
+    "noRoundsLeft": "Les 3 tours de questions de cet emploi sont utilisés. Complétez les infos de l’emploi.",
+    "reading": "Je lis vos documents…",
+    "readDocuments": "{count, plural, =0 {Voici ce que je retiens :} one {J’ai lu votre document. Voici ce que je retiens :} other {J’ai lu vos # documents. Voici ce que je retiens :}}",
+    "nothingFound": "Je n’ai trouvé aucune information utile. Ajoutez un document ou répondez aux questions.",
+    "missing": "{count, plural, one {Pour l’attestation, il me manque # information :} other {Pour l’attestation, il me manque # informations :}}",
+    "allFound": "J’ai tout ce qu’il faut pour l’attestation.",
+    "answersNote": "Vos réponses rejoignent les infos de l’emploi. Rien n’est débité.",
+    "saveAnswers": "Enregistrer mes réponses",
+    "answersSaved": "Réponses enregistrées",
+    "roundFailed": "Je n’ai pas pu lire vos documents. Ce tour ne compte pas : réessayez.",
+    "foundShort": "{count, plural, one {# info trouvée} other {# infos trouvées}}",
+    "missingShort": "Il manque : {list}",
+    "facts": {
+      "employer": "Employeur",
+      "registration": "RCCM ou NIU",
+      "address": "Adresse",
+      "jobTitle": "Poste",
+      "startDate": "Début",
+      "endDate": "Fin",
+      "hoursPerWeek": "Heures par semaine",
+      "salary": "Salaire mensuel",
+      "bonus": "Prime ou revenu",
+      "signatory": "Qui signe ? (nom, fonction)",
+      "duties": "Tâches principales"
+    },
+    "examples": {
+      "employer": "ex. Clinique …, SARL",
+      "registration": "ex. RC/DLA/…",
+      "address": "ex. Bonapriso, Douala",
+      "jobTitle": "ex. Aide-soignante",
+      "startDate": "ex. mars 2022",
+      "endDate": "ex. juin 2024",
+      "hoursPerWeek": "ex. 42",
+      "salary": "ex. 150 000 FCFA",
+      "bonus": "ex. prime de nuit",
+      "signatory": "ex. Dr …, directeur",
+      "duties": "ex. soins, toilette, signes vitaux"
+    },
+    "infos": {
+      "title": "Infos de l’emploi",
+      "lead": "Ce que Stanzy a relevé et vos réponses. Corrigez ou complétez : c’est ce qui servira à rédiger.",
+      "code": "Code CNP",
+      "codeHint": "5 chiffres",
+      "fromDocument": "Document",
+      "fromYou": "Vous",
+      "toComplete": "À compléter",
+      "private": "Chiffrées · visibles par vous seul",
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "saved": "Infos enregistrées"
+    },
+    "errors": {
+      "CNP_ROUNDS_USED": "Les 3 tours de questions de cet emploi sont utilisés.",
+      "CNP_DAILY_LIMIT": "Vous avez fait 10 tours de questions aujourd’hui. Revenez demain.",
+      "CNP_ROUND_RUNNING": "Stanzy lit encore votre dernier message.",
+      "CNP_UNKNOWN_CODE": "Ce code n’est pas dans la CNP 2021.",
+      "CNP_TOO_MANY_THREADS": "Vous avez déjà 50 emplois. Supprimez-en un pour continuer.",
+      "IMPORT_TOO_MANY_PAGES": "Ce document a plus de 20 pages.",
+      "IMPORT_TOO_BIG": "Ce document reste au-dessus de 10 Mo, même compressé.",
+      "IMPORT_UNREADABLE": "Ce fichier ne se lit pas. Essayez un PDF ou une photo.",
+      "generic": "Ça n’a pas marché. Réessayez."
+    }
   }
 }
