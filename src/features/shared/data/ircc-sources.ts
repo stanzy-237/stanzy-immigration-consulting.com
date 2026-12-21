@@ -13,11 +13,21 @@ const FEES: IrccSource = {
 
 /**
  * The IRCC pages each « En bref » answer rests on, checked on Canada.ca on
- * 1 December 2026 (French addresses taken from each English page's own
+ * 1 December 2026 (CNP: 21 December 2026) (French addresses taken from each English page's own
  * language link). The PDF tool has none: no IRCC page found states the 4 MB
  * portal limit, so it cites nothing rather than a page that does not say it.
  */
 export const IRCC_SOURCES: Record<ToolAnswersKey, ReadonlyArray<IrccSource>> = {
+  cnp: [
+    {
+      en: { title: 'Find your National Occupational Classification (NOC)', url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/eligibility/find-national-occupation-code.html' },
+      fr: { title: 'Trouver la classification nationale des professions (CNP)', url: 'https://www.canada.ca/fr/immigration-refugies-citoyennete/services/immigrer-canada/trouver-classification-nationale-professions.html' },
+    },
+    {
+      en: { title: 'Federal Skilled Worker Program', url: `${EE_EN}/who-can-apply/federal-skilled-workers.html` },
+      fr: { title: 'Programme des travailleurs qualifiés (fédéral)', url: `${EE_FR}/qui-presenter-demande/travailleurs-qualifies-federal.html` },
+    },
+  ],
   crs: [{
     en: { title: 'Comprehensive Ranking System (CRS) criteria', url: `${EE_EN}/check-score/crs-criteria.html` },
     fr: { title: 'Critères du Système de classement global (SCG)', url: `${EE_FR}/verifier-note/criteries-scg.html` },
