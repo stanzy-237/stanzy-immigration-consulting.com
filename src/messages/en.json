@@ -67,6 +67,7 @@
       "signOut": "Log out",
       "dashboard": "Dashboard",
       "allTools": "See all tools",
+      "toolsCount": "{count} free tools",
       "mySpace": "My space",
       "report": "Report a problem",
       "myAccount": "My account",
