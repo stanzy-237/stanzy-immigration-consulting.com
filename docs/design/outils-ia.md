@@ -63,6 +63,12 @@ The parts are on `Design system · Outils IA` (x = 9 840, beside the other board
 - selection bubble;
 - the CNP result row;
 - the « Rédiger mes tâches ou mon attestation » block;
+- the compact CNP record, row « Recherche CNP · fiche compacte »:
+  - the band with its FEER gauge;
+  - the Entrée express line (eligible, not eligible, mobile pill);
+  - the tabs (desktop pill, mobile chips);
+  - the duty cards (desktop 2×2 cell, mobile swipe card);
+  - the « Tirages par catégorie » and FST block;
 - the mobile bottom toolbar;
 - the Mise en forme, Fautes, Signer and Exporter sheets.
 

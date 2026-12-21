@@ -9,6 +9,7 @@ The « Outils » menu of the public nav, desktop and mobile. Built in `src/featu
 | Desktop, chosen | `Menu Outils · B3 Retenu · Liste + ligne d’aperçu · Desktop`: the tools in two columns (icon and name), one line under them describing the tool under the pointer or focus, « Voir tous les outils » on the right |
 | Mobile | `Menu Outils · B3 Retenu · Menu ≡ · Outils ouvert · Mobile`: the tools open inside the ≡ sheet |
 | Explored, not built | Variants A, B, C, B1, B2 |
+| Design system | `Design system · Composants`, row « Menu Outils B3 »: the panel and its motion notes |
 
 ## Layout rules
 
