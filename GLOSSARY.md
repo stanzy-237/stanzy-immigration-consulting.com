@@ -340,6 +340,18 @@ A letter template the AI writes from. Kept in the Tableau de bord, never shown t
 **Assistant Stanzy**:
 The AI assistant that answers questions on Canadian immigration procedures from cited, checked sources only (IRCC pages, the blog, this glossary), points to the right tool, and to a Consultation once a case is personal. Built with eve. Some free questions a day, then Crédits Stanzy. Reads no Dossier.
 
+**Vérification IA** (AI document check):
+A paid check, by an AI agent built with eve, of the two documents that sink most Entrée express files: the Expérience pro (per employer, up to the limit set in the Tableau de bord) and the Preuve de fonds, against the Entrée express requirements. Paid once through SasPay, not in Crédits Stanzy; its price lives only in the Tableau de bord. Open to any signed-in Account. Ends in a Rapport de vérification. The uploaded files are deleted once the report exists.
+_Avoid_: "Vérification de dossier" (that is the consultant's « Vérification et soumission des documents »); saying the AI "approves" or "guarantees" anything.
+
+**Rapport de vérification** (Check report):
+What a Vérification IA produces: a verdict (vert, orange, rouge), a Note de conformité, each document's points (Conforme, À corriger, Manquant) and anomalies, and the actions to take. A PDF in French or English, as the candidate chose, on Stanzy's letterhead with its logo as watermark, laid out by our code from the agent's structured result; also shown in Mon espace. One free re-check within the delay set in the Tableau de bord.
+_Avoid_: "fraude" in any wording (an anomaly is « une incohérence à vérifier »).
+
+**Note de conformité** (Compliance score):
+The score out of 100 in a Rapport de vérification, one per document and one overall, computed by our code from the agent's verdicts with fixed weights (never by the model). It measures how well the documents meet the requirements.
+_Avoid_: "chances d'acceptation", "probabilité".
+
 ### Stanzy Jobs
 
 **Stanzy Jobs**:
