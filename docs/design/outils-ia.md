@@ -145,4 +145,9 @@ The socle (#196 part 1, PR #208) built only RETOUCH, on plain text. The design a
 
 ## Where they are built
 
-Not built yet.
+| Part | Where |
+|---|---|
+| CNP 2021 list (codes, titles, example titles, record lines, FR and EN) | tables `cnp_unit_group`, `cnp_term`, `cnp_element`; loaded by `node scripts/import-cnp.ts <elements-en.csv> <elements-fr.csv>` (files: `CNP_ELEMENTS_URL`) |
+| Free search and record (public tRPC) | `cnp.search`, `cnp.record` in `features/cnp/server/cnp-router.ts`; ranking in `features/cnp/lib/cnp-search.ts` |
+
+Not built yet: the pages (search, record, one page per code), category-based draws and FST eligibility on the record (sourced lists first), the thread and its actions.
