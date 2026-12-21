@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowRight, ChevronDown, Coins, Flag, FolderOpen, LayoutDashboard, LogOut, Menu, UserRound } from 'lucide-react';
+import { ArrowRight, ChevronDown, Coins, FileText, Flag, FolderOpen, LayoutDashboard, LogOut, Menu, UserRound } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import {
@@ -257,6 +257,7 @@ export function SiteNav(): ReactNode {
               mySpaceLabel={account?.isConsultant ? null : t('mySpace')}
               myAccountLabel={account?.isConsultant ? null : t('myAccount')}
               myCreditsLabel={account?.isConsultant ? null : t('myCredits')}
+              myDocumentsLabel={account?.isConsultant ? null : t('myDocuments')}
               reportLabel={t('report')}
               onReport={(): void => setReporting(true)}
               signOutLabel={t('signOut')}
@@ -379,6 +380,16 @@ export function SiteNav(): ReactNode {
                 ) : null}
                 {accountName && !account?.isConsultant ? (
                   <Link
+                    href="/mon-espace/outils-ia"
+                    className="text-navy-deep inline-flex items-center justify-center gap-2 rounded-md border border-fog px-3 py-2 text-sm font-semibold"
+                    onClick={closeMobile}
+                  >
+                    <FileText aria-hidden={true} className="size-4" />
+                    {t('myDocuments')}
+                  </Link>
+                ) : null}
+                {accountName && !account?.isConsultant ? (
+                  <Link
                     href="/compte"
                     className="text-navy-deep inline-flex items-center justify-center gap-2 rounded-md border border-fog px-3 py-2 text-sm font-semibold"
                     onClick={closeMobile}
@@ -458,6 +469,7 @@ type AccountMenuProps = {
   myAccountLabel: string | null;
   /** « Mes crédits », the Outils IA's balance (#195), for everyone but the consultant. */
   myCreditsLabel: string | null;
+  myDocumentsLabel: string | null;
   /** « Signaler un problème » (#160). */
   reportLabel: string;
   onReport: () => void;
@@ -472,6 +484,7 @@ function AccountMenu({
   mySpaceLabel,
   myAccountLabel,
   myCreditsLabel,
+  myDocumentsLabel,
   reportLabel,
   onReport,
   signOutLabel,
@@ -503,6 +516,12 @@ function AccountMenu({
           <DropdownMenuItem render={<Link href="/mon-espace" />}>
             <FolderOpen aria-hidden={true} />
             {mySpaceLabel}
+          </DropdownMenuItem>
+        ) : null}
+        {myDocumentsLabel ? (
+          <DropdownMenuItem render={<Link href="/mon-espace/outils-ia" />}>
+            <FileText aria-hidden={true} />
+            {myDocumentsLabel}
           </DropdownMenuItem>
         ) : null}
         {myCreditsLabel ? (
