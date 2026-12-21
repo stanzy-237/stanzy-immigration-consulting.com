@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { readBody } from '@/features/ai/lib/document-body';
 import { documentDocx, documentPdf, exportName } from '@/features/ai/server/document-export';
 import { getCurrentSession } from '@/server/auth/session';
 import { prisma } from '@/server/db/client';
@@ -19,10 +20,10 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   if (!format.success || !/^[\w-]{1,40}$/.test(id)) return new Response(null, { status: 404 });
   const session = await getCurrentSession(request.headers);
   if (!session) return new Response(null, { status: 401 });
-  const doc = await prisma.aiDocument.findFirst({ where: { id, accountId: session.account.id }, select: { title: true, content: true } });
+  const doc = await prisma.aiDocument.findFirst({ where: { id, accountId: session.account.id }, select: { title: true, content: true, body: true } });
   if (!doc) return new Response(null, { status: 404 });
   const { type, make } = FORMATS[format.data];
-  const bytes = await make(doc);
+  const bytes = await make({ title: doc.title, body: readBody(doc.body, doc.content) });
   return new Response(new Uint8Array(bytes), {
     headers: {
       'Content-Type': type,

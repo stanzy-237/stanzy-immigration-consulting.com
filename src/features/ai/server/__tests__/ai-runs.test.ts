@@ -25,10 +25,7 @@ vi.mock('@/server/db/client', () => ({
     return jobs.db;
   },
 }));
-vi.mock('@/features/ai/server/ai-imports', async (original) => ({
-  ...(await original<typeof import('@/features/ai/server/ai-imports')>()),
-  deleteImports: vi.fn(async () => {}),
-}));
+vi.mock('@/features/ai/server/ai-imports', async (original) => ({ ...(await original<typeof import('@/features/ai/server/ai-imports')>()), deleteImports: vi.fn(async () => {}) }));
 const runInline = (job: AiJob) => aiRunWorkflow(job);
 
 // Arbitrary: real costs live only in the Tableau de bord.
@@ -47,10 +44,7 @@ function fakeDatabase({ consented = true, balance = 50 } = {}) {
   const match = (row: Row, where: Record<string, unknown> = {}) =>
     Object.entries(where).every(([k, v]) => (v && typeof v === 'object' && 'gt' in (v as object) ? (row[k] as number) > (v as { gt: number }).gt : row[k] === v));
   const db = {
-    account: {
-      findUnique: async () => account,
-      updateMany: async () => ((account.aiConsentAt ??= new Date()), { count: 1 }),
-    },
+    account: { findUnique: async () => account, updateMany: async () => ((account.aiConsentAt ??= new Date()), { count: 1 }) },
     aiDocument: {
       findFirst: async ({ where }: { where: Record<string, unknown> }) => docs.find((d) => match(d, where)) ?? null,
       update: async ({ where, data }: { where: { id: string }; data: Record<string, unknown> }) => {
@@ -72,7 +66,11 @@ function fakeDatabase({ consented = true, balance = 50 } = {}) {
     },
     aiRun: {
       create: async ({ data }: { data: Row }) => (runs.push({ status: 'RUNNING', credits: 0, ...data }), data),
-      update: async ({ where, data }: { where: { id: string }; data: Record<string, unknown> }) => Object.assign(runs.find((r) => r.id === where.id)!, data),
+      update: async ({ where, data }: { where: { id: string }; data: Record<string, unknown> }) =>
+        Object.assign(
+          runs.find((r) => r.id === where.id)!,
+          data,
+        ),
       updateMany: async ({ where, data }: { where: Record<string, unknown>; data: Record<string, unknown> }) => {
         const hit = runs.filter((r) => match(r, where));
         for (const r of hit) Object.assign(r, data);
@@ -83,7 +81,9 @@ function fakeDatabase({ consented = true, balance = 50 } = {}) {
     },
     creditActionCost: { findUnique: async () => ({ action: 'RETOUCH', credits: COST }) },
     creditEntry: {
-      aggregate: async ({ where }: { where: { accountId: string } }) => ({ _sum: { delta: entries.filter((e) => e.accountId === where.accountId).reduce((n, e) => n + (e.delta as number), 0) } }),
+      aggregate: async ({ where }: { where: { accountId: string } }) => ({
+        _sum: { delta: entries.filter((e) => e.accountId === where.accountId).reduce((n, e) => n + (e.delta as number), 0) },
+      }),
       findUnique: async ({ where }: { where: { reference: string } }) => entries.find((e) => e.reference === where.reference) ?? null,
       create: async ({ data }: { data: Row }) => (entries.push({ ...data, id: `e${entries.length}` }), data),
       createMany: async ({ data }: { data: Row[] }) => {
@@ -104,7 +104,11 @@ function fakeDatabase({ consented = true, balance = 50 } = {}) {
 }
 
 const callerFor = (db: TRPCContext['prisma'], accountId = 'acc_1') =>
-  createCaller({ prisma: db, session: { account: { id: accountId, name: 'Aminata Diallo', email: 'a@example.com', emailVerified: true, role: 'MEMBER' } }, headers: new Headers() } as unknown as TRPCContext).ai;
+  createCaller({
+    prisma: db,
+    session: { account: { id: accountId, name: 'Aminata Diallo', email: 'a@example.com', emailVerified: true, role: 'MEMBER' } },
+    headers: new Headers(),
+  } as unknown as TRPCContext).ai;
 
 const retouche = { documentId: 'doc_1', start: START, end: START + PASSAGE.length, passage: PASSAGE };
 const balanceOf = (entries: Row[]) => entries.reduce((n, e) => n + (e.delta as number), 0);
@@ -128,23 +132,24 @@ describe('Retouche through the Gateway', () => {
     await expect(callerFor(db, 'acc_2').retouche(retouche)).rejects.toThrow();
   });
 
-  it('puts the rewritten passage in place; the first three per document are free, the next one is debited', async () => {
+  it('returns the rewritten passage on the run and leaves the document to the editor; the first three per document are free, the next one is debited', async () => {
     const { db, docs, entries, runs } = fakeDatabase();
     for (let i = 0; i < 3; i++) {
-      const doc = docs[0]!;
-      const passage = (doc.content as string).slice((doc.content as string).indexOf('\n\n') + 2);
-      const start = (doc.content as string).indexOf(passage);
-      await callerFor(db).retouche({ documentId: 'doc_1', start, end: start + passage.length, passage });
+      const { runId } = await callerFor(db).retouche(retouche);
+      await expect(callerFor(db).run({ runId })).resolves.toMatchObject({ status: 'SUCCEEDED', output: 'Texte retouché.' });
     }
     expect(balanceOf(entries)).toBe(50);
-    expect(docs[0]!.content).toBe('Bonjour.\n\nTexte retouché.');
+    expect(docs[0]!.content).toBe(CONTENT);
 
-    const passage = 'Texte retouché.';
-    const start = (docs[0]!.content as string).indexOf(passage);
-    const fourth = await callerFor(db).retouche({ documentId: 'doc_1', start, end: start + passage.length, passage });
+    const fourth = await callerFor(db).retouche(retouche);
     expect(fourth.free).toBe(false);
     expect(balanceOf(entries)).toBe(50 - COST);
     expect(runs.every((r) => r.status === 'SUCCEEDED')).toBe(true);
+  });
+
+  it('refuses a passage that spans two paragraphs', async () => {
+    const { db } = fakeDatabase();
+    await expect(callerFor(db).retouche({ documentId: 'doc_1', start: 0, end: CONTENT.length, passage: CONTENT })).rejects.toThrow();
   });
 
   it('gives the credits back when the model fails, and the free Retouche is not used up', async () => {

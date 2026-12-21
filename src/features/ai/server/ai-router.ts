@@ -2,7 +2,8 @@ import { TRPCError } from '@trpc/server';
 import { start } from 'workflow/api';
 import { z } from 'zod';
 
-import { DOCUMENT_MAX_CHARS, documentRefInput, documentSaveInput, FREE_RETOUCHES, IMPORT_MAX_BYTES, retoucheInput, runRefInput } from '@/features/ai/lib/limits';
+import { DEFAULT_SETTINGS, documentBodySchema, plainText, readBody } from '@/features/ai/lib/document-body';
+import { documentRefInput, documentTitle, FREE_RETOUCHES, IMPORT_MAX_BYTES, retoucheInput, runRefInput } from '@/features/ai/lib/limits';
 import { acceptImport, prepareImport } from '@/features/ai/server/ai-imports';
 import { aiRunWorkflow } from '@/features/ai/server/ai-run-workflow';
 import { requireConsent, startRetouche } from '@/features/ai/server/ai-runs';
@@ -45,7 +46,7 @@ export const aiRouter = createTRPCRouter({
       const documents = await ctx.prisma.aiDocument.findMany({
         where: { accountId: ctx.session.account.id },
         orderBy: { updatedAt: 'desc' },
-        select: { id: true, title: true, action: true, updatedAt: true },
+        select: { id: true, title: true, action: true, retouchesUsed: true, updatedAt: true },
       });
       return { documents };
     }),
@@ -53,23 +54,24 @@ export const aiRouter = createTRPCRouter({
     get: protectedProcedure.input(documentRefInput).query(async ({ ctx, input }) => {
       const doc = await ctx.prisma.aiDocument.findFirst({
         where: { id: input.id, accountId: ctx.session.account.id },
-        select: { id: true, title: true, action: true, content: true, retouchesUsed: true, updatedAt: true },
+        select: { id: true, title: true, action: true, content: true, body: true, retouchesUsed: true, updatedAt: true },
       });
       if (!doc) throw new TRPCError({ code: 'NOT_FOUND' });
-      return { ...doc, freeRetouchesLeft: Math.max(0, FREE_RETOUCHES - doc.retouchesUsed) };
+      const { body, ...rest } = doc;
+      return { ...rest, body: readBody(body, doc.content), freeRetouchesLeft: Math.max(0, FREE_RETOUCHES - doc.retouchesUsed) };
     }),
 
-    /** A blank document, to write in the editor. */
-    create: protectedProcedure
-      .input(z.object({ title: z.string().trim().min(1).max(120), content: z.string().max(DOCUMENT_MAX_CHARS).default('') }))
-      .mutation(({ ctx, input }) =>
-        ctx.prisma.aiDocument.create({ data: { accountId: ctx.session.account.id, action: 'MANUAL', title: input.title, content: input.content }, select: { id: true } }),
-      ),
+    /** A blank document, to write in the editor (« Nouveau document », free, no AI). */
+    create: protectedProcedure.input(z.object({ title: documentTitle })).mutation(({ ctx, input }) => {
+      const body = { version: 1 as const, settings: DEFAULT_SETTINGS, doc: { type: 'doc' as const, content: [{ type: 'paragraph' as const }] } };
+      return ctx.prisma.aiDocument.create({ data: { accountId: ctx.session.account.id, action: 'MANUAL', title: input.title, content: '', body }, select: { id: true } });
+    }),
 
-    save: protectedProcedure.input(documentSaveInput).mutation(async ({ ctx, input }) => {
+    /** The editor's autosave. The plain text the AI reads is derived here, never taken from the browser. */
+    save: protectedProcedure.input(z.object({ id: documentRefInput.shape.id, title: documentTitle, body: documentBodySchema })).mutation(async ({ ctx, input }) => {
       const { count } = await ctx.prisma.aiDocument.updateMany({
         where: { id: input.id, accountId: ctx.session.account.id },
-        data: { title: input.title, content: input.content },
+        data: { title: input.title, body: input.body, content: plainText(input.body.doc) },
       });
       if (count === 0) throw new TRPCError({ code: 'NOT_FOUND' });
       return { id: input.id };
@@ -92,7 +94,7 @@ export const aiRouter = createTRPCRouter({
   run: protectedProcedure.input(runRefInput).query(async ({ ctx, input }) => {
     const run = await ctx.prisma.aiRun.findFirst({
       where: { id: input.runId, accountId: ctx.session.account.id },
-      select: { id: true, status: true, action: true, credits: true, failureCode: true, documentId: true },
+      select: { id: true, status: true, action: true, credits: true, failureCode: true, documentId: true, output: true },
     });
     if (!run) throw new TRPCError({ code: 'NOT_FOUND' });
     return run;

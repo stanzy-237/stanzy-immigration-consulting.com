@@ -42,7 +42,7 @@ const TASK_PREFIXES = ['/services/consultation/reserver', '/services/offre', '/r
 /** Pages with their own action bar at the bottom (« Réserver » on the Consultation page): that bar instead. */
 const OWN_BAR = new Set(['/services/consultation']);
 /** Client pages with their own bar or a full-screen task: a Consultation (« Et maintenant ? »), a Réunion, signing. */
-const OWN_BAR_PATTERNS = [/^\/mon-espace\/consultations\/[^/]+$/, /^\/mon-espace\/reunions\//, /^\/mon-espace\/dossiers\/[^/]+\/signer\//];
+const OWN_BAR_PATTERNS = [/^\/mon-espace\/outils-ia\/documents\/[^/]+$/, /^\/mon-espace\/consultations\/[^/]+$/, /^\/mon-espace\/reunions\//, /^\/mon-espace\/dossiers\/[^/]+\/signer\//];
 
 /** A Client page with its own « ‹ » and bottom bar: neither the site header nor the tab bar. */
 export function isOwnBarPath(pathname: string): boolean {
