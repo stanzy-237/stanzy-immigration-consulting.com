@@ -14,6 +14,7 @@ import { consultationSpaceRouter } from '@/features/consultation/server/consulta
 import { consultationRouter } from '@/features/consultation/server/consultation-router';
 import { promoCodesRouter } from '@/features/consultation/server/promo-router';
 import { aiRouter } from '@/features/ai/server/ai-router';
+import { cnpRouter } from '@/features/cnp/server/cnp-router';
 import { creditsRouter } from '@/features/credits/server/credits-router';
 import { contractsRouter } from '@/features/contracts/server/contracts-router';
 import { invoicesRouter } from '@/features/invoices/server/invoices-router';
@@ -47,6 +48,7 @@ export const appRouter = createTRPCRouter({
   consultationSpace: consultationSpaceRouter,
   promoCodes: promoCodesRouter,
   contracts: contractsRouter,
+  cnp: cnpRouter,
   credits: creditsRouter,
   ai: aiRouter,
   crs: crsRouter,

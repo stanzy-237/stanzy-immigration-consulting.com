@@ -1942,3 +1942,67 @@ model AiImport {
   @@index([accountId, createdAt])
   @@map("ai_import")
 }
+
+/// GLOSSARY: CNP (#197). One unit group of the official CNP 2021 list
+/// (Statistique Canada open data), imported by `scripts/import-cnp.ts`.
+/// Public: the Recherche CNP reads it signed out.
+model CnpUnitGroup {
+  /// Five digits, e.g. "33102". Its second digit is the TEER.
+  code     String       @id
+  teer     Int
+  titleFr  String
+  titleEn  String
+  /// The classification version it comes from, e.g. "CNP 2021 v1.0".
+  version  String
+  terms    CnpTerm[]
+  elements CnpElement[]
+
+  @@map("cnp_unit_group")
+}
+
+/// A title the Recherche CNP matches: the code's own title or one of its
+/// example titles, in one language, with its search form.
+model CnpTerm {
+  id         Int          @id @default(autoincrement())
+  code       String
+  unitGroup  CnpUnitGroup @relation(fields: [code], references: [code], onDelete: Cascade)
+  /// "fr" or "en".
+  locale     String
+  kind       CnpTermKind
+  text       String
+  /// Lower case, no accents, punctuation as spaces (`normalizeCnpText`).
+  normalized String
+
+  @@index([code, locale])
+  @@map("cnp_term")
+}
+
+enum CnpTermKind {
+  TITLE
+  /// The examples Statistique Canada shows first.
+  ILLUSTRATIVE
+  EXAMPLE
+}
+
+/// One line of a code's record (a main duty, an employment requirement…),
+/// in one language, in the official order.
+model CnpElement {
+  id        Int            @id @default(autoincrement())
+  code      String
+  unitGroup CnpUnitGroup   @relation(fields: [code], references: [code], onDelete: Cascade)
+  locale    String
+  kind      CnpElementKind
+  position  Int
+  text      String
+
+  @@index([code, locale, kind])
+  @@map("cnp_element")
+}
+
+enum CnpElementKind {
+  MAIN_DUTY
+  EMPLOYMENT_REQUIREMENT
+  ADDITIONAL_INFORMATION
+  INCLUSION
+  EXCLUSION
+}
