@@ -7,6 +7,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type FocusEvent as ReactFocusEvent,
@@ -757,13 +758,44 @@ function ToolsPanel({
     entries.find((e: NavMenuEntry): boolean => isCurrent(e.href)) ??
     entries[0];
   const rows: number = Math.ceil(entries.length / 2);
+  const links = useRef<Map<string, HTMLAnchorElement>>(new Map());
+  const highlight = useRef<HTMLSpanElement | null>(null);
+  const placed = useRef<boolean>(false);
+
+  // One highlight glides under the tool being looked at (`Menu Outils · B3`, motion row):
+  // written to the DOM, not to state, so a move costs no render. The first placement after
+  // the panel opens jumps there; it only glides from one tool to the next.
+  useLayoutEffect((): void => {
+    const el: HTMLSpanElement | null = highlight.current;
+    const target: HTMLAnchorElement | undefined = preview ? links.current.get(preview.href) : undefined;
+    if (!el) return;
+    if (!open || !target) {
+      placed.current = false;
+      el.style.opacity = '0';
+      return;
+    }
+    if (!placed.current) {
+      el.style.transition = 'none';
+      el.style.width = `${target.offsetWidth}px`;
+      el.style.height = `${target.offsetHeight}px`;
+      el.style.transform = `translate(${target.offsetLeft}px, ${target.offsetTop}px)`;
+      void el.offsetWidth;
+      el.style.transition = '';
+      placed.current = true;
+    }
+    el.style.width = `${target.offsetWidth}px`;
+    el.style.height = `${target.offsetHeight}px`;
+    el.style.transform = `translate(${target.offsetLeft}px, ${target.offsetTop}px)`;
+    el.style.opacity = '1';
+  }, [open, preview]);
 
   return (
     <div
       id={id}
       aria-hidden={!open}
       className={cn(
-        'absolute left-1/2 top-full z-50 mt-1 w-160 -translate-x-1/2 overflow-hidden rounded-2xl border border-fog bg-surface shadow-lg transition duration-200 ease-out',
+        // A fixed width: the line under the list must never resize the panel.
+        'absolute left-1/2 top-full z-50 mt-1 w-160 min-w-160 max-w-160 -translate-x-1/2 overflow-hidden rounded-2xl border border-fog bg-surface shadow-lg transition duration-200 ease-out',
         open
           ? 'pointer-events-auto opacity-100 blur-0 translate-y-0'
           : 'pointer-events-none opacity-0 blur-sm -translate-y-1',
@@ -771,9 +803,17 @@ function ToolsPanel({
     >
       {/* Column by column: the first half of the list on the left, the rest on the right. */}
       <div
-        className="grid grid-flow-col grid-cols-2 gap-x-2 gap-y-0.5 p-3"
+        className="relative grid grid-flow-col grid-cols-2 gap-x-2 gap-y-0.5 p-3"
         style={{ gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}
       >
+        <span
+          ref={highlight}
+          aria-hidden={true}
+          className={cn(
+            'pointer-events-none absolute top-0 left-0 rounded-lg opacity-0 ease-out-expo transition-[transform,opacity,background-color] duration-200 motion-reduce:transition-opacity',
+            preview?.comingSoon ? 'bg-fog-light' : 'bg-blush',
+          )}
+        />
         {entries.map((entry: NavMenuEntry): ReactNode => {
           const Icon = entry.icon;
           const current: boolean = isCurrent(entry.href);
@@ -781,6 +821,10 @@ function ToolsPanel({
           return (
             <Link
               key={entry.href}
+              ref={(node: HTMLAnchorElement | null): void => {
+                if (node) links.current.set(entry.href, node);
+                else links.current.delete(entry.href);
+              }}
               href={entry.href}
               tabIndex={open ? 0 : -1}
               aria-current={current ? 'page' : undefined}
@@ -788,10 +832,9 @@ function ToolsPanel({
               onMouseEnter={(): void => setPreviewHref(entry.href)}
               onFocus={(): void => setPreviewHref(entry.href)}
               className={cn(
-                'flex h-10 items-center gap-3 rounded-lg px-2.5 text-sm font-semibold transition-colors',
+                'relative flex h-10 items-center gap-3 rounded-lg px-2.5 text-sm font-semibold transition-colors duration-150',
                 entry.comingSoon ? 'text-slate-mute' : 'text-navy-deep',
-                shown && !entry.comingSoon && 'bg-blush text-rouge',
-                shown && entry.comingSoon && 'bg-fog-light',
+                shown && !entry.comingSoon && 'text-rouge',
               )}
             >
               <Icon aria-hidden={true} className="size-4.5 shrink-0" />
@@ -806,13 +849,16 @@ function ToolsPanel({
         })}
       </div>
       <div className="flex h-16 items-center gap-4 border-t border-fog bg-off-white pr-5 pl-6">
-        {/* Read from each link already (sr-only): this line is for the eye. */}
+        {/* Read from each link already (sr-only): this line is for the eye. Keyed so each tool's line fades in. */}
         <p aria-hidden={true} className="text-slate min-w-0 grow truncate text-sm">
           {preview ? (
-            <>
+            <span
+              key={preview.href}
+              className="inline-block max-w-full truncate align-bottom transition duration-150 ease-out starting:translate-y-1 starting:opacity-0 motion-reduce:starting:translate-y-0"
+            >
               <span className="text-navy-deep font-semibold">{getName(preview)} · </span>
               {getDesc(preview)}
-            </>
+            </span>
           ) : null}
         </p>
         <Link
