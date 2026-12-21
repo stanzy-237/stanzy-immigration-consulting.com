@@ -6038,7 +6038,14 @@
       "q2": "How do you get a PDF under 4 MB?",
       "a2": "Merge the pages of one document into a single PDF, in the order requested, then compress it until it is under 4 MB. Then check the text is still readable: an unreadable document can delay or stop your application."
     },
-    "sources": "Official sources:"
+    "sources": "Official sources:",
+    "cnp": {
+      "title": "Your questions about NOC codes",
+      "q1": "How do I find my NOC code?",
+      "a1": "Type your job title or a code: the search reads the official NOC 2021 list, example titles included. Open the codes it suggests and keep the one whose lead statement and most of whose main duties match what you really do. For IRCC, your duties count, not just your job title.",
+      "q2": "Which jobs count for Express Entry?",
+      "a2": "For the Federal Skilled Worker Program and Canadian Experience Class, your work must fall under a NOC code in TEER category 0, 1, 2 or 3. TEER 4 and 5 jobs do not count. The TEER is the code’s second digit: 33102 is a TEER 3 job, so it is eligible."
+    }
   },
   "Programmes": {
     "Common": {
@@ -6275,6 +6282,40 @@
       "paid": "Paid",
       "paidOn": "Paid on {date}",
       "download": "Download the invoice (PDF)"
+    }
+  },
+  "Cnp": {
+    "eyebrow": "Free tool · NOC 2021",
+    "title": "Find your NOC code",
+    "lead": "Type your job title or a code. Free: official main duties and Express Entry eligibility.",
+    "metaTitle": "NOC 2021 search: find your occupation code",
+    "metaDescription": "Find your NOC 2021 code by job title or code, for free: TEER, official main duties and whether the job counts for Express Entry.",
+    "codeMetaDescription": "NOC code {code} (TEER {teer}): official main duties, example job titles and Express Entry eligibility. Free NOC 2021 search by Stanzy.",
+    "titleSuffix": "official duties",
+    "search": {
+      "label": "Job title or NOC code",
+      "placeholder": "E.g. nurse aide, accountant, 21232",
+      "count": "{count, plural, =0 {no results} one {# result} other {# results}}",
+      "codes": "{count, plural, one {# NOC 2021 code} other {# NOC 2021 codes}}",
+      "empty": "No code for “{query}”. Try another title or a word from your duties.",
+      "matched": "Matched title: {title}",
+      "teer": "TEER {teer}",
+      "clear": "Clear",
+      "cancel": "Cancel",
+      "loading": "Searching"
+    },
+    "record": {
+      "teer": "TEER {teer}",
+      "expressEntry": "Eligible for Express Entry",
+      "notExpressEntry": "Not Express Entry (TEER 4 or 5)",
+      "duties": "Main duties (official)",
+      "examples": "Example titles",
+      "official": "Official record (Canada.ca)",
+      "code": "NOC {code}",
+      "back": "Back to results",
+      "share": "Share",
+      "linkCopied": "Link copied",
+      "loading": "Loading the record"
     }
   }
 }

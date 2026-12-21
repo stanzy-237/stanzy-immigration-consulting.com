@@ -111,8 +111,8 @@ describe('SiteNav', () => {
     const links = toolLinks(panel);
 
     const soon = links.filter((link) => within(link).queryByText('Bientôt'));
-    expect(soon.map((link) => link.getAttribute('href'))).toEqual(['/fr/outils/cnp', '/fr/outils/coffre-fort']);
-    expect(links.slice(-2)).toEqual(soon);
+    expect(soon.map((link) => link.getAttribute('href'))).toEqual(['/fr/outils/coffre-fort']);
+    expect(links.slice(-1)).toEqual(soon);
   });
 
   it('lists them last in the mobile menu too, marked Bientôt', async () => {
@@ -122,9 +122,9 @@ describe('SiteNav', () => {
     const tools = within(menu).getByText('Outils', { selector: 'summary' }).closest('details')!;
     const links = toolLinks(tools);
 
-    expect(links.slice(-2).map((link) => link.getAttribute('href'))).toEqual(['/fr/outils/cnp', '/fr/outils/coffre-fort']);
-    for (const link of links.slice(-2)) expect(within(link).getByText('Bientôt')).toBeInTheDocument();
-    for (const link of links.slice(0, -2)) expect(within(link).queryByText('Bientôt')).toBeNull();
+    expect(links.slice(-1).map((link) => link.getAttribute('href'))).toEqual(['/fr/outils/coffre-fort']);
+    for (const link of links.slice(-1)) expect(within(link).getByText('Bientôt')).toBeInTheDocument();
+    for (const link of links.slice(0, -1)) expect(within(link).queryByText('Bientôt')).toBeNull();
   });
 
   it('ends the Outils menus with a link to the page of every tool', async () => {

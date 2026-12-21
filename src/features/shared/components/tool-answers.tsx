@@ -8,7 +8,7 @@ import { JsonLd } from '@/components/json-ld';
 import { IRCC_SOURCES } from '@/features/shared/data/ircc-sources';
 
 /** The tools with an « En bref » block, keyed like `ToolAnswers.<tool>` in the messages. */
-export type ToolAnswersKey = 'crs' | 'fsw' | 'nclc' | 'draws' | 'ita' | 'budget' | 'checklist' | 'pdf';
+export type ToolAnswersKey = 'crs' | 'fsw' | 'nclc' | 'draws' | 'ita' | 'budget' | 'checklist' | 'pdf' | 'cnp';
 
 const QUESTIONS = [
   { q: 'q1', a: 'a1' },

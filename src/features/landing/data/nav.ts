@@ -92,14 +92,13 @@ export const TOOL_ENTRIES: ReadonlyArray<NavMenuEntry> = [
     descKey: 'pdfDesc',
     href: '/outils/pdf',
   },
-  // Not built yet: last, tagged « Bientôt ».
   {
     icon: FileSearch,
     labelKey: 'cnpName',
     descKey: 'cnpDesc',
     href: '/outils/cnp',
-    comingSoon: true,
   },
+  // Not built yet: last, tagged « Bientôt ».
   {
     icon: ShieldCheck,
     labelKey: 'cloudsName',

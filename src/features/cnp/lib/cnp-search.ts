@@ -65,3 +65,24 @@ export function officialCnpUrl(code: string, locale: CnpLocale): string {
   const culture = locale === 'fr' ? 'fr-CA' : 'en-CA';
   return `https://noc.esdc.gc.ca/Structure/NocProfile?code=${code}&version=2021.0&GoCTemplateCulture=${culture}`;
 }
+
+/** A page title can't pass this many characters (the layout appends « | Stanzy »). */
+const TITLE_MAX = 60;
+
+/**
+ * A code page's title: « CNP 33102 · » then the code's title, cut at a word
+ * (and before a « / » variant) so it fits in 60 characters.
+ */
+export function cnpPageTitle(code: string, title: string): string {
+  const head = `CNP ${code} · `;
+  const room = TITLE_MAX - head.length;
+  // « Aides-infirmiers/aides-infirmières… » reads as its first form.
+  const words = title.replace(/\/[^\s,]+/g, '').split(/\s+/);
+  let short = '';
+  for (const word of words) {
+    const next = short ? `${short} ${word}` : word;
+    if (next.length > room) break;
+    short = next;
+  }
+  return head + (short || title.slice(0, room)).replace(/[\s,;:]+$/, '');
+}
