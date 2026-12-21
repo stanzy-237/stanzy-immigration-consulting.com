@@ -202,12 +202,13 @@ export function SiteNav(): ReactNode {
               )
             }
             panel={
-              <DropdownPanel
+              <ToolsPanel
                 id={toolsId}
                 open={openMenu === 'tools'}
                 entries={TOOL_ENTRIES}
                 getName={(e: NavMenuEntry): string => tTools(e.labelKey)}
                 getDesc={(e: NavMenuEntry): string => tTools(e.descKey)}
+                isCurrent={isActive}
                 mapleLabel={t('liveMarker')}
                 comingSoonLabel={t('comingSoon')}
                 seeAll={{ label: t('allTools'), href: '/outils' }}
@@ -326,6 +327,12 @@ export function SiteNav(): ReactNode {
                 getName={(e: NavMenuEntry): string => tTools(e.labelKey)}
                 comingSoonLabel={t('comingSoon')}
                 seeAll={{ label: t('allTools'), href: '/outils' }}
+                withIcons={{
+                  isCurrent: isActive,
+                  count: t('toolsCount', {
+                    count: TOOL_ENTRIES.filter((e: NavMenuEntry): boolean => !e.comingSoon).length,
+                  }),
+                }}
                 onNavigate={closeMobile}
               />
               <MobileSection
@@ -715,6 +722,113 @@ function DropdownPanel({
   );
 }
 
+type ToolsPanelProps = {
+  id: string;
+  open: boolean;
+  entries: ReadonlyArray<NavMenuEntry>;
+  getName: (entry: NavMenuEntry) => string;
+  getDesc: (entry: NavMenuEntry) => string;
+  isCurrent: (href: string) => boolean;
+  mapleLabel: string;
+  comingSoonLabel: string;
+  seeAll: SeeAllLink;
+  onNavigate: () => void;
+};
+
+/**
+ * The Outils menu (`Menu Outils · B3 Retenu · Desktop`): the tools in two columns, icon and
+ * name only, and one line under them that describes the tool under the pointer or focus.
+ */
+function ToolsPanel({
+  id,
+  open,
+  entries,
+  getName,
+  getDesc,
+  isCurrent,
+  mapleLabel,
+  comingSoonLabel,
+  seeAll,
+  onNavigate,
+}: ToolsPanelProps): ReactNode {
+  const [previewHref, setPreviewHref] = useState<string | null>(null);
+  const preview: NavMenuEntry | undefined =
+    entries.find((e: NavMenuEntry): boolean => e.href === previewHref) ??
+    entries.find((e: NavMenuEntry): boolean => isCurrent(e.href)) ??
+    entries[0];
+  const rows: number = Math.ceil(entries.length / 2);
+
+  return (
+    <div
+      id={id}
+      aria-hidden={!open}
+      className={cn(
+        'absolute left-1/2 top-full z-50 mt-1 w-160 -translate-x-1/2 overflow-hidden rounded-2xl border border-fog bg-surface shadow-lg transition duration-200 ease-out',
+        open
+          ? 'pointer-events-auto opacity-100 blur-0 translate-y-0'
+          : 'pointer-events-none opacity-0 blur-sm -translate-y-1',
+      )}
+    >
+      {/* Column by column: the first half of the list on the left, the rest on the right. */}
+      <div
+        className="grid grid-flow-col grid-cols-2 gap-x-2 gap-y-0.5 p-3"
+        style={{ gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}
+      >
+        {entries.map((entry: NavMenuEntry): ReactNode => {
+          const Icon = entry.icon;
+          const current: boolean = isCurrent(entry.href);
+          const shown: boolean = preview?.href === entry.href;
+          return (
+            <Link
+              key={entry.href}
+              href={entry.href}
+              tabIndex={open ? 0 : -1}
+              aria-current={current ? 'page' : undefined}
+              onClick={onNavigate}
+              onMouseEnter={(): void => setPreviewHref(entry.href)}
+              onFocus={(): void => setPreviewHref(entry.href)}
+              className={cn(
+                'flex h-10 items-center gap-3 rounded-lg px-2.5 text-sm font-semibold transition-colors',
+                entry.comingSoon ? 'text-slate-mute' : 'text-navy-deep',
+                shown && !entry.comingSoon && 'bg-blush text-rouge',
+                shown && entry.comingSoon && 'bg-fog-light',
+              )}
+            >
+              <Icon aria-hidden={true} className="size-4.5 shrink-0" />
+              <span className="flex min-w-0 grow items-center gap-1.5">
+                <span className="truncate">{getName(entry)}</span>
+                {entry.maple ? <MapleLeafIcon aria-label={mapleLabel} className="text-rouge size-3.5 shrink-0" /> : null}
+              </span>
+              {entry.comingSoon ? <ComingSoonTag label={comingSoonLabel} /> : null}
+              <span className="sr-only">{getDesc(entry)}</span>
+            </Link>
+          );
+        })}
+      </div>
+      <div className="flex h-16 items-center gap-4 border-t border-fog bg-off-white pr-5 pl-6">
+        {/* Read from each link already (sr-only): this line is for the eye. */}
+        <p aria-hidden={true} className="text-slate min-w-0 grow truncate text-sm">
+          {preview ? (
+            <>
+              <span className="text-navy-deep font-semibold">{getName(preview)} · </span>
+              {getDesc(preview)}
+            </>
+          ) : null}
+        </p>
+        <Link
+          href={seeAll.href}
+          tabIndex={open ? 0 : -1}
+          onClick={onNavigate}
+          className="text-rouge group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold"
+        >
+          {seeAll.label}
+          <ArrowRight aria-hidden={true} className="size-4 transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      </div>
+    </div>
+  );
+}
+
 type MobileSectionProps = {
   label: string;
   href: string;
@@ -743,6 +857,8 @@ type MobileGroupProps = {
   getName: (entry: NavMenuEntry) => string;
   comingSoonLabel?: string;
   seeAll?: SeeAllLink;
+  /** The Outils group (`Menu Outils · B3 Retenu · Mobile`): icons, the current page marked, a count beside « Voir tous ». */
+  withIcons?: { isCurrent: (href: string) => boolean; count: string };
   onNavigate: () => void;
 };
 
@@ -752,8 +868,57 @@ function MobileGroup({
   getName,
   comingSoonLabel,
   seeAll,
+  withIcons,
   onNavigate,
 }: MobileGroupProps): ReactNode {
+  if (withIcons) {
+    const { isCurrent, count } = withIcons;
+    return (
+      <details
+        open={entries.some((e: NavMenuEntry): boolean => isCurrent(e.href))}
+        className="group/tools border-b border-fog/70"
+      >
+        <summary className="text-navy-deep group-open/tools:text-rouge flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-semibold">
+          {label}
+          <ChevronDown aria-hidden={true} className="text-slate-mute group-open/tools:text-rouge size-3.5 transition-transform group-open/tools:rotate-180" />
+        </summary>
+        <ul className="px-1.5">
+          {entries.map((entry: NavMenuEntry): ReactNode => {
+            const Icon = entry.icon;
+            const current: boolean = isCurrent(entry.href);
+            return (
+              <li key={entry.href}>
+                <Link
+                  href={entry.href}
+                  aria-current={current ? 'page' : undefined}
+                  onClick={onNavigate}
+                  className={cn(
+                    'flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-semibold',
+                    entry.comingSoon ? 'text-slate-mute' : 'text-navy-deep',
+                    current && 'bg-blush text-rouge',
+                  )}
+                >
+                  <Icon aria-hidden={true} className="size-4.5 shrink-0" />
+                  <span className="grow truncate">{getName(entry)}</span>
+                  {entry.comingSoon && comingSoonLabel ? <ComingSoonTag label={comingSoonLabel} /> : null}
+                </Link>
+              </li>
+            );
+          })}
+          {seeAll ? (
+            <li className="-mx-1.5 mt-1 flex h-12 items-center justify-between border-t border-fog bg-off-white pr-4 pl-4.5">
+              <span className="text-slate text-sm">{count}</span>
+              <Link href={seeAll.href} onClick={onNavigate} className="text-rouge inline-flex items-center gap-1.5 text-sm font-semibold">
+                {seeAll.label}
+                <ArrowRight aria-hidden={true} className="size-4" />
+              </Link>
+            </li>
+          ) : null}
+        </ul>
+      </details>
+    );
+  }
+
   return (
     <details className="border-b border-fog/70">
       <summary className="text-navy-deep cursor-pointer px-4 py-3 text-sm font-semibold">

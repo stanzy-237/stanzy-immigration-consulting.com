@@ -67,6 +67,7 @@
       "signOut": "Déconnexion",
       "dashboard": "Tableau de bord",
       "allTools": "Voir tous les outils",
+      "toolsCount": "{count} outils gratuits",
       "mySpace": "Mon espace",
       "report": "Signaler un problème",
       "myAccount": "Mon compte",

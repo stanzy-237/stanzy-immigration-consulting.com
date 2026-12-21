@@ -141,6 +141,31 @@ describe('SiteNav', () => {
     expect(within(tools).getAllByRole('link').at(-1)).toHaveAttribute('href', '/fr/outils');
   });
 
+  it('describes the tool under the pointer on the line below the Outils list', () => {
+    render(withIntl(<SiteNav />));
+    const trigger = screen.getByRole('button', { name: 'Ouvrir le menu Outils' });
+    fireEvent.mouseEnter(trigger.closest('li')!);
+    const panel = document.getElementById(trigger.getAttribute('aria-controls')!)!;
+
+    const link = within(panel).getByRole('link', { name: /Calculateur CRS/ });
+    expect(link).toHaveAccessibleName(/Évaluez votre score du Système de classement global/);
+    fireEvent.mouseEnter(link);
+    const line = panel.querySelector('p[aria-hidden="true"]')!;
+    expect(line.textContent).toBe('Calculateur CRS · Évaluez votre score du Système de classement global');
+  });
+
+  it('opens the mobile Outils group on a tool page and marks that tool', async () => {
+    currentPath = '/outils/crs';
+    render(withIntl(<SiteNav />));
+    fireEvent.click(screen.getByRole('button', { name: 'Ouvrir le menu' }));
+    const menu = await screen.findByRole('dialog');
+    const tools = within(menu).getByText('Outils', { selector: 'summary' }).closest('details')!;
+
+    expect(tools).toHaveAttribute('open');
+    expect(within(tools).getByRole('link', { name: 'Calculateur CRS' })).toHaveAttribute('aria-current', 'page');
+    expect(within(tools).getByText(/outils gratuits$/)).toBeInTheDocument();
+  });
+
   it('marks the Dernier tirage entry with a live IRCC leaf icon', () => {
     render(withIntl(<SiteNav />));
     const trigger = screen.getByRole('button', { name: 'Ouvrir le menu Outils' });
