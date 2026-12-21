@@ -7,6 +7,7 @@ import { useFormatter, useNow, useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
 import { QueryBoundary } from '@/components/query-boundary';
+import { AiSpaceCard } from '@/features/ai/components/ai-space-card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ConsultationHome } from '@/features/consultation/components/space-home';
 import { SpaceTabs } from '@/features/consultation/components/space-parts';
@@ -51,6 +52,7 @@ export function MySpaceView({ notice, consultations = true }: { notice?: ReactNo
           ) : null}
           {notice ? <div className="mt-6">{notice}</div> : null}
           <ServicesLink />
+          {consultations ? <AiSpaceCard /> : null}
           <div className="mt-8">
             <QueryBoundary fallback={<MyDossiersSkeleton />}>
               <MyDossiers />

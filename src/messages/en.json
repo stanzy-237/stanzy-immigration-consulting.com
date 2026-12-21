@@ -6368,7 +6368,14 @@
     "empty": "No documents yet. Start a blank page: writing, formatting, signing and exporting are free.",
     "privacy": "Only you can see your documents. The AI keeps nothing and doesn’t learn from your documents.",
     "createFailed": "The document couldn’t be created. Try again.",
-    "loading": "Loading your documents"
+    "loading": "Loading your documents",
+    "space": {
+      "title": "AI tools",
+      "rowTitle": "AI tools · My documents",
+      "hint": "Your letters and documents, formatted and signed",
+      "open": "My documents",
+      "start": "Write a document"
+    }
   },
   "AiEditor": {
     "metaTitle": "Editor",

@@ -82,3 +82,18 @@ describe('AiEditorView', () => {
     expect(page.style.fontSize).toBe('12pt');
   });
 });
+
+describe('AiSpaceCard, in Mon espace', () => {
+  it('leads to Mes documents and opens the last document', async () => {
+    const { AiSpaceCard } = await import('@/features/ai/components/ai-space-card');
+    const { trpc, queryClient, wrap } = createTestTRPC();
+    queryClient.setQueryData(trpc.ai.documents.list.queryKey(), {
+      documents: [{ id: 'doc_1', title: 'Lettre explicative', action: 'MANUAL', retouchesUsed: 0, updatedAt: DOC.updatedAt }],
+    });
+    render(withIntl(wrap(<AiSpaceCard />)));
+    expect(screen.getByRole('heading', { level: 2, name: 'Outils IA' })).toBeInTheDocument();
+    // The phone row and the computer button both lead to Mes documents.
+    for (const link of screen.getAllByRole('link', { name: /Mes documents/ })) expect(link).toHaveAttribute('href', '/mon-espace/outils-ia');
+    expect(screen.getByRole('link', { name: /^Lettre explicative/ })).toHaveAttribute('href', '/mon-espace/outils-ia/documents/doc_1');
+  });
+});

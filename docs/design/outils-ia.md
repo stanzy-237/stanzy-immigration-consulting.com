@@ -52,6 +52,7 @@ Both documents open in the shared editor, the same one as the Lettre explicative
 | Mes documents | `Outils IA · 1 Mes documents` |
 | AI consent, at first use | `Outils IA · 2 Consentement IA` / `2 Feuille Consentement IA · Mobile` |
 | PDF import: compression, refusal over 20 pages | `Outils IA · 3 Importer un PDF · Compression`, `3b … Refusé (40 pages)` |
+| Way in from Mon espace | `Mon espace v2 · 7 Accès Outils IA` (desktop: card in the right column; mobile: a row under Stanzy; the account menu's « Mes documents »). Parts on `Design system · Mon espace & messages`, row « Outils IA » |
 | Superseded editor (do not build) | `Outils IA · 4 / 4b / 4c Éditeur · Retouche…` |
 
 ### Parts

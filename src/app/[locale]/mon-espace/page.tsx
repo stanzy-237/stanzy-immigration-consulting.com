@@ -19,7 +19,10 @@ export default async function Page({ params }: { params: LocaleParams }) {
   const session = await requireSession({ locale, next: '/mon-espace' });
   const consultations = session.account.role !== 'CONSULTANT';
   prefetch(trpc.dossiers.mine.queryOptions());
-  if (consultations) prefetch(trpc.consultationSpace.list.queryOptions());
+  if (consultations) {
+    prefetch(trpc.consultationSpace.list.queryOptions());
+    prefetch(trpc.ai.documents.list.queryOptions());
+  }
   prefetch(trpc.documentServices.requirements.mine.queryOptions());
   return (
     <HydrateClient>

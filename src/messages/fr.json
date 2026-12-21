@@ -6385,7 +6385,14 @@
     "empty": "Aucun document pour l’instant. Commencez une page blanche : écrire, mettre en forme, signer et exporter est gratuit.",
     "privacy": "Vos documents ne sont visibles que par vous. L’IA ne garde rien et n’apprend pas de vos documents.",
     "createFailed": "Le document n’a pas pu être créé. Réessayez.",
-    "loading": "Chargement de vos documents"
+    "loading": "Chargement de vos documents",
+    "space": {
+      "title": "Outils IA",
+      "rowTitle": "Outils IA · Mes documents",
+      "hint": "Vos lettres et documents, mis en forme et signés",
+      "open": "Mes documents",
+      "start": "Rédiger un document"
+    }
   },
   "AiEditor": {
     "metaTitle": "Éditeur",
