@@ -6303,7 +6303,8 @@
       "teer": "TEER {teer}",
       "clear": "Clear",
       "cancel": "Cancel",
-      "loading": "Searching"
+      "loading": "Searching",
+      "group": "Same group · {group}"
     },
     "record": {
       "teer": "TEER {teer}",
@@ -6330,6 +6331,25 @@
         "requirements": "Requirements",
         "examples": "Also called",
         "exclusions": "Exclusions"
+      },
+      "programs": {
+        "label": "Programs and targeted draws",
+        "categories": "Category-based draws",
+        "categoriesNote": "12 months of experience in this job within the last 3 years",
+        "fst": "Federal Skilled Trades",
+        "fstNote": "This job qualifies for the Federal Skilled Trades Program",
+        "source": "IRCC lists",
+        "names": {
+          "healthcare": "Healthcare and social services occupations",
+          "stem": "Science, technology, engineering and math (STEM) occupations",
+          "trades": "Trade occupations",
+          "education": "Education occupations",
+          "transport": "Transport occupations",
+          "physicians": "Physicians with Canadian work experience",
+          "seniorManagers": "Senior managers with Canadian work experience",
+          "researchers": "Researchers with Canadian work experience",
+          "military": "Skilled military recruits"
+        }
       }
     }
   }

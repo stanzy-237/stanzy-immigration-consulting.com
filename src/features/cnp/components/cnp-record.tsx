@@ -2,11 +2,12 @@
 
 import { Tabs } from '@base-ui/react/tabs';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { ArrowUpRight, Check, Minus } from 'lucide-react';
+import { ArrowUpRight, Check, Hammer, Leaf, Minus } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useState, type ReactNode, type UIEvent } from 'react';
 
 import { Skeleton } from '@/components/ui/skeleton';
+import { CNP_CATEGORIES_SOURCE, cnpCategories, FST_SOURCE, isFstTrade, type CnpCategory } from '@/features/cnp/lib/cnp-programs';
 import { cn } from '@/lib/utils';
 import { useTRPC } from '@/trpc/client';
 
@@ -108,6 +109,8 @@ export function CnpRecord({ code }: { code: string }): ReactNode {
         </Tabs.Panel>
       </Tabs.Root>
 
+      <Programs code={record.code} locale={locale} />
+
       <footer className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 md:border-t md:border-fog md:px-5.5 md:py-3.5">
         <a
           href={record.officialUrl}
@@ -121,6 +124,80 @@ export function CnpRecord({ code }: { code: string }): ReactNode {
         <p className="text-caption text-slate-mute">{t('source', { version: record.version })}</p>
       </footer>
     </article>
+  );
+}
+
+/**
+ * Paper: 1b Fiche CNP · Mobile, « Tirages par catégorie ». The category-based draws whose
+ * IRCC list holds this code, and the FST when it is a skilled trade. Nothing when neither.
+ */
+function Programs({ code, locale }: { code: string; locale: 'fr' | 'en' }): ReactNode {
+  const t = useTranslations('Cnp.record.programs');
+  const categories: CnpCategory[] = cnpCategories(code);
+  const fst: boolean = isFstTrade(code);
+  if (categories.length === 0 && !fst) return null;
+
+  return (
+    <section aria-label={t('label')} className="md:px-5.5 md:pb-5.5">
+      <ul className="flex flex-col divide-y divide-fog-light rounded-xl border border-fog-light bg-white">
+        {categories.length > 0 && (
+          <ProgramRow
+            icon={<Leaf aria-hidden={true} className="size-4.5" />}
+            title={t('categories')}
+            href={CNP_CATEGORIES_SOURCE[locale]}
+            source={t('source')}
+          >
+            <span className="text-sm text-ink">
+              {categories.map((category: CnpCategory): string => t(`names.${category}`)).join(' · ')}
+            </span>
+            <span className="text-caption text-slate">{t('categoriesNote')}</span>
+          </ProgramRow>
+        )}
+        {fst && (
+          <ProgramRow
+            icon={<Hammer aria-hidden={true} className="size-4.5" />}
+            title={t('fst')}
+            href={FST_SOURCE[locale]}
+            source={t('source')}
+          >
+            <span className="text-sm text-ink">{t('fstNote')}</span>
+          </ProgramRow>
+        )}
+      </ul>
+    </section>
+  );
+}
+
+function ProgramRow({
+  icon,
+  title,
+  href,
+  source,
+  children,
+}: {
+  icon: ReactNode;
+  title: string;
+  href: string;
+  source: string;
+  children: ReactNode;
+}): ReactNode {
+  return (
+    <li className="flex items-start gap-3 p-3.5">
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-blush text-rouge">{icon}</span>
+      <span className="flex grow basis-0 flex-col gap-0.5">
+        <span className="text-sm font-bold text-navy-deep">{title}</span>
+        {children}
+      </span>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex shrink-0 items-center gap-1 text-caption font-bold text-navy-80 underline-offset-2 hover:underline"
+      >
+        {source}
+        <ArrowUpRight aria-hidden={true} className="size-3" />
+      </a>
+    </li>
   );
 }
 

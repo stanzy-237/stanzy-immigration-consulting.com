@@ -150,10 +150,10 @@ The socle (#196 part 1, PR #208) built only RETOUCH, on plain text. The design a
 | CNP 2021 list (codes, titles, example titles, record lines, FR and EN) | tables `cnp_unit_group`, `cnp_term`, `cnp_element`; loaded by `node scripts/import-cnp.ts <elements-en.csv> <elements-fr.csv>` (files: `CNP_ELEMENTS_URL`) |
 | Free search and record (public tRPC) | `cnp.search`, `cnp.record` in `features/cnp/server/cnp-router.ts`; ranking in `features/cnp/lib/cnp-search.ts` |
 | Search page | `/outils/cnp` → `features/cnp/views/cnp-view.tsx` (`CnpSearch`); the query lives in `?q=` |
-| One page per code | `/outils/cnp/<code>` (static, made on first visit, in the sitemap): results and record side by side on a computer, the record alone with its bar on a phone (`CnpRecord`, `CnpRecordBar`) |
+| One page per code | `/outils/cnp/<code>` (static, made on first visit, in the sitemap): results and record side by side on a computer, the record alone with its bar on a phone (`CnpRecord`, `CnpRecordBar`). With no query, the results column lists the code's minor group (« Même groupe · 331 ») |
+| Tirages par catégorie and FST on the record | `features/cnp/lib/cnp-programs.ts`: IRCC's category lists and the FST groups, copied with their source pages and dates. Check both pages again each year |
 
 Not built yet:
-- « Tirages par catégorie » and FST eligibility on the record: they need IRCC's sourced lists first.
 - The « Rédiger mes tâches ou mon attestation » block: it comes with the thread and its paid actions (part 3).
 
 The share card `cnp` says « par intitulé ou par tâche »: the search matches titles and example titles, not tasks. Redraw it before relying on it.

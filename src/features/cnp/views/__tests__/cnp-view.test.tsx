@@ -106,6 +106,22 @@ describe('CnpView, a code’s page', () => {
     expect(await screen.findByText('préposé/préposée aux bénéficiaires')).toBeInTheDocument();
   });
 
+  it('names the category-based draws the code is listed in, with the IRCC source', () => {
+    renderView('33102');
+    const programs = screen.getByRole('region', { name: 'Programmes et tirages ciblés' });
+    expect(within(programs).getByText('Tirages par catégorie')).toBeInTheDocument();
+    expect(within(programs).getByText('Professions de la santé et services sociaux')).toBeInTheDocument();
+    expect(within(programs).queryByText('Métiers spécialisés (fédéral)')).not.toBeInTheDocument();
+    expect(within(programs).getByRole('link', { name: 'Listes IRCC' })).toHaveAttribute('href', expect.stringContaining('selection-axee-ensembles'));
+  });
+
+  it('lists its minor group when a code page has no query', async () => {
+    const { search } = renderView('33102');
+    expect(await screen.findByText('Même groupe · 331')).toBeInTheDocument();
+    expect(search).toHaveBeenCalledWith(expect.objectContaining({ query: '331' }));
+    expect(screen.getByRole('link', { name: /44101/ })).toHaveAttribute('href', '/outils/cnp/44101');
+  });
+
   it('says when a job does not count for Entrée express', () => {
     const { trpc, queryClient, wrap } = createTestTRPC({});
     const record = { ...RECORD, code: '44101', teer: 4, expressEntrySkilled: false };
