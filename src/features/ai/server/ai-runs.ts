@@ -68,8 +68,9 @@ export async function startRetouche(db: Db, accountId: string, input: RetoucheIn
 }
 
 /**
- * Puts the rewritten passage in place, if the document still holds it there,
- * and closes the run. False when the document changed meanwhile.
+ * Keeps the rewritten passage on the run, for the editor to put in place of
+ * the selection, if the document still holds the passage there; closes the
+ * run. False when the document changed meanwhile.
  */
 export async function saveResult(job: AiJob, result: AiResult, db?: Db): Promise<boolean> {
   const prisma = db ?? (await import('@/server/db/client')).prisma;
@@ -78,11 +79,9 @@ export async function saveResult(job: AiJob, result: AiResult, db?: Db): Promise
     if (run?.status === 'SUCCEEDED') return true;
     const doc = await tx.aiDocument.findFirst({ where: { id: job.documentId, accountId: job.accountId }, select: { content: true } });
     if (!doc || doc.content.slice(job.input.start, job.input.end) !== job.input.passage || !result.text) return false;
-    const content = doc.content.slice(0, job.input.start) + result.text + doc.content.slice(job.input.end);
-    await tx.aiDocument.update({ where: { id: job.documentId }, data: { content } });
     await tx.aiRun.update({
       where: { id: job.runId },
-      data: { status: 'SUCCEEDED', latencyMs: result.latencyMs, inputTokens: result.inputTokens, outputTokens: result.outputTokens, finishedAt: new Date() },
+      data: { status: 'SUCCEEDED', output: result.text, latencyMs: result.latencyMs, inputTokens: result.inputTokens, outputTokens: result.outputTokens, finishedAt: new Date() },
     });
     return true;
   });
@@ -113,7 +112,11 @@ export async function failRun(job: AiJob, reason: string, db?: Db): Promise<void
   const prisma = db ?? (await import('@/server/db/client')).prisma;
   const { count } = await prisma.aiRun.updateMany({
     where: { id: job.runId, status: 'RUNNING' },
-    data: { status: 'FAILED', failureCode: KNOWN_FAILURES.has(reason) || reason.startsWith('INSUFFICIENT') || reason.startsWith('CREDIT_') ? reason : 'model_error', finishedAt: new Date() },
+    data: {
+      status: 'FAILED',
+      failureCode: KNOWN_FAILURES.has(reason) || reason.startsWith('INSUFFICIENT') || reason.startsWith('CREDIT_') ? reason : 'model_error',
+      finishedAt: new Date(),
+    },
   });
   await refund(prisma, job.runId);
   if (count === 0) return;

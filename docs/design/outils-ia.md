@@ -52,6 +52,7 @@ Both documents open in the shared editor, the same one as the Lettre explicative
 | Mes documents | `Outils IA · 1 Mes documents` |
 | AI consent, at first use | `Outils IA · 2 Consentement IA` / `2 Feuille Consentement IA · Mobile` |
 | PDF import: compression, refusal over 20 pages | `Outils IA · 3 Importer un PDF · Compression`, `3b … Refusé (40 pages)` |
+| Way in from Mon espace | `Mon espace v2 · 7 Accès Outils IA` (desktop: card in the right column; mobile: a row under Stanzy; the account menu's « Mes documents »). Parts on `Design system · Mon espace & messages`, row « Outils IA » |
 | Superseded editor (do not build) | `Outils IA · 4 / 4b / 4c Éditeur · Retouche…` |
 
 ### Parts
@@ -138,9 +139,7 @@ The parts are on `Design system · Outils IA` (x = 9 840, beside the other board
 
 The socle (#196 part 1, PR #208) built only RETOUCH, on plain text. The design also needs:
 
-- Rich-text documents (TipTap JSON).
-- New actions: DRAFT, SPELLCHECK and CHANGE.
-- PDF and DOCX export that renders the formatting and the signature.
+- New actions: DRAFT, SPELLCHECK and CHANGE (« Corriger les fautes », the Assistant, « Demander un changement »).
 - Recherche CNP (#197):
   - the CNP 2021 dataset in the database, with its example titles;
   - a public search and one page per code;
@@ -159,7 +158,10 @@ The socle (#196 part 1, PR #208) built only RETOUCH, on plain text. The design a
 | One page per code | `/outils/cnp/<code>` (static, made on first visit, in the sitemap): results and record side by side on a computer, the record alone with its bar on a phone (`CnpRecord`, `CnpRecordBar`). With no query, the results column lists the code's minor group (« Même groupe · 331 ») |
 | Tirages par catégorie and FST on the record | `features/cnp/lib/cnp-programs.ts`: IRCC's category lists and the FST groups, copied with their source pages and dates. Check both pages again each year |
 
+| Shared editor (Rédiger part 1) | `/mon-espace/outils-ia` (Mes documents) and `/mon-espace/outils-ia/documents/<id>` → `features/ai/views/ai-editor-view.tsx`. Tiptap, limited to the nodes in `features/ai/lib/document-body.ts` (`documentBodySchema`, checked on every save); the server derives `content`, the plain text the AI reads. Toolbar and mobile « Mise en forme » sheet in `components/editor-toolbar.tsx`; Signer in `components/signature-sheet.tsx`; Retouche from the selection bubble (`hooks/use-retouche.ts`), whose text the editor puts in place. PDF and Word draw the formatting and the signature (`server/document-export.ts`) |
+
 Not built yet:
+- The Assistant panel, « Corriger les fautes » and « Demander un changement » (part 3): the mobile bar shows only Mise en forme, Gras and Signer until then.
 - The « Rédiger mes tâches ou mon attestation » block: it comes with the thread and its paid actions (part 3).
 
 The share card `cnp` (Marketing Stanzy · `Partage · FR|EN · /outils/cnp`) shows a small CNP record (band, FEER gauge, Entrée express, tirages par catégorie). Exported to `public/og/<locale>/cnp.jpg`.

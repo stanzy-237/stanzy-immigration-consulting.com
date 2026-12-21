@@ -22,7 +22,9 @@ Features read and write data through tRPC + TanStack Query, after `code-with-ant
 
 ## Design work (Paper + Mobbin)
 
-**Design first (mandatory).** No frontend work starts before its design is in Paper: a new page, screen, state, sheet, e-mail or component, or a visible change to one, is drawn in Paper first (desktop and mobile), then built from those artboards. A screen that was built without a design gets its artboards drawn before anyone changes it again. Each feature's design doc in `docs/design/` lists its artboards (`consultation.md`, `credits.md`, …): add the rows there in the same piece of work.
+**Design first (mandatory, no exceptions).** Always design a page in Paper before coding it. This is the most important rule of frontend work here: an agent never writes or changes UI code, however small (a link, a menu entry, a card, a button), without the Paper artboards for it, desktop and mobile. If the design is missing, stop and draw it first. A new page also needs its **way in**: the menu entry, card or link that leads to it is designed and built in the same piece of work, so the Client can actually reach it (a page with no way in counts as not done).
+
+No frontend work starts before its design is in Paper: a new page, screen, state, sheet, e-mail or component, or a visible change to one, is drawn in Paper first (desktop and mobile), then built from those artboards. A screen that was built without a design gets its artboards drawn before anyone changes it again. Each feature's design doc in `docs/design/` lists its artboards (`consultation.md`, `credits.md`, …): add the rows there in the same piece of work.
 
 Product screens are designed in Paper before they are built. The file is **« Stanzy Immgration consulting »** (id `01M7Z4GSEZCG4NR26V5HX4M13S`), page **« Stanzy · Produit »**.
 

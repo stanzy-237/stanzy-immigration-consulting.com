@@ -1891,6 +1891,8 @@ model AiRun {
   document     AiDocument? @relation(fields: [documentId], references: [id], onDelete: SetNull)
   /// Why it failed (an error code, never the model's words).
   failureCode  String?
+  /// A Retouche's rewritten passage, which the editor puts in place.
+  output       String?
   latencyMs    Int?
   inputTokens  Int?
   outputTokens Int?
@@ -1912,8 +1914,12 @@ model AiDocument {
   /// The Action IA that wrote it.
   action        String
   title         String
-  /// Plain text, paragraphs split by blank lines.
+  /// Plain text, paragraphs split by blank lines: what the AI reads. Derived
+  /// from `body` by the server when the editor saves.
   content       String
+  /// The editor's document (`documentBodySchema`): settings and Tiptap JSON,
+  /// checked node by node. Null for a document that is still plain text.
+  body          Json?
   /// Retouches done on it: the first FREE_RETOUCHES cost nothing.
   retouchesUsed Int      @default(0)
   runs          AiRun[]

@@ -43,10 +43,13 @@ export const retoucheInput = z
     passage: z.string().min(1).max(RETOUCH_MAX_CHARS),
     instruction: z.string().trim().max(RETOUCH_INSTRUCTION_MAX).optional(),
   })
-  .refine((v) => v.end > v.start && v.end - v.start === v.passage.length, { path: ['end'], message: 'range' });
+  .refine((v) => v.end > v.start && v.end - v.start === v.passage.length, { path: ['end'], message: 'range' })
+  // Within one paragraph: the editor puts the result back in place of that selection.
+  .refine((v) => !v.passage.includes('\n\n'), { path: ['passage'], message: 'one_block' });
 export type RetoucheInput = z.output<typeof retoucheInput>;
 
-export const documentSaveInput = z.object({ id, title: z.string().trim().min(1).max(120), content: z.string().max(DOCUMENT_MAX_CHARS) });
+/** The editor's save: its body is checked node by node (`documentBodySchema`); the server derives the plain text. */
+export const documentTitle = z.string().trim().min(1).max(120);
 export const documentRefInput = z.object({ id });
 export const runRefInput = z.object({ runId: z.uuid() });
 
