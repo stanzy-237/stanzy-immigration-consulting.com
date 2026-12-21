@@ -25,6 +25,8 @@ Paper file « Stanzy Immgration consulting », page « Stanzy · Produit », sec
 | 6 | Rapport PDF, A4 page 1 (794×1123) | `· 6 Rapport PDF · A4 page 1` (x 8200) | none: it is the same PDF |
 | 7 | Tableau de bord → Vérifications IA | `· 7 Tableau de bord · Desktop` (x 9840) | `· Mobile` (x 9840), « Plus » tab active |
 
+Parts: row « Vérification IA » on `Design system · Outils IA` (note de conformité, pastilles de verdict, ligne de pièce, papier à en-tête).
+
 Mobbin references (iOS first): DoorDash Dasher (document checklist), Brex (upload rows), Vestiaire (verification progress), Qantas (score card), Cleo AI (AI result summary).
 
 ## Rules the screens imply
@@ -40,7 +42,7 @@ Mobbin references (iOS first): DoorDash Dasher (document checklist), Brex (uploa
 - **Verdict pills.** Conforme (leaf), À corriger (honey), Manquant (slate), Anomalie (rouge).
 - **Re-check.** One free re-check within 30 days, on the flagged items. The language can change at the re-check.
 - **Next steps.** « Stanzy s'en charge », Consultation, Vérification et soumission (#82). No prices shown.
-- **PDF.** Our code lays it out from the structured result. Header: logo (`public/Logo-white-background.svg`), name, site, e-mail, n° `VIA-AAAA-NNNN`, date, client name. Logo watermark at low opacity, « page X / Y » footer and the disclaimer (not an IRCC decision, not legal advice). One language per report.
+- **PDF.** Our code draws it from the structured result on the Stanzy letterhead the Factures and Contrats already use: `src/features/invoices/assets/letterhead.pdf` (logo, NIU, watermark, footer with social links and address), loaded and drawn on as in `src/features/invoices/lib/invoice-pdf.ts`. Text stays in the letterhead's blank area (under the logo, above the footer); extra pages are new letterhead pages. Top of page 1: n° `VIA-AAAA-NNNN`, client name, date. Above the footer: the disclaimer (not an IRCC decision, not legal advice) and « page X / Y ». One language per report.
 - **Tableau de bord.** List « Vérifications IA » (client, n°, date, note, state), a failure banner with « Relancer », and on a row: the report, a consultant note, « Relancer ». Mobile: segmented « Rapports » / « En cours ».
 
 ## Data and security
@@ -56,7 +58,7 @@ Mobbin references (iOS first): DoorDash Dasher (document checklist), Brex (uploa
 | Models | verification (owner, n°, language, family size, state, note, re-check used/deadline), employer rows, uploaded pieces (encrypted, purge date), result JSON, consultant note |
 | Settings | price, max employers, minimum funds table, weights, thresholds |
 | Agent | eve (as #202), AI Gateway model per ADR 0010, structured output; run in a durable workflow with 2 retries |
-| PDF | server-rendered from the result, Stanzy letterhead |
+| PDF | pdf-lib on `src/features/invoices/assets/letterhead.pdf`, like `invoice-pdf.ts` |
 | E-mails | report ready; consultant alert on failure. Each needs its Paper design first |
 | Cron | purge of unpaid files after 24 h, files after the report |
 
