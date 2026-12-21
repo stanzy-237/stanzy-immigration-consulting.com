@@ -156,4 +156,4 @@ The socle (#196 part 1, PR #208) built only RETOUCH, on plain text. The design a
 Not built yet:
 - The « Rédiger mes tâches ou mon attestation » block: it comes with the thread and its paid actions (part 3).
 
-The share card `cnp` says « par intitulé ou par tâche »: the search matches titles and example titles, not tasks. Redraw it before relying on it.
+The share card `cnp` (Marketing Stanzy · `Partage · FR|EN · /outils/cnp`) shows a small CNP record (band, FEER gauge, Entrée express, tirages par catégorie). Exported to `public/og/<locale>/cnp.jpg`.
