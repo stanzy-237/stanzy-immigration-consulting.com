@@ -665,6 +665,15 @@
         "services": "Our services",
         "blog": "Blog",
         "contact": "Contact"
+      },
+      "aiCredits": {
+        "title": "AI credits",
+        "balance": "{count, plural, one {# credit} other {# credits}}",
+        "balanceLabel": "Your balance",
+        "recharge": "Top up",
+        "documents": "My documents",
+        "documentsHint": "AI tools",
+        "history": "Credit history"
       }
     },
     "Emails": {

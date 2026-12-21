@@ -19,6 +19,7 @@ Paper file « Stanzy Immgration consulting », page « Stanzy · Produit », sec
 | Recharger | `Crédits · 2 Recharger · Desktop`, `Crédits · 2 Feuille Recharger · Mobile` |
 | Paiement en cours | the Consultation's `Paiement v2 · 1 Validez sur le téléphone` → `5 Toujours en attente` (Desktop + Mobile), with the pack in place of the slot and « Mes crédits » as the way back |
 | Crédits ajoutés | `Crédits · 3 Crédits ajoutés · Desktop` / `· Mobile` |
+| Way in on a phone | `Mon compte · 1b Crédits IA · Mobile`: a « Crédits IA » group in Profil (balance, Recharger, Mes documents, Historique). On a computer the account menu (« Mes crédits », « Mes documents ») is the way in |
 | Tableau de bord | `Tableau de bord · Crédits · Desktop` / `· Mobile`, `Tableau de bord · Codes promo · Variante — Paquets de crédits · Desktop` |
 | Parts | `Design system · Crédits`; illustration `Crédits` on `Design system · Illustrations & Stanzy` |
 

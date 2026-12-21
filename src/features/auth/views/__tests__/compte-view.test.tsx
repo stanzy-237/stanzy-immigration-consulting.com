@@ -93,6 +93,15 @@ describe('Mon compte', () => {
     await waitFor(() => expect(setWhatsapp).toHaveBeenCalledWith({ reminders: false }));
   });
 
+  it('shows the AI credits on a phone: the balance, Recharger, Mes documents and the history', async () => {
+    renderAccount(GUEST, { 'credits.balance': () => ({ balance: 14 }) });
+    expect(await screen.findByText('14 crédits')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Crédits IA' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Recharger' })).toHaveAttribute('href', '/mon-espace/credits/recharger');
+    expect(screen.getByRole('link', { name: /Mes documents/ })).toHaveAttribute('href', '/mon-espace/outils-ia');
+    expect(screen.getByRole('link', { name: /Historique des crédits/ })).toHaveAttribute('href', '/mon-espace/credits');
+  });
+
   it('names a device from its browser', () => {
     expect(deviceName('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1')).toBe('iPhone · Safari');
     expect(deviceName('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36')).toBe('Windows · Chrome');
