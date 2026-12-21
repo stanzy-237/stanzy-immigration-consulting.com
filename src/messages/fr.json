@@ -6320,7 +6320,8 @@
       "teer": "FEER {teer}",
       "clear": "Effacer",
       "cancel": "Annuler",
-      "loading": "Recherche en cours"
+      "loading": "Recherche en cours",
+      "group": "Même groupe · {group}"
     },
     "record": {
       "teer": "FEER {teer}",
@@ -6347,6 +6348,25 @@
         "requirements": "Exigences",
         "examples": "Aussi appelé",
         "exclusions": "Exclusions"
+      },
+      "programs": {
+        "label": "Programmes et tirages ciblés",
+        "categories": "Tirages par catégorie",
+        "categoriesNote": "12 mois d’expérience dans ce métier au cours des 3 dernières années",
+        "fst": "Métiers spécialisés (fédéral)",
+        "fstNote": "Ce métier est admissible au Programme des travailleurs de métiers spécialisés",
+        "source": "Listes IRCC",
+        "names": {
+          "healthcare": "Professions de la santé et services sociaux",
+          "stem": "Professions en sciences, technologie, ingénierie et mathématiques (STIM)",
+          "trades": "Métiers spécialisés",
+          "education": "Métiers de l’éducation",
+          "transport": "Métiers des transports",
+          "physicians": "Médecins ayant de l’expérience de travail au Canada",
+          "seniorManagers": "Cadres supérieurs ayant de l’expérience de travail au Canada",
+          "researchers": "Chercheurs ayant de l’expérience de travail au Canada",
+          "military": "Recrues militaires qualifiées"
+        }
       }
     }
   }

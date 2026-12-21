@@ -13,6 +13,8 @@ import { useTRPC } from '@/trpc/client';
 
 /** Waits this long after the last key before searching. */
 const DEBOUNCE_MS = 200;
+/** A CNP minor group is the code's first three digits. */
+const NEIGHBOUR_PREFIX = 3;
 
 /**
  * The search field and its results (Paper: Recherche CNP · 1 Recherche
@@ -38,12 +40,15 @@ export function CnpSearch({ selected, children }: { selected?: string; children?
     return () => clearTimeout(timer);
   }, [draft, setAddressQuery]);
 
+  // A code page reached with no query lists its minor group (« 331 ») so the column isn't empty.
+  const group: string | null = !debounced && selected ? selected.slice(0, NEIGHBOUR_PREFIX) : null;
+  const searched: string = debounced || group || '';
   const search = useQuery({
-    ...trpc.cnp.search.queryOptions({ query: debounced, locale }),
-    enabled: debounced.length > 0,
+    ...trpc.cnp.search.queryOptions({ query: searched, locale }),
+    enabled: searched.length > 0,
     placeholderData: keepPreviousData,
   });
-  const results = debounced ? search.data : undefined;
+  const results = searched ? search.data : undefined;
 
   return (
     <div className="flex flex-col gap-3.5 md:gap-6">
@@ -64,7 +69,7 @@ export function CnpSearch({ selected, children }: { selected?: string; children?
             enterKeyHint="search"
             className="min-w-0 grow bg-transparent text-base text-ink outline-none placeholder:text-slate-mute md:text-lg [&::-webkit-search-cancel-button]:hidden"
           />
-          {results && (
+          {results && !group && (
             <span aria-live="polite" className="hidden shrink-0 text-sm text-slate md:inline">
               {t('count', { count: results.length })}
             </span>
@@ -84,13 +89,17 @@ export function CnpSearch({ selected, children }: { selected?: string; children?
 
       <div className="flex flex-col gap-6 md:flex-row md:items-start">
         <div className={`flex-col gap-3.5 md:flex md:w-130 md:shrink-0 ${selected ? 'hidden' : 'flex'}`}>
-          {debounced && search.isPending && <CnpResultsSkeleton />}
-          {results && results.length === 0 && <p className="text-body-sm text-slate">{t('empty', { query: debounced })}</p>}
+          {searched && search.isPending && <CnpResultsSkeleton />}
+          {results && results.length === 0 && !group && <p className="text-body-sm text-slate">{t('empty', { query: debounced })}</p>}
           {results && results.length > 0 && (
             <>
-          <p className="font-label text-caption font-bold uppercase tracking-wide text-slate md:hidden">
-            {t('codes', { count: results.length })}
-          </p>
+          {group ? (
+            <p className="font-label text-caption font-bold uppercase tracking-wide text-slate">{t('group', { group })}</p>
+          ) : (
+            <p className="font-label text-caption font-bold uppercase tracking-wide text-slate md:hidden">
+              {t('codes', { count: results.length })}
+            </p>
+          )}
           <ul className="flex flex-col overflow-clip rounded-xl bg-white md:gap-2 md:overflow-visible md:rounded-none md:bg-transparent">
             {results.map((result) => (
               <li key={result.code} className="border-t border-fog-light first:border-t-0 md:border-t-0">
@@ -111,7 +120,7 @@ function ResultRow({ result, query, selected }: { result: CnpSearchResult; query
   const t = useTranslations('Cnp.search');
   return (
     <Link
-      href={`/outils/cnp/${result.code}?q=${encodeURIComponent(query)}`}
+      href={query ? `/outils/cnp/${result.code}?q=${encodeURIComponent(query)}` : `/outils/cnp/${result.code}`}
       aria-current={selected ? 'page' : undefined}
       className={`flex items-center gap-3 p-3.5 transition-colors md:items-start md:gap-3.5 md:rounded-xl md:border md:px-4 ${
         selected ? 'md:border-navy-deep md:bg-white' : 'md:border-fog-light md:hover:border-fog md:hover:bg-white'
