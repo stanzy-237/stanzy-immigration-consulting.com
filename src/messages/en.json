@@ -6307,15 +6307,29 @@
     "record": {
       "teer": "TEER {teer}",
       "expressEntry": "Eligible for Express Entry",
-      "notExpressEntry": "Not Express Entry (TEER 4 or 5)",
-      "duties": "Main duties (official)",
-      "examples": "Example titles",
-      "official": "Official record (Canada.ca)",
+      "notExpressEntry": "Not Express Entry",
+      "official": "Official record on Canada.ca",
       "code": "NOC {code}",
       "back": "Back to results",
       "share": "Share",
       "linkCopied": "Link copied",
-      "loading": "Loading the record"
+      "loading": "Loading the record",
+      "feer": "TEER {teer}",
+      "feerScale": "TEER {teer}, on a scale of 0 to 5",
+      "eligibleNote": "TEER 0 to 3 count as skilled work experience",
+      "notEligibleNote": "only TEER 0 to 3 count",
+      "source": "Source: {version}, Statistics Canada",
+      "moreDuties": "{count, plural, one {See the other duty} other {See the # other duties}}",
+      "fewerDuties": "See less",
+      "fullDuties": "Read the full duties",
+      "dutyOf": "Duty {index} of {total}",
+      "tabs": {
+        "label": "Record sections",
+        "duties": "Duties",
+        "requirements": "Requirements",
+        "examples": "Also called",
+        "exclusions": "Exclusions"
+      }
     }
   }
 }

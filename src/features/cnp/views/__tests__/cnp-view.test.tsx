@@ -87,12 +87,23 @@ describe('CnpView, a code’s page', () => {
   it('shows the record with the code’s title as the only H1', () => {
     renderView('33102');
     expect(screen.getAllByRole('heading', { level: 1 }).map((h) => h.textContent)).toEqual([RECORD.title]);
-    expect(screen.getAllByText('TEER 3').length).toBeGreaterThan(0);
-    expect(screen.getByText('Admissible Entrée express')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'FEER 3, sur une échelle de 0 à 5' })).toBeInTheDocument();
+    expect(screen.getAllByText('Admissible à Entrée express').length).toBeGreaterThan(0);
     expect(screen.getByText('Ce groupe exerce une partie ou l’ensemble des fonctions suivantes :')).toBeInTheDocument();
-    const duties = screen.getByRole('heading', { name: 'Tâches principales (officielles)' }).closest('section')!;
-    expect(within(duties).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['répondre aux appels', 'faire les lits']);
-    expect(screen.getByRole('link', { name: /Fiche officielle \(Canada\.ca\)/ })).toHaveAttribute('href', RECORD.officialUrl);
+    expect(screen.getByRole('tab', { name: /Tâches/ })).toHaveAttribute('aria-selected', 'true');
+    const duties = screen.getByRole('tabpanel');
+    // Phones swipe the cards, desktop shows a grid: each duty is rendered once for each.
+    expect(within(duties).getAllByText('répondre aux appels')).toHaveLength(2);
+    expect(within(duties).getAllByText('faire les lits')).toHaveLength(2);
+    expect(screen.queryByRole('tab', { name: /Exigences/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Fiche officielle sur Canada\.ca/ })).toHaveAttribute('href', RECORD.officialUrl);
+    expect(screen.getByText('Source : CNP 2021 v1.0, Statistique Canada')).toBeInTheDocument();
+  });
+
+  it('shows the other job titles in their own tab', async () => {
+    renderView('33102');
+    fireEvent.click(screen.getByRole('tab', { name: /Aussi appelé/ }));
+    expect(await screen.findByText('préposé/préposée aux bénéficiaires')).toBeInTheDocument();
   });
 
   it('says when a job does not count for Entrée express', () => {
@@ -100,7 +111,7 @@ describe('CnpView, a code’s page', () => {
     const record = { ...RECORD, code: '44101', teer: 4, expressEntrySkilled: false };
     queryClient.setQueryData(trpc.cnp.record.queryKey({ code: '44101', locale: 'fr' }), record);
     render(withIntl(wrap(<CnpView code="44101" />)));
-    expect(screen.getByText('Hors Entrée express (TEER 4 ou 5)')).toBeInTheDocument();
+    expect(screen.getAllByText('Hors Entrée express')[0]).toBeInTheDocument();
   });
 
   it('links back to the results it came from on a phone', async () => {

@@ -6061,7 +6061,7 @@
       "q1": "Comment trouver mon code CNP ?",
       "a1": "Tapez l’intitulé de votre poste ou un code : la recherche lit la liste officielle CNP 2021, titres d’exemple compris. Ouvrez les codes proposés et gardez celui dont la description et la plupart des tâches principales correspondent à ce que vous faites vraiment. Pour IRCC, ce sont vos tâches qui comptent, pas seulement l’intitulé.",
       "q2": "Quels emplois comptent pour Entrée express ?",
-      "a2": "Pour le Programme des travailleurs qualifiés et l’expérience canadienne, l’expérience doit relever d’un code CNP de catégorie TEER 0, 1, 2 ou 3. Les emplois TEER 4 et 5 ne comptent pas. Le TEER est le deuxième chiffre du code : 33102 est un emploi TEER 3, donc admissible."
+      "a2": "Pour le Programme des travailleurs qualifiés et l’expérience canadienne, l’expérience doit relever d’un code CNP de catégorie FEER 0, 1, 2 ou 3. Les emplois FEER 4 et 5 ne comptent pas. Le FEER est le deuxième chiffre du code : 33102 est un emploi FEER 3, donc admissible."
     }
   },
   "Programmes": {
@@ -6306,8 +6306,8 @@
     "title": "Trouvez votre code CNP",
     "lead": "Tapez votre titre d’emploi ou un code. Gratuit : tâches officielles et admissibilité Entrée express.",
     "metaTitle": "Recherche CNP 2021 : trouvez votre code",
-    "metaDescription": "Trouvez votre code CNP 2021 par titre d’emploi ou par code, gratuitement : TEER, tâches principales officielles et admissibilité à Entrée express.",
-    "codeMetaDescription": "Code CNP {code} (TEER {teer}) : tâches principales officielles, exemples de titres d’emploi et admissibilité à Entrée express. Recherche CNP 2021 gratuite.",
+    "metaDescription": "Trouvez votre code CNP 2021 par titre d’emploi ou par code, gratuitement : FEER, tâches principales officielles et admissibilité à Entrée express.",
+    "codeMetaDescription": "Code CNP {code} (FEER {teer}) : tâches principales officielles, exemples de titres d’emploi et admissibilité à Entrée express. Recherche CNP 2021 gratuite.",
     "titleSuffix": "tâches officielles",
     "search": {
       "label": "Titre d’emploi ou code CNP",
@@ -6316,23 +6316,37 @@
       "codes": "{count, plural, one {# code CNP 2021} other {# codes CNP 2021}}",
       "empty": "Aucun code pour « {query} ». Essayez un autre titre ou un mot de vos tâches.",
       "matched": "Titre trouvé : {title}",
-      "teer": "TEER {teer}",
+      "teer": "FEER {teer}",
       "clear": "Effacer",
       "cancel": "Annuler",
       "loading": "Recherche en cours"
     },
     "record": {
-      "teer": "TEER {teer}",
-      "expressEntry": "Admissible Entrée express",
-      "notExpressEntry": "Hors Entrée express (TEER 4 ou 5)",
-      "duties": "Tâches principales (officielles)",
-      "examples": "Exemples de titres",
-      "official": "Fiche officielle (Canada.ca)",
+      "teer": "FEER {teer}",
+      "expressEntry": "Admissible à Entrée express",
+      "notExpressEntry": "Hors Entrée express",
+      "official": "Fiche officielle sur Canada.ca",
       "code": "CNP {code}",
       "back": "Retour aux résultats",
       "share": "Partager",
       "linkCopied": "Lien copié",
-      "loading": "Chargement de la fiche"
+      "loading": "Chargement de la fiche",
+      "feer": "FEER {teer}",
+      "feerScale": "FEER {teer}, sur une échelle de 0 à 5",
+      "eligibleNote": "les FEER 0 à 3 comptent comme expérience qualifiée",
+      "notEligibleNote": "seuls les FEER 0 à 3 comptent",
+      "source": "Source : {version}, Statistique Canada",
+      "moreDuties": "{count, plural, one {Voir l’autre tâche} other {Voir les # autres tâches}}",
+      "fewerDuties": "Voir moins",
+      "fullDuties": "Lire les tâches en entier",
+      "dutyOf": "Tâche {index} sur {total}",
+      "tabs": {
+        "label": "Sections de la fiche",
+        "duties": "Tâches",
+        "requirements": "Exigences",
+        "examples": "Aussi appelé",
+        "exclusions": "Exclusions"
+      }
     }
   }
 }
