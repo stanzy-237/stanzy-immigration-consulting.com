@@ -1,7 +1,7 @@
 'use client';
 
 import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
-import { ChevronRight, Lock } from 'lucide-react';
+import { ChevronRight, Lock, Sparkles } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
 
@@ -52,6 +52,7 @@ function Account(): ReactNode {
   const trpc = useTRPC();
   const { data } = useSuspenseQuery(trpc.account.settings.queryOptions());
   const [editing, setEditing] = useState<Editing>(null);
+  const { account } = useCurrentAccount();
   const close = (open: boolean) => !open && setEditing(null);
 
   return (
@@ -91,6 +92,13 @@ function Account(): ReactNode {
           <ChevronRight aria-hidden={true} className="size-4.5 shrink-0 sm:hidden" strokeWidth={2.4} />
         </button>
       )}
+
+      {/* Phones: the account menu isn't there, so the AI credits are reached here (`Mon compte · 1b Crédits IA · Mobile`). */}
+      {account && !account.isConsultant ? (
+        <div className="sm:hidden">
+          <AiCreditsSection />
+        </div>
+      ) : null}
 
       <Section title={t('profile.title')}>
         <Row label={t('profile.name')} hint={t('profile.nameHint')} value={data.name} action={t('edit')} onAction={() => setEditing('name')} />
@@ -146,6 +154,40 @@ function Account(): ReactNode {
       <PasswordDialog open={editing === 'password'} onOpenChange={close} hasPassword={data.password} />
       <DevicesDialog open={editing === 'devices'} onOpenChange={close} />
     </>
+  );
+}
+
+/** « Crédits IA »: the balance with « Recharger », Mes documents, the Registre. */
+function AiCreditsSection(): ReactNode {
+  const t = useTranslations('Auth.Compte.aiCredits');
+  const trpc = useTRPC();
+  const { data } = useQuery(trpc.credits.balance.queryOptions());
+  return (
+    <Section title={t('title')}>
+      <div className="flex min-h-15.5 items-center gap-3 py-2">
+        <span aria-hidden={true} className="flex size-8 shrink-0 items-center justify-center rounded-full bg-blush">
+          <Sparkles className="size-4 text-rouge" strokeWidth={2.2} />
+        </span>
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="font-heading text-body-lg font-extrabold text-ink">
+            {data ? t('balance', { count: data.balance }) : <Skeleton className="h-5 w-24" />}
+          </span>
+          <span className="text-body-sm text-slate">{t('balanceLabel')}</span>
+        </span>
+        <Link href="/mon-espace/credits/recharger" className={cn(PRESS, 'flex h-9 shrink-0 items-center rounded-full bg-rouge px-3.5 font-heading text-body-sm font-bold text-white')}>
+          {t('recharge')}
+        </Link>
+      </div>
+      <Link href="/mon-espace/outils-ia" className="flex min-h-12.5 items-center gap-3 py-2 text-body text-ink">
+        <span className="flex-1">{t('documents')}</span>
+        <span className="text-body-sm text-slate">{t('documentsHint')}</span>
+        <ChevronRight aria-hidden={true} className="size-4 text-slate-mute" strokeWidth={2.4} />
+      </Link>
+      <Link href="/mon-espace/credits" className="flex min-h-12.5 items-center gap-3 py-2 text-body text-ink">
+        <span className="flex-1">{t('history')}</span>
+        <ChevronRight aria-hidden={true} className="size-4 text-slate-mute" strokeWidth={2.4} />
+      </Link>
+    </Section>
   );
 }
 
