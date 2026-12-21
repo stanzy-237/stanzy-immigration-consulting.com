@@ -736,6 +736,9 @@ type ToolsPanelProps = {
   onNavigate: () => void;
 };
 
+/** Least room, in px, between the Outils panel and either edge of the window. */
+const PANEL_MARGIN = 16;
+
 /**
  * The Outils menu (`Menu Outils · B3 Retenu · Desktop`): the tools in two columns, icon and
  * name only, and one line under them that describes the tool under the pointer or focus.
@@ -761,6 +764,25 @@ function ToolsPanel({
   const links = useRef<Map<string, HTMLAnchorElement>>(new Map());
   const highlight = useRef<HTMLSpanElement | null>(null);
   const placed = useRef<boolean>(false);
+  const panel = useRef<HTMLDivElement | null>(null);
+
+  // Centred under « Outils », the panel would run off a narrow window (768–900px):
+  // shift it sideways so it keeps a margin from both edges.
+  useLayoutEffect((): (() => void) | void => {
+    const el: HTMLDivElement | null = panel.current;
+    if (!el || !open) return;
+    const fit = (): void => {
+      el.style.marginLeft = '0px';
+      const rect: DOMRect = el.getBoundingClientRect();
+      const right: number = window.innerWidth - PANEL_MARGIN;
+      const shift: number =
+        rect.left < PANEL_MARGIN ? PANEL_MARGIN - rect.left : rect.right > right ? right - rect.right : 0;
+      el.style.marginLeft = `${shift}px`;
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return (): void => window.removeEventListener('resize', fit);
+  }, [open]);
 
   // One highlight glides under the tool being looked at (`Menu Outils · B3`, motion row):
   // written to the DOM, not to state, so a move costs no render. The first placement after
@@ -791,6 +813,7 @@ function ToolsPanel({
 
   return (
     <div
+      ref={panel}
       id={id}
       aria-hidden={!open}
       className={cn(
