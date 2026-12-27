@@ -20,6 +20,8 @@ export default async function Page({ params }: { params: Params }) {
   await requireSession({ locale, next: `/mon-espace/outils-ia/cnp/${threadId}` });
   prefetch(trpc.cnp.threads.get.queryOptions({ threadId }));
   prefetch(trpc.cnp.threads.list.queryOptions());
+  // Known before the first « Envoyer »: the AI notice is asked only when it is missing.
+  prefetch(trpc.ai.status.queryOptions());
   return (
     <HydrateClient>
       <CnpThreadView threadId={threadId} />

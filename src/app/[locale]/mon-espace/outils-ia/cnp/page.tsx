@@ -36,6 +36,8 @@ export default async function Page({ params, searchParams }: { params: LocalePar
   });
   if (!record) return redirect({ href: '/outils/cnp', locale });
   prefetch(trpc.cnp.threads.list.queryOptions());
+  // Known before the first « Envoyer »: the AI notice is asked only when it is missing.
+  prefetch(trpc.ai.status.queryOptions());
   return (
     <HydrateClient>
       <CnpNewThreadView pinned={{ code: record.code, title: record.title, teer: record.teer }} />

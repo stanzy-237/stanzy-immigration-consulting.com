@@ -179,8 +179,10 @@ function useConsent() {
   const consent = useMutation(trpc.ai.consent.mutationOptions({ onSuccess: () => queryClient.invalidateQueries({ queryKey: trpc.ai.status.queryKey() }) }));
   const [open, setOpen] = useState(false);
   const pending = useRef<(() => void) | null>(null);
-  const ensure = (then: () => void) => {
-    if (status.data?.consented) return then();
+  const ensure = async (then: () => void) => {
+    // Not loaded yet: asked, so a Client who agreed is never shown the notice again.
+    const consented = status.data?.consented ?? (await queryClient.fetchQuery(trpc.ai.status.queryOptions()).catch(() => ({ consented: false }))).consented;
+    if (consented) return then();
     pending.current = then;
     setOpen(true);
   };
@@ -229,9 +231,9 @@ function Composer({
   const { ensure, dialog } = useConsent();
   const canSend = roundsLeft > 0 && !sending && !imports.working && (text.trim().length > 0 || imports.ids.length > 0);
 
-  const pick = () => ensure(() => input.current?.click());
+  const pick = () => void ensure(() => input.current?.click());
   const send = () =>
-    ensure(async () => {
+    void ensure(async () => {
       if (!canSend) return;
       if (await onSend(text.trim(), imports.ids)) {
         setText('');
