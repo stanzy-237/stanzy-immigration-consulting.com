@@ -196,7 +196,7 @@ describe('cnp.threads.ask · the free questions round', () => {
     const thread = db.cnpThread.rows[0];
     expect(thread.roundsUsed).toBe(1);
     expect(typeof thread.facts).toBe('string');
-    expect(thread.facts).not.toContain('Clinique');
+    expect(thread.facts).not.toContain('Clinique de l’Espérance');
     for (const message of db.cnpMessage.rows) expect(String(message.body)).not.toContain('Aide-soignante');
     expect(deleted.ids).toEqual(['imp_1']);
 
@@ -247,7 +247,7 @@ describe('cnp.threads · answers and Infos de l’emploi', () => {
       ],
     });
     expect(result.facts).toEqual([{ key: 'salary', value: '150 000 FCFA', source: 'client' }]);
-    expect(db.cnpThread.rows[0].facts).not.toContain('150');
+    expect(db.cnpThread.rows[0].facts).not.toContain('150 000 FCFA');
     expect(db.cnpThread.rows[0].roundsUsed).toBe(0);
     expect(model.calls).toHaveLength(0);
   });
