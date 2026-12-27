@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { routing } from '@/i18n/routing';
 import type { CnpElementKind, CnpLocale } from '@/features/cnp/lib/cnp-elements';
 import { codePrefix, officialCnpUrl, queryWords, rankCnpHits } from '@/features/cnp/lib/cnp-search';
+import { cnpThreadRouter } from '@/features/cnp/server/cnp-thread-router';
 import { createTRPCRouter, publicProcedure } from '@/server/trpc/trpc';
 
 /** Results shown for one query. */
@@ -34,9 +35,12 @@ export type CnpRecord = {
 
 /**
  * The free Recherche CNP (#197): the official CNP 2021 list, searched by
- * title, example title or code, with no AI. Public and read-only.
+ * title, example title or code, with no AI. Public and read-only, except `threads`.
  */
 export const cnpRouter = createTRPCRouter({
+  /** The signed-in Fil CNP (Rédiger part 2), owner-scoped. */
+  threads: cnpThreadRouter,
+
   search: publicProcedure
     .input(z.object({ query: z.string().trim().min(1).max(80), locale }))
     .query(async ({ ctx, input }): Promise<CnpSearchResult[]> => {

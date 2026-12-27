@@ -8,6 +8,8 @@ import { useState, type ReactNode, type UIEvent } from 'react';
 
 import { Skeleton } from '@/components/ui/skeleton';
 import { CNP_CATEGORIES_SOURCE, cnpCategories, FST_SOURCE, isFstTrade, type CnpCategory } from '@/features/cnp/lib/cnp-programs';
+import { cnpNewThreadPath } from '@/features/cnp/lib/cnp-thread';
+import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 import { useTRPC } from '@/trpc/client';
 
@@ -112,17 +114,42 @@ export function CnpRecord({ code }: { code: string }): ReactNode {
       <Programs code={record.code} locale={locale} />
 
       <footer className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 md:border-t md:border-fog md:px-5.5 md:py-3.5">
-        <a
-          href={record.officialUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-sm font-bold text-navy-deep underline-offset-2 hover:underline"
+        <div className="flex flex-col gap-1">
+          <a
+            href={record.officialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-navy-deep underline-offset-2 hover:underline"
+          >
+            {t('official')}
+            <ArrowUpRight aria-hidden={true} className="size-3.5" />
+          </a>
+          <p className="text-caption text-slate-mute">{t('source', { version: record.version })}</p>
+        </div>
+        {/* Computer: « Rédiger mes tâches », into the signed-in Fil CNP (Paper: 1 Recherche gratuite · Pied). */}
+        <Link
+          href={cnpNewThreadPath(record.code)}
+          prefetch={false}
+          rel="nofollow"
+          className="inline-flex h-11 items-center rounded-full bg-rouge px-4.5 text-sm font-bold text-white hover:bg-crimson max-md:hidden"
         >
-          {t('official')}
-          <ArrowUpRight aria-hidden={true} className="size-3.5" />
-        </a>
-        <p className="text-caption text-slate-mute">{t('source', { version: record.version })}</p>
+          {t('write')}
+        </Link>
       </footer>
+
+      {/* Phone: « C'est votre poste ? » (Paper: 1b Fiche CNP · Mobile, Barre du bas). */}
+      <div className="flex flex-col gap-2 border-t border-fog-light pt-3 md:hidden">
+        <p className="font-label text-sm font-bold text-ink">{t('yourJob')}</p>
+        <Link
+          href={cnpNewThreadPath(record.code)}
+          prefetch={false}
+          rel="nofollow"
+          className="flex h-12 items-center justify-center rounded-full bg-rouge text-base font-bold text-white"
+        >
+          {t('writeMobile')}
+        </Link>
+        <p className="text-center text-caption text-slate-mute">{t('writeHint')}</p>
+      </div>
     </article>
   );
 }

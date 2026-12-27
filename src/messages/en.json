@@ -6360,7 +6360,11 @@
           "researchers": "Researchers with Canadian work experience",
           "military": "Skilled military recruits"
         }
-      }
+      },
+      "write": "Write my duties",
+      "writeMobile": "Write my duties or my attestation",
+      "writeHint": "Free: Stanzy reads your documents and asks its questions",
+      "yourJob": "Is this your job?"
     }
   },
   "AiDocuments": {
@@ -6479,5 +6483,115 @@
     },
     "loading": "Loading the document",
     "retoucheEdited": "You edited this passage during the touch-up: the new text wasn’t placed."
+  },
+  "CnpThread": {
+    "metaTitle": "Duties and attestations · NOC search",
+    "eyebrow": "NOC search",
+    "title": "Duties and attestations",
+    "newJob": "New job",
+    "yourJobs": "Your jobs",
+    "shortcuts": "Shortcuts",
+    "myDocuments": "My documents",
+    "noJobs": "No jobs yet.",
+    "jobName": "{employer} · {code}",
+    "jobNameCode": "Code {code}",
+    "status": {
+      "new": "New",
+      "rounds": "{count, plural, =0 {Questions done} one {Questions · # round left} other {Questions · # rounds left}}",
+      "complete": "Details complete"
+    },
+    "back": "Back",
+    "history": "Your jobs",
+    "teer": "TEER {teer}",
+    "change": "Change",
+    "infosLink": "Job details",
+    "intro": "Tell me about this job: where, since when, what you do. Attach what you have: job description, a company document (registration, tax number), contract, payslips.",
+    "introNote": "I only take names, dates and amounts from your documents or your answers. Anything missing stays “[to complete]”.",
+    "mobileTitle": "Describe your job",
+    "mobileLead": "Attach your job description or a company document. Then I ask my questions, for free.",
+    "chips": {
+      "label": "This job",
+      "CURRENT": "Current job",
+      "PAST": "Past job",
+      "income": "Bonus or income",
+      "english": "English"
+    },
+    "placeholder": "Describe your job: where, since when, what you do…",
+    "replyPlaceholder": "Reply or add a document…",
+    "suggest": {
+      "jobSheet": "+ Job description",
+      "company": "+ Company document",
+      "contract": "+ Contract",
+      "payslip": "+ Payslip"
+    },
+    "attach": "Attach a document",
+    "removeFile": "Remove {name}",
+    "preparing": "Preparing…",
+    "limits": "PDF or photo · 20 pages · 10 MB max · {count, plural, one {# free questions round} other {# free questions rounds}}",
+    "limitsMobile": "Free · {count, plural, one {# round} other {# rounds}}",
+    "send": "Send · free",
+    "sendShort": "Send",
+    "noRoundsLeft": "This job’s 3 questions rounds are used. Complete the job details.",
+    "reading": "Reading your documents…",
+    "readDocuments": "{count, plural, =0 {Here is what I noted:} one {I read your document. Here is what I noted:} other {I read your # documents. Here is what I noted:}}",
+    "nothingFound": "I found nothing useful. Add a document or answer the questions.",
+    "missing": "{count, plural, one {For the attestation, I still need # detail:} other {For the attestation, I still need # details:}}",
+    "allFound": "I have everything the attestation needs.",
+    "answersNote": "Your answers go into the job details. Nothing is charged.",
+    "saveAnswers": "Save my answers",
+    "answersSaved": "Answers saved",
+    "roundFailed": "I couldn’t read your documents. This round doesn’t count: try again.",
+    "foundShort": "{count, plural, one {# detail found} other {# details found}}",
+    "missingShort": "Missing: {list}",
+    "facts": {
+      "employer": "Employer",
+      "registration": "Company number",
+      "address": "Address",
+      "jobTitle": "Job title",
+      "startDate": "Start",
+      "endDate": "End",
+      "hoursPerWeek": "Hours per week",
+      "salary": "Monthly salary",
+      "bonus": "Bonus or income",
+      "signatory": "Who signs? (name, role)",
+      "duties": "Main duties"
+    },
+    "examples": {
+      "employer": "e.g. … Clinic Ltd",
+      "registration": "e.g. RC/DLA/…",
+      "address": "e.g. Bonapriso, Douala",
+      "jobTitle": "e.g. Nurse aide",
+      "startDate": "e.g. March 2022",
+      "endDate": "e.g. June 2024",
+      "hoursPerWeek": "e.g. 42",
+      "salary": "e.g. 150,000 FCFA",
+      "bonus": "e.g. night bonus",
+      "signatory": "e.g. Dr …, director",
+      "duties": "e.g. care, hygiene, vital signs"
+    },
+    "infos": {
+      "title": "Job details",
+      "lead": "What Stanzy noted and your answers. Correct or complete them: this is what the writing will use.",
+      "code": "NOC code",
+      "codeHint": "5 digits",
+      "fromDocument": "Document",
+      "fromYou": "You",
+      "toComplete": "To complete",
+      "private": "Encrypted · only you can see them",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saved": "Details saved"
+    },
+    "errors": {
+      "CNP_ROUNDS_USED": "This job’s 3 questions rounds are used.",
+      "CNP_DAILY_LIMIT": "You did 10 questions rounds today. Come back tomorrow.",
+      "CNP_ROUND_RUNNING": "Stanzy is still reading your last message.",
+      "CNP_UNKNOWN_CODE": "This code isn’t in NOC 2021.",
+      "CNP_TOO_MANY_THREADS": "You already have 50 jobs. Delete one to go on.",
+      "IMPORT_TOO_MANY_PAGES": "This document has more than 20 pages.",
+      "IMPORT_TOO_BIG": "This document stays over 10 MB, even compressed.",
+      "IMPORT_UNREADABLE": "This file can’t be read. Try a PDF or a photo.",
+      "generic": "That didn’t work. Try again."
+    }
   }
 }
