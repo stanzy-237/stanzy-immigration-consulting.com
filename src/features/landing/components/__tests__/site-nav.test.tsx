@@ -83,7 +83,7 @@ describe('SiteNav', () => {
     expect(logo.getAttribute('src') ?? '').toContain('logo2');
   });
 
-  it('opens the Outils dropdown on pointer hover and lists the twelve tools', () => {
+  it('opens the Outils dropdown on pointer hover and lists the thirteen tools', () => {
     render(withIntl(<SiteNav />));
     const trigger = screen.getByRole('button', { name: 'Ouvrir le menu Outils' });
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
@@ -95,7 +95,11 @@ describe('SiteNav', () => {
     const panel = document.getElementById(trigger.getAttribute('aria-controls')!);
     expect(panel).not.toBeNull();
     expect(panel!.getAttribute('aria-hidden')).toBe('false');
-    expect(toolLinks(panel!)).toHaveLength(12);
+    expect(toolLinks(panel!)).toHaveLength(13);
+    // The paid AI tool is tagged « IA » and opens in Mon espace.
+    const letter = within(panel!).getByRole('link', { name: /Lettre explicative/ });
+    expect(letter).toHaveAttribute('href', expect.stringContaining('/mon-espace/outils-ia/lettre'));
+    expect(within(letter).getByText('IA')).toBeInTheDocument();
     expect(within(panel!).getByRole('link', { name: /Checklist Entrée Express/ })).toHaveAttribute('href', expect.stringContaining('/outils/checklist'));
     expect(within(panel!).getByRole('link', { name: /Prochain tirage/ })).toHaveAttribute('href', expect.stringContaining('/outils/prochain-tirage'));
     expect(within(panel!).getByRole('link', { name: /NCLC \/ CLB/ })).toHaveAttribute('href', expect.stringContaining('/outils/nclc-clb'));

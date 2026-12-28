@@ -53,7 +53,9 @@
         "checklistName": "Checklist Entrée Express",
         "checklistDesc": "Documents à préparer et frais officiels IRCC",
         "pdfName": "Outil PDF IRCC",
-        "pdfDesc": "Assembler et compresser sous 4 Mo"
+        "pdfDesc": "Assembler et compresser sous 4 Mo",
+        "loeName": "Lettre explicative",
+        "loeDesc": "Une lettre claire pour l’agent, rédigée par l’IA à partir de vos documents."
       },
       "Services": {
         "consultationName": "Consultation privée",
@@ -83,7 +85,8 @@
         "ruralDesc": "Offre d'un employeur désigné + recommandation",
         "francophoneName": "Communautés francophones",
         "francophoneDesc": "La résidence permanente en français"
-      }
+      },
+      "aiTag": "IA"
     },
     "TikTok": {
       "eyebrow": "Stanzy sur TikTok",
@@ -6608,6 +6611,80 @@
       "IMPORT_TOO_MANY_PAGES": "Ce document a plus de 20 pages.",
       "IMPORT_TOO_BIG": "Ce document reste au-dessus de 10 Mo, même compressé.",
       "IMPORT_UNREADABLE": "Ce fichier ne se lit pas. Essayez un PDF ou une photo.",
+      "generic": "Ça n’a pas marché. Réessayez."
+    },
+    "letter": "Lettre explicative"
+  },
+  "LoeLetter": {
+    "metaTitle": "Lettre explicative · Outils IA",
+    "eyebrow": "Outil IA",
+    "title": "Lettre explicative",
+    "newLetter": "Nouvelle lettre",
+    "recents": "Récents",
+    "otherTools": "Autres outils",
+    "cnp": "Recherche CNP",
+    "myDocuments": "Mes documents",
+    "noLetters": "Aucune lettre pour l’instant.",
+    "back": "Retour aux Outils IA",
+    "history": "Vos lettres",
+    "now": "Maintenant",
+    "untitled": "Lettre sans titre",
+    "status": {
+      "RUNNING": "rédaction…",
+      "FAILED": "échouée",
+      "SUCCEEDED": "brouillon"
+    },
+    "heading": "Racontez votre situation",
+    "lead": "Ce que l’agent doit comprendre : pourquoi ce voyage, un refus, un trou dans votre parcours… Joignez les documents qui le prouvent.",
+    "leadMobile": "Un refus, un trou dans votre parcours, le but du voyage… Joignez les documents qui le prouvent.",
+    "placeholder": "Expliquez votre situation en quelques lignes…",
+    "attach": "Joindre un PDF",
+    "limits": "PDF · 20 pages max par fichier",
+    "cost": "Rédaction · <b>{credits} cr</b> · solde {balance}",
+    "costMobile": "<b>{credits} cr</b> · solde {balance}",
+    "balance": "Solde {balance}",
+    "draft": "Rédiger ma lettre",
+    "draftShort": "Rédiger",
+    "tooShort": "Encore quelques mots : {min} caractères au moins.",
+    "pistes": {
+      "label": "Pistes",
+      "refusal": "Expliquer un refus",
+      "funds": "Justifier des fonds",
+      "gap": "Un trou dans mon parcours",
+      "program": "Changement de programme"
+    },
+    "starters": {
+      "refusal": "J’ai eu un refus de visa parce que ",
+      "funds": "Je dois expliquer d’où viennent les fonds de mon compte : ",
+      "gap": "Il y a une période sans emploi dans mon parcours, de ",
+      "program": "Je change de programme d’immigration parce que "
+    },
+    "manual": "Écrire moi-même, sans IA",
+    "manualShort": "Écrire moi-même",
+    "manualTitle": "Lettre explicative",
+    "removeFile": "Retirer {name}",
+    "preparing": "Préparation…",
+    "writing": "Je rédige votre lettre…",
+    "read": "{count, plural, =0 {Votre texte est lu} one {# document lu} other {# documents lus}}",
+    "drafting": "Premier jet en cours",
+    "waitNote": "Environ 20 secondes. Vous pouvez quitter : la lettre vous attend dans Récents. Si ça échoue, vos crédits reviennent.",
+    "waitNoteMobile": "Vous pouvez quitter : la lettre vous attend dans Récents. Si ça échoue, vos crédits reviennent.",
+    "waitComposer": "Attendez la fin de la rédaction…",
+    "failed": "La rédaction n’a pas abouti",
+    "interrupted": "Premier jet interrompu",
+    "refunded": "Vos {credits} cr vous ont été rendus.",
+    "filesDeleted": "Vos documents ont été supprimés : joignez-les de nouveau pour réessayer.",
+    "retry": "Réessayer",
+    "opening": "Ouverture de la lettre…",
+    "errors": {
+      "LOE_RUNNING": "Deux lettres sont déjà en cours de rédaction. Attendez la fin de l’une d’elles.",
+      "INSUFFICIENT_CREDITS": "Votre solde ne suffit pas pour cette lettre. Rechargez vos crédits.",
+      "CREDIT_COST_NOT_SET": "Cet outil n’est pas encore ouvert. Revenez bientôt.",
+      "AI_CONSENT_REQUIRED": "Acceptez d’abord la notice IA.",
+      "IMPORT_TOO_MANY_PAGES": "Ce document a plus de 20 pages.",
+      "IMPORT_TOO_BIG": "Ce document reste au-dessus de 10 Mo, même compressé.",
+      "IMPORT_UNREADABLE": "Ce fichier ne se lit pas. Essayez un autre PDF.",
+      "createFailed": "La page ne s’est pas créée. Réessayez.",
       "generic": "Ça n’a pas marché. Réessayez."
     }
   }

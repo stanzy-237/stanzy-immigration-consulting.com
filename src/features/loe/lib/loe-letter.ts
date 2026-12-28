@@ -49,3 +49,9 @@ export const parseRequest = (value: unknown): LoeRequest | null => requestSchema
 /** The notes under the letter: each fact it leaves to complete. */
 export const notesSchema = z.array(z.string().max(LOE_NOTE_MAX)).max(LOE_NOTES_MAX);
 export const parseNotes = (value: unknown): string[] | null => notesSchema.safeParse(value).data ?? null;
+
+/** Where the Lettre explicative opens in Mon espace: a new letter, then one letter. */
+export const LOE_NEW_PATH = '/mon-espace/outils-ia/lettre';
+export const loePath = (letterId: string): string => `${LOE_NEW_PATH}/${letterId}`;
+/** A new letter started again from a failed one (its text, never its files). */
+export const loeRetryPath = (letterId: string): string => `${LOE_NEW_PATH}?depuis=${encodeURIComponent(letterId)}`;

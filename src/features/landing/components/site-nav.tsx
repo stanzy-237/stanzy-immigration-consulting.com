@@ -212,6 +212,7 @@ export function SiteNav(): ReactNode {
                 isCurrent={isActive}
                 mapleLabel={t('liveMarker')}
                 comingSoonLabel={t('comingSoon')}
+                aiLabel={t('aiTag')}
                 seeAll={{ label: t('allTools'), href: '/outils' }}
                 onNavigate={closeDropdown}
               />
@@ -332,8 +333,9 @@ export function SiteNav(): ReactNode {
                 withIcons={{
                   isCurrent: isActive,
                   count: t('toolsCount', {
-                    count: TOOL_ENTRIES.filter((e: NavMenuEntry): boolean => !e.comingSoon).length,
+                    count: TOOL_ENTRIES.filter((e: NavMenuEntry): boolean => !e.comingSoon && !e.ai).length,
                   }),
+                  aiLabel: t('aiTag'),
                 }}
                 onNavigate={closeMobile}
               />
@@ -673,6 +675,11 @@ function ComingSoonTag({ label }: { label: string }): ReactNode {
   );
 }
 
+/** « IA »: a paid AI tool (Crédits Stanzy), not one of the free tools. */
+function AiTag({ label }: { label: string }): ReactNode {
+  return <span className="font-label text-label leading-3 font-extrabold tracking-widest text-rouge uppercase">{label}</span>;
+}
+
 function DropdownPanel({
   id,
   open,
@@ -751,6 +758,7 @@ type ToolsPanelProps = {
   isCurrent: (href: string) => boolean;
   mapleLabel: string;
   comingSoonLabel: string;
+  aiLabel: string;
   seeAll: SeeAllLink;
   onNavigate: () => void;
 };
@@ -771,6 +779,7 @@ function ToolsPanel({
   isCurrent,
   mapleLabel,
   comingSoonLabel,
+  aiLabel,
   seeAll,
   onNavigate,
 }: ToolsPanelProps): ReactNode {
@@ -885,6 +894,7 @@ function ToolsPanel({
                 {entry.maple ? <MapleLeafIcon aria-label={mapleLabel} className="text-rouge size-3.5 shrink-0" /> : null}
               </span>
               {entry.comingSoon ? <ComingSoonTag label={comingSoonLabel} /> : null}
+              {entry.ai ? <AiTag label={aiLabel} /> : null}
               <span className="sr-only">{getDesc(entry)}</span>
             </Link>
           );
@@ -945,8 +955,8 @@ type MobileGroupProps = {
   getName: (entry: NavMenuEntry) => string;
   comingSoonLabel?: string;
   seeAll?: SeeAllLink;
-  /** The Outils group (`Menu Outils · B3 Retenu · Mobile`): icons, the current page marked, a count beside « Voir tous ». */
-  withIcons?: { isCurrent: (href: string) => boolean; count: string };
+  /** The Outils group (`Menu Outils · B3 Retenu · Mobile`): icons, the current page marked, a count beside « Voir tous », « IA » on a paid tool. */
+  withIcons?: { isCurrent: (href: string) => boolean; count: string; aiLabel: string };
   onNavigate: () => void;
 };
 
@@ -960,7 +970,7 @@ function MobileGroup({
   onNavigate,
 }: MobileGroupProps): ReactNode {
   if (withIcons) {
-    const { isCurrent, count } = withIcons;
+    const { isCurrent, count, aiLabel } = withIcons;
     return (
       <details
         open={entries.some((e: NavMenuEntry): boolean => isCurrent(e.href))}
@@ -989,6 +999,7 @@ function MobileGroup({
                   <Icon aria-hidden={true} className="size-4.5 shrink-0" />
                   <span className="grow truncate">{getName(entry)}</span>
                   {entry.comingSoon && comingSoonLabel ? <ComingSoonTag label={comingSoonLabel} /> : null}
+                  {entry.ai ? <AiTag label={aiLabel} /> : null}
                 </Link>
               </li>
             );

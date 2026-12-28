@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
+import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { ArrowUp, Briefcase, Check, ChevronLeft, History, Loader2, Paperclip, Pin, Plus, X } from 'lucide-react';
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
@@ -9,8 +9,8 @@ import { useRef, useState, type ReactNode } from 'react';
 import { QueryBoundary } from '@/components/query-boundary';
 import { Skeleton } from '@/components/ui/skeleton';
 import { toast } from '@/components/ui/toast';
-import { AiConsentDialog } from '@/features/ai/components/ai-consent-dialog';
 import { EditorSheet } from '@/features/ai/components/editor-sheet';
+import { useAiConsent } from '@/features/ai/hooks/use-ai-consent';
 import { useImports, type JoinedFile } from '@/features/ai/hooks/use-imports';
 import { AI_ERRORS } from '@/features/ai/lib/limits';
 import {
@@ -26,6 +26,7 @@ import {
   type UserBody,
 } from '@/features/cnp/lib/cnp-thread';
 import { LABEL_CLASS, PRESS } from '@/features/consultation/lib/styles';
+import { LOE_NEW_PATH } from '@/features/loe/lib/loe-letter';
 import { SiteNav } from '@/features/landing/components/site-nav';
 import { ACCEPTED } from '@/features/pdf-tools/lib/browser-pdf';
 import { Link, useRouter } from '@/i18n/navigation';
@@ -123,6 +124,9 @@ function JobsPanel({ activeId }: { activeId: string | null }): ReactNode {
       </nav>
       <div className="flex flex-col gap-1">
         <p className="pb-1.5 font-label text-caption font-bold tracking-wide text-slate uppercase">{t('shortcuts')}</p>
+        <Link href={LOE_NEW_PATH} className="rounded-lg px-3 py-2 text-sm text-ink hover:bg-fog-light">
+          {t('letter')}
+        </Link>
         <Link href="/mon-espace/outils-ia" className="rounded-lg px-3 py-2 text-sm text-ink hover:bg-fog-light">
           {t('myDocuments')}
         </Link>
@@ -171,40 +175,6 @@ function StanzyFace(): ReactNode {
   return <Image src="/stanzy/idle.svg" alt="" width={40} height={40} className="size-10 shrink-0 rounded-2xl bg-ice-blue object-cover object-top" />;
 }
 
-/** The consent asked once, before the first document or round. */
-function useConsent() {
-  const trpc = useTRPC();
-  const queryClient = useQueryClient();
-  const status = useQuery(trpc.ai.status.queryOptions());
-  const consent = useMutation(trpc.ai.consent.mutationOptions({ onSuccess: () => queryClient.invalidateQueries({ queryKey: trpc.ai.status.queryKey() }) }));
-  const [open, setOpen] = useState(false);
-  const pending = useRef<(() => void) | null>(null);
-  const ensure = async (then: () => void) => {
-    // Not loaded yet: asked, so a Client who agreed is never shown the notice again.
-    const consented = status.data?.consented ?? (await queryClient.fetchQuery(trpc.ai.status.queryOptions()).catch(() => ({ consented: false }))).consented;
-    if (consented) return then();
-    pending.current = then;
-    setOpen(true);
-  };
-  const dialog = (
-    <AiConsentDialog
-      open={open}
-      onOpenChange={setOpen}
-      accepting={consent.isPending}
-      onAccept={() =>
-        consent.mutate(undefined, {
-          onSuccess: () => {
-            setOpen(false);
-            pending.current?.();
-            pending.current = null;
-          },
-        })
-      }
-    />
-  );
-  return { ensure, dialog };
-}
-
 /**
  * The composer: what the Client types and joins. `full` is the first message
  * (chips, suggestions, limits); later ones are a single line.
@@ -228,7 +198,7 @@ function Composer({
   const [text, setText] = useState('');
   const imports = useImports({ max: CNP_FILES_MAX });
   const input = useRef<HTMLInputElement>(null);
-  const { ensure, dialog } = useConsent();
+  const { ensure, dialog } = useAiConsent();
   const canSend = roundsLeft > 0 && !sending && !imports.working && (text.trim().length > 0 || imports.ids.length > 0);
 
   const pick = () => void ensure(() => input.current?.click());
