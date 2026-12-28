@@ -53,7 +53,9 @@
         "checklistName": "Express Entry checklist",
         "checklistDesc": "Documents to prepare and official IRCC fees",
         "pdfName": "IRCC PDF tool",
-        "pdfDesc": "Merge and compress under 4 MB"
+        "pdfDesc": "Merge and compress under 4 MB",
+        "loeName": "Letter of explanation",
+        "loeDesc": "A clear letter for the officer, written by AI from your documents."
       },
       "Services": {
         "consultationName": "Private consultation",
@@ -83,7 +85,8 @@
         "ruralDesc": "Designated employer offer + recommendation",
         "francophoneName": "Francophone communities",
         "francophoneDesc": "Permanent residence in French"
-      }
+      },
+      "aiTag": "AI"
     },
     "TikTok": {
       "eyebrow": "Stanzy on TikTok",
@@ -6591,6 +6594,80 @@
       "IMPORT_TOO_MANY_PAGES": "This document has more than 20 pages.",
       "IMPORT_TOO_BIG": "This document stays over 10 MB, even compressed.",
       "IMPORT_UNREADABLE": "This file can’t be read. Try a PDF or a photo.",
+      "generic": "That didn’t work. Try again."
+    },
+    "letter": "Letter of explanation"
+  },
+  "LoeLetter": {
+    "metaTitle": "Letter of explanation · AI tools",
+    "eyebrow": "AI tool",
+    "title": "Letter of explanation",
+    "newLetter": "New letter",
+    "recents": "Recent",
+    "otherTools": "Other tools",
+    "cnp": "NOC search",
+    "myDocuments": "My documents",
+    "noLetters": "No letter yet.",
+    "back": "Back to AI tools",
+    "history": "Your letters",
+    "now": "Now",
+    "untitled": "Untitled letter",
+    "status": {
+      "RUNNING": "writing…",
+      "FAILED": "failed",
+      "SUCCEEDED": "draft"
+    },
+    "heading": "Tell us your situation",
+    "lead": "What the officer must understand: why this trip, a refusal, a gap in your history… Join the documents that prove it.",
+    "leadMobile": "A refusal, a gap in your history, the purpose of the trip… Join the documents that prove it.",
+    "placeholder": "Explain your situation in a few lines…",
+    "attach": "Join a PDF",
+    "limits": "PDF · 20 pages max per file",
+    "cost": "Writing · <b>{credits} cr</b> · balance {balance}",
+    "costMobile": "<b>{credits} cr</b> · balance {balance}",
+    "balance": "Balance {balance}",
+    "draft": "Write my letter",
+    "draftShort": "Write",
+    "tooShort": "A few more words: {min} characters at least.",
+    "pistes": {
+      "label": "Ideas",
+      "refusal": "Explain a refusal",
+      "funds": "Justify funds",
+      "gap": "A gap in my history",
+      "program": "Change of programme"
+    },
+    "starters": {
+      "refusal": "My visa was refused because ",
+      "funds": "I need to explain where the funds in my account come from: ",
+      "gap": "There is a period without work in my history, from ",
+      "program": "I am changing immigration programme because "
+    },
+    "manual": "Write it myself, no AI",
+    "manualShort": "Write it myself",
+    "manualTitle": "Letter of explanation",
+    "removeFile": "Remove {name}",
+    "preparing": "Preparing…",
+    "writing": "I’m writing your letter…",
+    "read": "{count, plural, =0 {Your text is read} one {# document read} other {# documents read}}",
+    "drafting": "First draft in progress",
+    "waitNote": "About 20 seconds. You can leave: the letter waits for you in Recent. If it fails, your credits come back.",
+    "waitNoteMobile": "You can leave: the letter waits for you in Recent. If it fails, your credits come back.",
+    "waitComposer": "Wait for the letter to be written…",
+    "failed": "The letter could not be written",
+    "interrupted": "First draft interrupted",
+    "refunded": "Your {credits} cr were given back.",
+    "filesDeleted": "Your documents were deleted: join them again to retry.",
+    "retry": "Try again",
+    "opening": "Opening the letter…",
+    "errors": {
+      "LOE_RUNNING": "Two letters are already being written. Wait for one of them to finish.",
+      "INSUFFICIENT_CREDITS": "Your balance is too low for this letter. Top up your credits.",
+      "CREDIT_COST_NOT_SET": "This tool isn’t open yet. Come back soon.",
+      "AI_CONSENT_REQUIRED": "Accept the AI notice first.",
+      "IMPORT_TOO_MANY_PAGES": "This document has more than 20 pages.",
+      "IMPORT_TOO_BIG": "This document stays over 10 MB, even compressed.",
+      "IMPORT_UNREADABLE": "This file can’t be read. Try another PDF.",
+      "createFailed": "The page wasn’t created. Try again.",
       "generic": "That didn’t work. Try again."
     }
   }

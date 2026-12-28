@@ -7,6 +7,7 @@ import {
   FileSearch,
   FileCheck,
   FileStack,
+  FileText,
   GanttChartSquare,
   Trees,
   Zap,
@@ -28,6 +29,8 @@ export type NavMenuEntry = {
   separator?: boolean;
   // The page is a placeholder: the entry is tagged « Bientôt ». Keep these last.
   comingSoon?: true;
+  // A paid AI tool (Crédits Stanzy): tagged « IA », left out of « N outils gratuits ».
+  ai?: true;
 };
 
 export const TOOL_ENTRIES: ReadonlyArray<NavMenuEntry> = [
@@ -67,6 +70,14 @@ export const TOOL_ENTRIES: ReadonlyArray<NavMenuEntry> = [
     descKey: 'drawDesc',
     href: '/outils/dernier-tirage',
     maple: true,
+  },
+  // The 7th: the foot of the menu's first column (`Menu Outils · B3 Retenu`).
+  {
+    icon: FileText,
+    labelKey: 'loeName',
+    descKey: 'loeDesc',
+    href: '/mon-espace/outils-ia/lettre',
+    ai: true,
   },
   {
     icon: CalendarClock,
