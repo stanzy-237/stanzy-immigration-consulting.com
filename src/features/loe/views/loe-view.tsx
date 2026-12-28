@@ -220,7 +220,7 @@ export function LoeNewView({ from }: { from?: string | null }): ReactNode {
           type="button"
           onClick={() => start(key)}
           className={cn(
-            'inline-flex h-9 items-center rounded-full border border-fog bg-white px-3.5 font-label text-body-sm font-bold text-ink hover:bg-fog-light',
+            'inline-flex h-9 items-center rounded-full border border-fog bg-white px-3.5 font-label text-body-sm leading-4.5 font-bold tracking-normal text-ink normal-case hover:bg-fog-light',
             index > 1 && 'max-md:hidden',
           )}
         >
@@ -231,7 +231,7 @@ export function LoeNewView({ from }: { from?: string | null }): ReactNode {
         type="button"
         onClick={manual}
         disabled={create.isPending}
-        className="inline-flex h-9 items-center rounded-full border border-dashed border-fog px-3.5 font-label text-body-sm font-bold text-steel-blue hover:bg-fog-light disabled:opacity-60"
+        className="inline-flex h-9 items-center rounded-full border border-dashed border-fog px-3.5 font-label text-body-sm leading-4.5 font-bold tracking-normal text-steel-blue normal-case hover:bg-fog-light disabled:opacity-60"
       >
         <span className="max-md:hidden">{t('manual')}</span>
         <span className="md:hidden">{t('manualShort')}</span>
@@ -323,7 +323,7 @@ function FileChip({ file, onRemove }: { file: JoinedFile; onRemove: () => void }
   const t = useTranslations('LoeLetter');
   return (
     <li className={cn('flex h-9 items-center gap-2 rounded-lg border bg-off-white pr-1 pl-3', file.status === 'failed' ? 'border-rose' : 'border-fog-light')}>
-      <span className="font-label text-xs font-extrabold text-rouge">PDF</span>
+      <span className="font-label text-xs font-extrabold tracking-normal text-rouge">PDF</span>
       <span className="max-w-48 truncate text-body-sm text-ink">{file.name}</span>
       {file.status === 'working' ? <Loader2 aria-label={t('preparing')} className="size-3.5 animate-spin text-slate" /> : null}
       {file.status === 'failed' ? <span className="text-caption text-rouge">{t(`errors.${file.error ?? AI_ERRORS.unreadable}`)}</span> : null}
