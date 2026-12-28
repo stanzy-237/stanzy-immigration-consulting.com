@@ -139,7 +139,7 @@ The parts are on `Design system · Outils IA` (x = 9 840, beside the other board
 
 The socle (#196 part 1, PR #208) built only RETOUCH, on plain text. The design also needs:
 
-- New actions: DRAFT, SPELLCHECK and CHANGE (« Corriger les fautes », the Assistant, « Demander un changement »).
+- New actions: SPELLCHECK and CHANGE (« Corriger les fautes », the Assistant, « Demander un changement »). The Lettre explicative draft is built (see below).
 - Recherche CNP (#197):
   - the CNP 2021 dataset in the database, with its example titles;
   - a public search and one page per code;
@@ -160,8 +160,10 @@ The socle (#196 part 1, PR #208) built only RETOUCH, on plain text. The design a
 
 | Shared editor (Rédiger part 1) | `/mon-espace/outils-ia` (Mes documents) and `/mon-espace/outils-ia/documents/<id>` → `features/ai/views/ai-editor-view.tsx`. Tiptap, limited to the nodes in `features/ai/lib/document-body.ts` (`documentBodySchema`, checked on every save); the server derives `content`, the plain text the AI reads. Toolbar and mobile « Mise en forme » sheet in `components/editor-toolbar.tsx`; Signer in `components/signature-sheet.tsx`; Retouche from the selection bubble (`hooks/use-retouche.ts`), whose text the editor puts in place. PDF and Word draw the formatting and the signature (`server/document-export.ts`) |
 | Fil CNP (Rédiger part 2) | `/mon-espace/outils-ia/cnp?code=<code>` (a new job, from the record's « Rédiger mes tâches », signed in) and `/mon-espace/outils-ia/cnp/<id>` → `features/cnp/views/cnp-thread-view.tsx` (Paper `Recherche CNP · 2p / 3p / 3q … Partie 2`). Procedures `cnp.threads.*` (`features/cnp/server/cnp-thread-router.ts`, every one through `ownThread`). A free questions round (`ask`, 3 per job, 10 a day per Account) runs in `cnp-round-workflow.ts`: one step reads the imports and the message and keeps the facts, so nothing the Client wrote enters the workflow log; the imports are deleted after. Facts and messages are sealed (`features/ai/server/sealed-text.ts`, ADR 0007's envelope). What is missing is computed from the facts (`requiredFacts`), never by the AI; answers and « Infos de l'emploi » save facts with no AI and no round. Joined files become a PDF under the import limits in the browser (`features/ai/lib/import-pdf.ts`, `hooks/use-imports.ts`) |
+| Lettre explicative, backend (#198, PR 1) | Procedures `loe.*` (`features/loe/server/loe-router.ts`, every one through `ownLetter`). `loe.draft` spends `LOE_TEXT` (text only) or `LOE_DOCUMENTS` (with files) at once, keeps the request sealed on `loe_letter`, and writes in `loe-draft-workflow.ts`: one step reads the documents, picks a Modèle interne (`loe_case`, seeded by its migration, the AI chooses) and saves an `ai_document` (« Objet : … » in bold, then the paragraphs) plus the sealed notes on what is « [à compléter] ». A failure gives the credits back; the imports are deleted after. Model rules in `loe-write.ts` (`NEVER_INVENT`). Screens: not built yet (PR to come, from the Paper artboards) |
 
 Not built yet:
+- The Lettre explicative screens (composer, Rédaction en cours, Récents) and the Tableau de bord screen that edits the Modèles internes.
 - The Assistant panel, « Corriger les fautes » and « Demander un changement » (part 3): the mobile bar shows only Mise en forme, Gras and Signer until then.
 - The thread's paid actions « Rédiger ma description / attestation · X cr » (part 3) and the « Vos informations » card (part 4): hidden until then.
 

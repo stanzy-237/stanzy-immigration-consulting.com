@@ -93,7 +93,7 @@ export async function saveResult(job: AiJob, result: AiResult, db?: Db): Promise
 }
 
 /** What the Gateway charged for the run, for the dashboard. Best effort: never fails a run. */
-async function recordCost(prisma: Db, job: AiJob, generationId: string | null): Promise<void> {
+export async function recordCost(prisma: Db, job: { runId: string; action: string }, generationId: string | null): Promise<void> {
   if (!generationId) return;
   try {
     const info = await gateway.getGenerationInfo({ id: generationId });
