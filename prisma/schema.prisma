@@ -89,6 +89,7 @@ model Account {
   aiDocuments       AiDocument[]
   aiImports         AiImport[]
   cnpThreads        CnpThread[]
+  loeLetters        LoeLetter[]
 
   @@map("account")
 }
@@ -1909,9 +1910,9 @@ model AiRun {
 /// A document an Outil IA wrote for its Account (a CV, a letter…), private to
 /// it, edited in the shared editor and exported as PDF or Word.
 model AiDocument {
-  id            String   @id @default(cuid())
+  id            String     @id @default(cuid())
   accountId     String
-  account       Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  account       Account    @relation(fields: [accountId], references: [id], onDelete: Cascade)
   /// The Action IA that wrote it.
   action        String
   title         String
@@ -1922,10 +1923,11 @@ model AiDocument {
   /// checked node by node. Null for a document that is still plain text.
   body          Json?
   /// Retouches done on it: the first FREE_RETOUCHES cost nothing.
-  retouchesUsed Int      @default(0)
+  retouchesUsed Int        @default(0)
   runs          AiRun[]
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  loeLetter     LoeLetter?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
 
   @@index([accountId, updatedAt])
   @@map("ai_document")
@@ -1954,23 +1956,23 @@ model AiImport {
 /// to write its duties or its attestation, under a pinned CNP code. Private
 /// to its Account; what it learned (`facts`) is sealed (`sealed-text.ts`).
 model CnpThread {
-  id          String         @id @default(cuid())
-  accountId   String
-  account     Account        @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  id         String         @id @default(cuid())
+  accountId  String
+  account    Account        @relation(fields: [accountId], references: [id], onDelete: Cascade)
   /// The pinned CNP code, five digits (checked against `cnp_unit_group`).
-  code        String
-  employment  CnpEmployment?
+  code       String
+  employment CnpEmployment?
   /// The job paid a bonus or other income worth stating.
-  income      Boolean        @default(false)
+  income     Boolean        @default(false)
   /// The documents are wanted in English.
-  english     Boolean        @default(false)
+  english    Boolean        @default(false)
   /// Free questions rounds taken (at most CNP_FREE_ROUNDS).
-  roundsUsed  Int            @default(0)
+  roundsUsed Int            @default(0)
   /// Sealed JSON: the facts found in the documents or given by the Client.
-  facts       String?
-  messages    CnpMessage[]
-  createdAt   DateTime       @default(now())
-  updatedAt   DateTime       @updatedAt
+  facts      String?
+  messages   CnpMessage[]
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
 
   @@index([accountId, updatedAt])
   @@map("cnp_thread")
@@ -2067,4 +2069,54 @@ enum CnpElementKind {
   ADDITIONAL_INFORMATION
   INCLUSION
   EXCLUSION
+}
+
+// ─── Lettre explicative (#198) ───────────────────────────────────────────────
+
+/// GLOSSARY: Modèle interne. One case a Lettre explicative explains (origin of
+/// funds, a gap…), with its guide: what the letter must explain. The AI picks
+/// the case; never shown to Users. Seeded by its migration; edited later in the
+/// Tableau de bord.
+model LoeCase {
+  /// One of the seeded keys, e.g. `ORIGIN_OF_FUNDS`.
+  key       String   @id
+  titleFr   String
+  titleEn   String
+  /// What the letter must explain, for the model (internal).
+  guide     String
+  position  Int      @default(0)
+  active    Boolean  @default(true)
+  updatedAt DateTime @updatedAt
+
+  @@map("loe_case")
+}
+
+/// GLOSSARY: Lettre explicative. One letter an Account asked for: what it
+/// wrote and joined (`request`, sealed), the run that writes it, then the
+/// document it opens in the shared editor and the notes on what is missing
+/// (`notes`, sealed). Private to its Account.
+model LoeLetter {
+  id         String      @id @default(cuid())
+  accountId  String
+  account    Account     @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  /// The run that writes it: `spend:<runId>`, `refund:<runId>` in the Registre.
+  runId      String      @unique
+  /// `LOE_TEXT` or `LOE_DOCUMENTS`.
+  action     String
+  status     AiRunStatus @default(RUNNING)
+  /// `fr` or `en`.
+  language   String
+  /// The case the AI chose (`LoeCase.key`), once written.
+  caseKey    String?
+  /// The Client's text and the names of the files joined (`sealed-text.ts`).
+  request    String
+  /// What the letter leaves « [à compléter] », as notes (sealed).
+  notes      String?
+  documentId String?     @unique
+  document   AiDocument? @relation(fields: [documentId], references: [id], onDelete: SetNull)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  @@index([accountId, updatedAt])
+  @@map("loe_letter")
 }

@@ -18,6 +18,7 @@ import { cnpRouter } from '@/features/cnp/server/cnp-router';
 import { creditsRouter } from '@/features/credits/server/credits-router';
 import { contractsRouter } from '@/features/contracts/server/contracts-router';
 import { invoicesRouter } from '@/features/invoices/server/invoices-router';
+import { loeRouter } from '@/features/loe/server/loe-router';
 import { meetingsRouter } from '@/features/meetings/server/meetings-router';
 import { pdfToolsRouter } from '@/features/pdf-tools/server/history-router';
 import { notificationsRouter } from '@/features/notifications/server/notifications-router';
@@ -57,6 +58,7 @@ export const appRouter = createTRPCRouter({
   finances: financesRouter,
   accounts: accountsRouter,
   invoices: invoicesRouter,
+  loe: loeRouter,
   meetings: meetingsRouter,
   notifications: notificationsRouter,
   pdfTools: pdfToolsRouter,
